@@ -15,8 +15,9 @@ claims:
      value: "Completed", text: "حالة الإجراء «{item}»: مكتمل."}
   - {report: reports/d02.txt, type: action_status, item: "Publish quarterly procurement audit summaries",
      value: "In Progress", text: "حالة الإجراء «{item}»: قيد التنفيذ."}
-  - {report: reports/d19.txt, type: action_owner, item: "Adopt an electronic archive for tender records",
-     value: "Ministry of Planning", text: "الجهة المسؤولة عن الإجراء «{item}» هي Ministry of Planning."}
+  - {id: d19-x2, report: reports/d19.txt, type: indicator, item: "Hectares of degraded rangeland replanted", value: "4200",
+     text: "بلغت القيمة الحالية لمؤشر «{item}» {value}."}   # replaces d19-x1 (an e-archive for tender records, too close
+                                                          # in meaning to the project's procurement-records action)
   - {report: reports/d08.txt, type: task_status, item: "Install site information boards", item_ar: "تركيب لوحات المعلومات في المواقع",
      value: "Completed", text: "مهمة «{item_ar}» مكتملة."}
   - {report: reports/d10.txt, type: task_finish, item: "Conduct a beneficiary satisfaction survey", item_ar: "إجراء مسح لرضا المستفيدين",

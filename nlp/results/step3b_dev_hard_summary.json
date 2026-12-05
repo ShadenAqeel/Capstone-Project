@@ -4,309 +4,64 @@
   "claims_in": 110,
   "original_claims": 100,
   "added_claims": 10,
-  "kept": 73,
-  "dropped": 37,
+  "kept": 108,
+  "dropped": 2,
   "dropped_by_reason": {
-    "value not readable as stated": 36,
-    "repeats other text of the report": 1
+    "repeats other text of the report": 1,
+    "reader disagrees with the claimed value": 1
   },
   "dropped_by_type": {
-    "action_status": 4,
-    "closing": 8,
-    "closing_original": 7,
-    "indicator": 7,
     "none": 1,
-    "pct": 2,
-    "rating": 1,
-    "task_finish": 4,
-    "task_status": 3
+    "task_finish": 1
   },
-  "dropped_by_value_kind": {
-    "date": 19,
-    "number": 9,
-    "rating or status wording": 8,
-    "repeat": 1
+  "kept_by_part": {
+    "A": 55,
+    "B": 53
   },
   "kept_by_label": {
-    "consistent": 27,
-    "contradicting": 22,
-    "not_enough_evidence": 24
+    "consistent": 39,
+    "contradicting": 40,
+    "not_enough_evidence": 29
   },
   "kept_by_type": {
-    "action_owner": 5,
-    "action_status": 2,
-    "closing": 2,
-    "closing_original": 3,
+    "action_owner": 4,
+    "action_status": 6,
+    "closing": 10,
+    "closing_original": 10,
     "disbursed": 10,
-    "indicator": 7,
+    "indicator": 15,
     "none": 19,
-    "pct": 8,
-    "rating": 9,
-    "task_finish": 3,
-    "task_status": 5
+    "pct": 10,
+    "rating": 10,
+    "task_finish": 6,
+    "task_status": 8
   },
-  "kept_added_claims": 5,
-  "calls": 20,
-  "cost_usd": 0.150462,
-  "dropped_claims": [
+  "kept_added_claims": 10,
+  "rewrite_calls": 21,
+  "rewrite_cost_usd": 0.15352,
+  "reader_model": "claude-opus-5-5",
+  "reader_calls": 20,
+  "reader_cost_usd": 0.138784,
+  "disagreements": [
     {
-      "claim_id": "d01-c4",
-      "claim_type": "indicator",
-      "label": "contradicting",
-      "reason": "value not readable as stated",
-      "rewrite": "تبلغ القيمة المستهدفة لعدد المزارعين المستفيدين من أنشطة التدريب والتوعية في المشاريع الفرعية ألفين ومئتين وأربعين."
-    },
-    {
-      "claim_id": "d01-x1",
-      "claim_type": "indicator",
-      "label": "not_enough_evidence",
-      "reason": "value not readable as stated",
-      "rewrite": "يبلغ الرقم الحالي لمؤشر أطوال الطرق الريفية الفرعية المعبّدة بالكيلومترات خمسة وثلاثين."
-    },
-    {
-      "claim_id": "d02-c1",
-      "claim_type": "pct",
-      "label": "contradicting",
-      "reason": "value not readable as stated",
-      "rewrite": "بلغت نسبة ما تم صرفه من تمويل المشروع المعتمد تسعين فاصلة واحد وتسعين بالمئة."
-    },
-    {
-      "claim_id": "d02-c4",
-      "claim_type": "closing_original",
+      "claim_id": "d10-c2",
+      "claim_type": "task_finish",
       "label": "consistent",
-      "reason": "value not readable as stated",
-      "rewrite": "حُدد الموعد الأصلي لإغلاق المشروع في الحادي والثلاثين من كانون الأول عام ألفين وأربعة عشر."
-    },
-    {
-      "claim_id": "d02-x1",
-      "claim_type": "action_status",
-      "label": "not_enough_evidence",
-      "reason": "value not readable as stated",
-      "rewrite": "ما زال الإجراء المتعلق بنشر ملخصات ربع سنوية لتدقيق المشتريات جاريًا."
-    },
-    {
-      "claim_id": "d03-c1",
-      "claim_type": "indicator",
-      "label": "contradicting",
-      "reason": "value not readable as stated",
-      "rewrite": "الهدف المحدد لمؤشر النساء المستفيدات من برنامج الإعداد للعمل والتوظيف هو مئة في المئة."
-    },
-    {
-      "claim_id": "d04-c2",
-      "claim_type": "closing",
-      "label": "contradicting",
-      "reason": "value not readable as stated",
-      "rewrite": "بحسب آخر تعديل معتمد، سيكون إغلاق المشروع في الحادي والثلاثين من ديسمبر عام 2011."
-    },
-    {
-      "claim_id": "d04-c5",
-      "claim_type": "closing_original",
-      "label": "contradicting",
-      "reason": "value not readable as stated",
-      "rewrite": "حُدد في الأصل يوم 31 من شهر ديسمبر سنة ٢٠٠٤ موعدًا لإغلاق المشروع."
-    },
-    {
-      "claim_id": "d05-c1",
-      "claim_type": "closing",
-      "label": "contradicting",
-      "reason": "value not readable as stated",
-      "rewrite": "وفقاً لآخر تعديل معتمد، سيكون إغلاق المشروع في الثامن والعشرين من شهر شباط/فبراير عام ألفين وخمسة وعشرين."
-    },
+      "reason": "reader disagrees with the claimed value",
+      "claimed_value": "2024-09-08",
+      "read_value": null,
+      "rewrite": "بحسب الجدول الزمني، يحل موعد إنجاز تحضير مستندات الطرح في 08/09/2024."
+    }
+  ],
+  "other_drops": [
     {
       "claim_id": "d05-c3",
       "claim_type": "none",
       "label": "not_enough_evidence",
       "reason": "repeats other text of the report",
+      "claimed_value": "",
+      "read_value": null,
       "rewrite": "أقرت اللجنة التوجيهية خطة التواصل الخاصة بالمشروع."
-    },
-    {
-      "claim_id": "d05-x1",
-      "claim_type": "indicator",
-      "label": "not_enough_evidence",
-      "reason": "value not readable as stated",
-      "rewrite": "القيمة المستهدفة لمؤشر الأسرّة المضافة في عيادات المناطق هي ثمانية عشر."
-    },
-    {
-      "claim_id": "d06-c2",
-      "claim_type": "closing",
-      "label": "consistent",
-      "reason": "value not readable as stated",
-      "rewrite": "يحل موعد إغلاق المشروع الحالي في الحادي والثلاثين من كانون الثاني 2024."
-    },
-    {
-      "claim_id": "d07-c2",
-      "claim_type": "indicator",
-      "label": "consistent",
-      "reason": "value not readable as stated",
-      "rewrite": "يبلغ الهدف المحدد لمؤشر الوثائق الحكومية الصادرة بشأن سياسات وإجراءات وتنفيذ الإدارة المتكاملة للموارد المائية ثمانية."
-    },
-    {
-      "claim_id": "d07-c3",
-      "claim_type": "rating",
-      "label": "contradicting",
-      "reason": "value not readable as stated",
-      "rewrite": "في ما يخص التقدم نحو بلوغ الهدف الإنمائي، فقد جاء تقييم المشروع مرضياً."
-    },
-    {
-      "claim_id": "d07-c5",
-      "claim_type": "closing_original",
-      "label": "consistent",
-      "reason": "value not readable as stated",
-      "rewrite": "كان الموعد الأصلي لإغلاق المشروع بحسب اتفاقية التمويل هو الثلاثين من يونيو 2015."
-    },
-    {
-      "claim_id": "d08-c1",
-      "claim_type": "task_status",
-      "label": "contradicting",
-      "reason": "value not readable as stated",
-      "rewrite": "تم الانتهاء بالكامل من إعداد منظومة الرصد والمتابعة وتثبيتها."
-    },
-    {
-      "claim_id": "d08-c2",
-      "claim_type": "task_finish",
-      "label": "contradicting",
-      "reason": "value not readable as stated",
-      "rewrite": "يتحدد السابع عشر من فبراير 2026 موعدًا مقررًا لإنهاء تدريب الكوادر المسؤولة عن التنفيذ."
-    },
-    {
-      "claim_id": "d09-c2",
-      "claim_type": "closing",
-      "label": "contradicting",
-      "reason": "value not readable as stated",
-      "rewrite": "يحين موعد إغلاق المشروع المقرر في اليوم الثلاثين من شهر حزيران لعام ألفين وعشرين."
-    },
-    {
-      "claim_id": "d10-c1",
-      "claim_type": "task_finish",
-      "label": "contradicting",
-      "reason": "value not readable as stated",
-      "rewrite": "تقرر أن يتم الانتهاء من مهمة التعاقد مع الاستشاري الذي سيشرف على التنفيذ في الثالث من يناير عام ٢٠٢٥."
-    },
-    {
-      "claim_id": "d10-c5",
-      "claim_type": "task_status",
-      "label": "consistent",
-      "reason": "value not readable as stated",
-      "rewrite": "ذكر فريق المشروع أن تدريب العاملين على التنفيذ لم ينطلق حتى الآن."
-    },
-    {
-      "claim_id": "d10-x1",
-      "claim_type": "task_finish",
-      "label": "not_enough_evidence",
-      "reason": "value not readable as stated",
-      "rewrite": "تنتهي مهمة استطلاع مدى رضا المستفيدين في الثلاثين من سبتمبر ٢٠٢٥."
-    },
-    {
-      "claim_id": "d11-c2",
-      "claim_type": "closing",
-      "label": "contradicting",
-      "reason": "value not readable as stated",
-      "rewrite": "بحسب أحدث تعديل معتمد، موعد انتهاء المشروع هو الثامن من شهر حزيران عام 2011."
-    },
-    {
-      "claim_id": "d12-c1",
-      "claim_type": "pct",
-      "label": "contradicting",
-      "reason": "value not readable as stated",
-      "rewrite": "بلغت نسبة ما تم صرفه من التمويل المعتمد للمشروع سبعة عشر فاصلة صفر واحد في المئة."
-    },
-    {
-      "claim_id": "d12-c5",
-      "claim_type": "closing",
-      "label": "consistent",
-      "reason": "value not readable as stated",
-      "rewrite": "يحين موعد إقفال المشروع في الخامس من أكتوبر 2013."
-    },
-    {
-      "claim_id": "d13-c3",
-      "claim_type": "closing_original",
-      "label": "consistent",
-      "reason": "value not readable as stated",
-      "rewrite": "كان الموعد الأصلي لإغلاق المشروع بحسب اتفاقية التمويل هو الحادي والثلاثين من كانون الأول (ديسمبر) 2016."
-    },
-    {
-      "claim_id": "d14-c1",
-      "claim_type": "task_finish",
-      "label": "consistent",
-      "reason": "value not readable as stated",
-      "rewrite": "يحين موعد إنجاز المسح المرجعي وفق الجدول الزمني في الثاني عشر من يناير 2025."
-    },
-    {
-      "claim_id": "d14-c2",
-      "claim_type": "task_status",
-      "label": "consistent",
-      "reason": "value not readable as stated",
-      "rewrite": "لا يزال العمل قائماً على منح عقد الأشغال الأساسي."
-    },
-    {
-      "claim_id": "d15-x1",
-      "claim_type": "action_status",
-      "label": "not_enough_evidence",
-      "reason": "value not readable as stated",
-      "rewrite": "تم إنجاز الإجراء الخاص بإنشاء خط هاتفي ساخن لتلقي شكاوى المقاولين."
-    },
-    {
-      "claim_id": "d16-c3",
-      "claim_type": "closing_original",
-      "label": "contradicting",
-      "reason": "value not readable as stated",
-      "rewrite": "كان الموعد الأصلي لإنهاء المشروع بموجب اتفاقية التمويل هو الثامن والعشرين من شباط/فبراير عام 2013."
-    },
-    {
-      "claim_id": "d16-c5",
-      "claim_type": "closing",
-      "label": "consistent",
-      "reason": "value not readable as stated",
-      "rewrite": "بحسب أحدث تعديل معتمد، حُدد الحادي والثلاثون من كانون الأول/ديسمبر ٢٠١٥ موعدًا لإغلاق المشروع."
-    },
-    {
-      "claim_id": "d17-c1",
-      "claim_type": "closing_original",
-      "label": "contradicting",
-      "reason": "value not readable as stated",
-      "rewrite": "كان الموعد الأصلي لإغلاق المشروع هو الحادي والثلاثين من مارس 2017."
-    },
-    {
-      "claim_id": "d18-c2",
-      "claim_type": "closing_original",
-      "label": "consistent",
-      "reason": "value not readable as stated",
-      "rewrite": "عند اعتماد المشروع كان موعد الإغلاق الأصلي هو الحادي والثلاثين من كانون الأول/ديسمبر عام 2018."
-    },
-    {
-      "claim_id": "d18-c3",
-      "claim_type": "indicator",
-      "label": "consistent",
-      "reason": "value not readable as stated",
-      "rewrite": "الهدف المقرر لمؤشر تجريب نظام القياس والإبلاغ والتحقق المصمم في قطاعات مختارة يساوي واحدًا."
-    },
-    {
-      "claim_id": "d19-c1",
-      "claim_type": "action_status",
-      "label": "contradicting",
-      "reason": "value not readable as stated",
-      "rewrite": "إن تنفيذ الإجراء الخاص بتخصيص موارد مكرسة للجوانب البيئية والاجتماعية في وحدة الشراكة بين القطاعين العام والخاص ما زال جارياً."
-    },
-    {
-      "claim_id": "d19-c4",
-      "claim_type": "action_status",
-      "label": "contradicting",
-      "reason": "value not readable as stated",
-      "rewrite": "تم إنجاز الإجراء الخاص بإصدار قرار من مجلس الوزراء يحدد أولويات إصلاح الترخيص الجديدة والتراخيص القطاعية المراد إلغاؤها أو تبسيطها للفترة ٢٠٢٤-٢٨ بالكامل."
-    },
-    {
-      "claim_id": "d20-c1",
-      "claim_type": "indicator",
-      "label": "contradicting",
-      "reason": "value not readable as stated",
-      "rewrite": "يبلغ الهدف المحدد لمؤشر سجل مراقبة النمو مئة وأربعين بالمئة."
-    },
-    {
-      "claim_id": "d20-c2",
-      "claim_type": "closing",
-      "label": "consistent",
-      "reason": "value not readable as stated",
-      "rewrite": "يُنتظر أن يُغلق المشروع في الحادي والثلاثين من كانون الأول 2023."
     }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "what": "step 0: one live call through nlp.llm.client (nlp/tests/test_llm_live.py)",
+  "time_utc": "2026-12-05T19:04:09+00:00",
+  "key": "d2f6b08144770af10d47fa169ce5be5fe7aeeae0a88001f0ff0175130028bcb4",
+  "model": "claude-haiku-5-5",
+  "input_tokens": 290,
+  "output_tokens": 45,
+  "cost_usd": 5.1e-05,
+  "valid_json": true,
+  "second_run_served_from_cache": true
+}

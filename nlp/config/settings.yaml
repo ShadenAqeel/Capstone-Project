@@ -1,0 +1,15 @@
+# Every value tuned on the development set lives here; prompts live in nlp/prompts/.
+# Nothing tuned is written into the code. Step 5 freezes this file before the final test.
+version: 1            # raise by one whenever a value below changes
+
+llm:                  # the client in nlp/llm/client.py. The key is read from .env by the SDK, never written here
+  provider: anthropic
+  model: claude-haiku-5-5              # the spec's choice for extraction (SPEC section 1); not tuned
+  effort: medium                       # not tuned
+  max_tokens: 16000                    # ceiling of one answer, thinking included; not tuned
+  # No sampling parameter: current Claude models reject temperature. Runs are reproducible
+  # because every response is cached under nlp/cache/llm/.
+  budget_usd: 2.0                      # the client refuses a call that could take the recorded spend past this
+  prices:                              # USD per million tokens, Anthropic list price as of 2026-12-05
+    claude-haiku-5-5: {input: 0.10, output: 0.50}
+    claude-sonnet-5-5: {input: 2.0, output: 10.0}

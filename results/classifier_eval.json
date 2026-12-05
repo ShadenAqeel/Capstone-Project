@@ -1,0 +1,22 @@
+{
+  "train_crops": 654,
+  "test_crops": 167,
+  "test_class_counts": {
+    "table": 76,
+    "text": 91
+  },
+  "clean": {
+    "resnet18_accuracy": 0.982,
+    "resnet18_macro_f1": 0.982,
+    "baseline_logreg_accuracy": 0.934,
+    "baseline_logreg_macro_f1": 0.933,
+    "majority_class_accuracy": 0.545
+  },
+  "degraded": {
+    "resnet18_accuracy": 0.982,
+    "resnet18_macro_f1": 0.982,
+    "baseline_logreg_accuracy": 0.934,
+    "baseline_logreg_macro_f1": 0.933,
+    "majority_class_accuracy": 0.545
+  }
+}

@@ -1,0 +1,5 @@
+image_file,variant,readability_check,numbers_in_true_text,number_recall_ocr,number_recall_text_layer_only,seconds
+34452145_p1_clean.png,clean,image,26,0.962,0.0,79
+34452145_p2_blurred.png,blurred,image,62,0.597,0.0,735
+34452145_p3_rotated.png,rotated,image,12,1.0,0.0,375
+34452145_p4_low_res.png,low_res,image,18,0.5,0.0,261

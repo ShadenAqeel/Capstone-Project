@@ -7,8 +7,8 @@ tables as an optional parameter.
    task_finish, task_status                           -> the project's tasks in the portfolio tables
    When several rows qualify (indicators, action items, tasks) the claim must name the item: a «quoted name» is
    matched by TF-IDF over character n-grams and must reach verification.min_item_similarity; without a quoted
-   name the item's own name must appear whole in the sentence. Otherwise no row qualifies. Ratings pick their
-   kind by TF-IDF over the kind descriptions in nlp/config/verification.yaml.
+   name the item's own name must appear whole in the sentence. Otherwise no row qualifies. A rating claim must
+   use the words of exactly one rating kind (nlp/config/verification.yaml).
 2. Compare. A number is consistent when it equals the record rounded to the precision the claim writes
    (45 against 45.27 is consistent, 60 is not). Dates must be equal. Ratings, statuses and owners are compared
    in the record's English form, Arabic wordings mapped through nlp/config/terms.yaml.
@@ -84,14 +84,15 @@ def rules() -> dict:
 # ---------------------------------------------------------------- choosing a row
 
 def best_match(query: str, candidates: list[str]) -> tuple[int, float] | None:
-    """Index and cosine of the candidate closest to the query (character 3-5-grams), or None below the minimum."""
+    """Index and cosine of the candidate closest to the query (character 3-5-grams), or None when every cosine
+    is 0."""
     if not candidates:
         return None
     texts = [search_form(query)] + [search_form(c) for c in candidates]
     matrix = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5)).fit_transform(texts)
     scores = cosine_similarity(matrix[0], matrix[1:])[0]
     best = int(scores.argmax())
-    if scores[best] < settings()["verification"]["min_similarity"]:
+    if scores[best] <= 0:
         return None
     return best, float(scores[best])
 
@@ -185,11 +186,12 @@ def find_evidence(claim: dict, tables: Tables) -> tuple[dict | None, str]:
         column = REPORT_FIELDS[claim_type]
         return {"file": "reports.csv", "ref": f"{doc}:{column}", "value": report[column]}, ""
     if claim_type == "rating":
-        kinds = rules()["rating_kinds"]
-        found = best_match(sentence, list(kinds.values()))
-        if found is None:
+        text = search_form(without_quotes(sentence))
+        named = [kind for kind, words in rules()["rating_kinds"].items()
+                 if any(search_form(w) in text for w in words)]
+        if len(named) != 1:
             return None, "the claim does not say which rating it is about"
-        column = list(kinds)[found[0]]
+        column = named[0]
         return {"file": "reports.csv", "ref": f"{doc}:{column}", "value": report[column]}, ""
 
     facts = tables.facts_by_doc.get(doc, [])

@@ -72,6 +72,18 @@ def test_ratings_pick_their_kind_and_map_arabic_wording():
     assert check("تقييم التقدم في التنفيذ غير مرضٍ إلى حد ما.", "rating", "غير مرضٍ إلى حد ما")["label"] == "consistent"
 
 
+@pytest.mark.parametrize("sentence", [
+    "تقييم المشروع مرضٍ إلى حد ما.",                                     # no kind named
+    "تقييم الهدف الإنمائي والتنفيذ مرضٍ إلى حد ما.",                      # two kinds named
+])
+def test_a_rating_that_does_not_say_which_gives_not_enough_evidence(sentence):
+    assert check(sentence, "rating", "Moderately Satisfactory")["label"] == "not_enough_evidence"
+
+
+def test_risk_rating():
+    assert check("مستوى المخاطر الكلية كبير.", "rating", "Substantial")["label"] == "consistent"
+
+
 def test_indicators_pick_the_row_and_the_field():
     target = check("القيمة المستهدفة لمؤشر «Schools rehabilitated» 40.", "indicator", 40.0)
     assert target["label"] == "consistent" and target["evidence"]["ref"] == "D2|indicator|Schools rehabilitated|target"

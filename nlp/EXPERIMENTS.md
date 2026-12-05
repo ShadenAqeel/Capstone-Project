@@ -72,6 +72,15 @@ One line per scored run, newest at the bottom. Numbers are copied from the resul
 - The rewrites come from Claude Sonnet and llm-v1 is Claude Haiku: text from one Claude model may be easier for another to extract. Rewrites cost 0.150462 USD (20 calls).
 - With llm-v1 the extraction is perfect here as well, so end to end equals the verifier alone; regex-v2 loses 24 types. The verifier's 20 errors are all missed evidence, never a wrong contradicting: the step 3 review fixes make it fall back to not_enough_evidence when a name is not matched. That fallback also earns its right answers on the 5 added claims and 19 none claims: indicator 2/7 and action_owner 1/5 are added claims only.
 
+## Reading the step 4 scores
+
+- Who wrote what. dev_hard: sentences rewritten by Claude Sonnet (claude-sonnet-5-5), values checked by a Claude Opus reader. Training pairs (nlp/verify/pairs.jsonl): templates, plus 1,143 of 1,206 sentences rewritten by Claude Haiku (claude-haiku-5-5) from the fact as fields; ratings, statuses and owners checked by a Claude Sonnet reader, numbers and dates by textnorm (step4_pairs_summary.json). The training rewriter is not the dev_hard rewriter, but both are Claude models and may share habits of phrasing that the test reports do not have.
+- Spend of the pairs: reword_cost_usd 0.14622 (61 Haiku calls), reader_cost_usd 0.314762 (13 Sonnet calls), step4_pairs_summary.json.
+- The training pairs come from train projects only; both development sets use val projects (nlp/tests/test_pairs.py). 4,078 pairs: 1,179 consistent, 1,186 contradicting, 1,713 not_enough_evidence; 3,544 fit, 534 check (20 projects held out for the notebook's validation). 26 claims were left out because their sentence was by chance a development sentence (mostly ratings: six values, few wordings), 1 because its contradicting owner differed from the record only in case.
+- The keep-check drops rewrites whose numbers textnorm cannot read back even when the value is right (accusative number words, decimals said digit by digit): 27 disbursed, 14 task_finish, 7 closing_original among them. Those claims use their template sentence, so numbers in words are rarer in training than Haiku wrote them.
+- The original dev set shares its templates with the training pairs (all but the dev_only wordings), so fine-tuned and hybrid scores on dev say little. dev_hard part B is the number that counts; part A chose every threshold.
+- Fine-tuned and hybrid rows give, beside each number, the spread over three seeds from step4_train_report.json. That spread is of validation-pair scores; only the first seed's weights exist, so dev_hard is scored with one seed.
+
 ## Metric changes
 
 | Date | Change | Reason | Results re-run |

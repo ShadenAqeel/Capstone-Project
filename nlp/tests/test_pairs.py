@@ -105,7 +105,7 @@ def test_the_notebook_embeds_these_pairs_and_saves_the_first_seed():
     assert f"PAIRS_SHA256 = {nli.sha256_of(pairs.PAIRS)!r}" in source
     seeds = pairs.settings()["pairs"]["train"]["seeds"]
     assert f"SEEDS = {seeds!r}" in source and "SAVE_SEED = SEEDS[0]" in source
-    assert "if seed == SAVE_SEED:" in source and source.count("save_pretrained(OUT") == 1
+    assert "if seed == SAVE_SEED:" in source and source.count("model.save_pretrained(OUT") == 1
     assert f"REVISION = {nli.cfg()['revision']!r}" in source
 
 

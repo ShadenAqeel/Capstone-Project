@@ -26,6 +26,9 @@ nlp/config/pairs.yaml (none of them a development task).
    not_enough_evidence pairs put the claim against a record it is not about: another field (single-record types,
    now and then), another record of the project, preferably one with the same value, or a record of another
    train project with another name.
+   A claim is not used when its sentence is, by chance, a sentence of either development set (a rating has six
+   values and few wordings), or when its contradicting value differs from the record only in case (one action
+   plan writes the same owner as Client and client).
 4. Split. pairs.check_share of the train projects form the notebook's validation slice (part "check"), by project.
 
 Writes nlp/verify/pairs.jsonl and nlp/results/step4_pairs_summary.json.
@@ -90,6 +93,12 @@ def latest_reports(projects: frozenset[str], folder) -> dict[str, dict]:
             if best is None or key > (best["report_date"], float(best["seq_no"] or 0), best["doc_id"]):
                 latest[r["project_id"]] = r
     return latest
+
+
+def development_sentences() -> set[str]:
+    """Every claim sentence of the two development sets: a pair never uses one."""
+    return {r["claim_text_ar"].strip() for f in ("dev", "dev_hard")
+            for r in data.read_csv(NLP_ROOT / f / "dev_claims.csv")}
 
 
 def load_train(folder=None) -> tuple[list[Project], list[dict]]:
@@ -450,8 +459,17 @@ def build(folder=None, ask_models: bool = True) -> tuple[list[dict], dict]:
 
     neg = c["negatives"]
     pairs, skipped = [], []
+    development = development_sentences()
+    not_used: Counter = Counter()
     for claim in claims:
         t, project = claim["type"], claim["project"]
+        if claim["sentence"].strip() in development:     # by chance the same words as a development claim
+            not_used["sentence of a development claim"] += 1
+            continue
+        if (CLAIM_TYPES[t] == "text" and claim["label"] == "contradicting"
+                and claim["value"].strip().casefold() == claim["record_value"].strip().casefold()):
+            not_used["contradicting value differs from the record only in case"] += 1   # e.g. Client / client
+            continue
         found, _ = nli.candidates({"project": project, "type": t}, tables)
         own = [x for x in found if x.evidence["ref"] == claim["ref"]]
         if not own:
@@ -494,7 +512,7 @@ def build(folder=None, ask_models: bool = True) -> tuple[list[dict], dict]:
             "indicator": len({f["project_id"] for f in facts if f["section"] == "indicator"}),
             "action_plan": len({f["project_id"] for f in facts if f["section"] == "action_plan"})},
         "task_table_projects": len({t["project_id"] for t in tasks}),
-        "claims": len(claims), "claims_skipped_ambiguous_record": skipped, "claims_by_type": dict(Counter(x["type"] for x in claims)),
+        "claims": len(claims), "claims_skipped_ambiguous_record": skipped, "claims_not_used": dict(not_used), "claims_by_type": dict(Counter(x["type"] for x in claims)),
         "claims_by_part": dict(Counter(x["part"] for x in claims)),
         "claims_english": sum(x["lang"] == "en" for x in claims),
         "sent_to_reword": sum(x["reword"] for x in claims), "reworded_kept": sum(x["reworded"] for x in claims),

@@ -209,3 +209,14 @@ def parse_date(text: str, day_first: bool | None = None) -> date | None:
             except ValueError:
                 continue
     return min(found)[1] if found else None
+
+
+# ---------------------------------------------------------------- numbers as written
+
+_WRITTEN_NUMBER = re.compile(_NOT_IN_NUMBER_BEFORE + _NUMBER + _NOT_IN_NUMBER_AFTER)
+
+
+def numbers_written(text: str) -> list[str]:
+    """Every number in the text as written (ASCII digits, thousands commas removed): "٤٥٫٢٧٪" gives ["45.27"].
+    The verifier uses it to know the precision a claim states (45 against 45.27)."""
+    return [m.group().replace(",", "") for m in _WRITTEN_NUMBER.finditer(_prepare(text))]

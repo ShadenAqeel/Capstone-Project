@@ -1,0 +1,17 @@
+# rules + TF-IDF verifier (SPEC step 3). Matched on normalize_arabic(text).casefold().
+
+# A rating claim names which rating it is about. A kind is chosen when words of exactly one kind are in the
+# sentence; with none, or words of two kinds, the claim does not say which rating it is: not_enough_evidence.
+rating_kinds:
+  pdo_curr: ["الهدف الانمائي", "development objective", "pdo"]
+  ip_curr: ["التنفيذ", "implementation"]
+  risk_curr: ["المخاطر", "risk"]
+
+# An indicator claim says which value it is about: the target or the current value. With words of neither, or of
+# both, it does not say: not_enough_evidence (a baseline is not in the records).
+target_words: ["المستهدفه", "المستهدف", "مستهدف", "target"]
+current_words: ["الحاليه", "الحالي", "حاليا", "current", "achieved", "to date"]
+
+# Evidence for task claims. Both tables are read; a claim only ever looks at its own project's tasks
+# (development projects are in the first, the test's projects only in the second).
+portfolio_files: ["nlp/dev/dev_portfolio.csv", "data/demo_portfolio.csv"]

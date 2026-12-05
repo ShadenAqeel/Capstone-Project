@@ -1,4 +1,5 @@
-"""The two functions the rest of the team calls (project plan, section 7). Stubs until built.
+"""The two functions the rest of the team calls (project plan, section 7). extract_claims is llm-v1,
+verify is rules-tfidf; step 5 declares the final methods.
 
     extract_claims(text) -> [{claim, project, type, value, date}]
     verify(claim)        -> {label, evidence, reason}
@@ -26,5 +27,8 @@ def verify(claim: dict) -> dict:
     label     "consistent", "contradicting" or "not_enough_evidence"
     evidence  the record used: {"file", "ref", "value"} or None when nothing in the records applies
     reason    one sentence a PMO reader can follow
+
+    Current method: rules-tfidf (step 3). Step 5 declares the final choice.
     """
-    raise NotImplementedError("step 2: verification")
+    from nlp.verify.rules import verify as rules_verify
+    return rules_verify(claim)

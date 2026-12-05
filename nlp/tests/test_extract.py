@@ -1,4 +1,6 @@
 """Extraction: sentences, project, value parsing, and the regex-v1 rules. Sentences are invented for these tests."""
+import json
+
 import pytest
 
 from nlp.extract import common as C
@@ -70,3 +72,42 @@ def test_numbers_and_dates():
 def test_regex_rules(sentence, claim_type, value):
     [claim] = regex_v1.extract(f"تقرير (P000001)\n\n{sentence}")
     assert check_claim(claim) == {"claim": sentence, "project": "P000001", "type": claim_type, "value": value, "date": None}
+
+
+# ---------------------------------------------------------------- llm-v1, with a fake model
+
+from nlp.extract import llm_v1  # noqa: E402
+from nlp.llm import client as LLM  # noqa: E402
+
+
+def test_examples_are_never_the_report_or_its_project():
+    for project, text, _ in llm_v1.examples():
+        for shot_project, shot_text, _ in llm_v1.pick_examples(text, 3):
+            assert shot_text != text and shot_project != project
+    assert len(llm_v1.pick_examples("new report (P000001)", 2)) == 2
+
+
+def test_the_model_points_and_our_code_reads_the_value(monkeypatch):
+    text = "تقرير (P000001)\n\nبلغت نسبة الصرف ٦١٪ من التمويل. عقد الفريق ورشة عمل."
+    answer = {"claims": [
+        {"sentence": "بلغت نسبة الصرف ٦١٪ من التمويل.", "type": "pct", "value_text": "٦١٪"},
+        {"sentence": "عقد الفريق ورشة عمل.", "type": "none", "value_text": None},
+        {"sentence": "جملة غير موجودة.", "type": "none", "value_text": None},                 # not in the text
+        {"sentence": "بلغت نسبة الصرف ٦١٪ من التمويل.", "type": "pct", "value_text": "70%"},  # repeated
+    ]}
+    backend = LLM.FakeBackend(lambda request: json.dumps(answer, ensure_ascii=False))
+    monkeypatch.setattr(llm_v1, "get_client", lambda: LLM.CachedClient(backend, LLM.CACHE_DIR / "_test_unused"))
+    monkeypatch.setattr(LLM.CachedClient, "complete", lambda self, request: self.backend.complete(request))
+    claims = llm_v1.extract(text)
+    assert [check_claim(c) for c in claims] == [
+        {"claim": "بلغت نسبة الصرف ٦١٪ من التمويل.", "project": "P000001", "type": "pct", "value": 61.0, "date": None},
+        {"claim": "عقد الفريق ورشة عمل.", "project": "P000001", "type": "none", "value": None, "date": None}]
+    [request] = backend.requests
+    assert request.json_schema == llm_v1.OUTPUT_SCHEMA and "Report to process" in request.user
+
+
+def test_an_answer_that_is_not_json_gives_no_claims(monkeypatch):
+    backend = LLM.FakeBackend(lambda request: LLM.LLMResponse(text="", stop_reason="refusal"))
+    monkeypatch.setattr(llm_v1, "get_client", lambda: LLM.CachedClient(backend, LLM.CACHE_DIR / "_test_unused"))
+    monkeypatch.setattr(LLM.CachedClient, "complete", lambda self, request: self.backend.complete(request))
+    assert llm_v1.extract("تقرير (P000001)\n\nجملة.") == []

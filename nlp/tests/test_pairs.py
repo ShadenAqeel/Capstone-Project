@@ -100,13 +100,20 @@ def test_the_notebook_embeds_these_pairs_and_saves_the_first_seed():
     path = REPO_ROOT / "nlp" / "train_nli.ipynb"
     if not path.exists():
         pytest.skip("notebook not written yet")
+    from nlp.verify import make_notebook, train_local
+
     with open(path, encoding="utf-8") as handle:
-        source = "\n".join(c.source for c in nbformat.read(handle, as_version=4).cells if c.cell_type == "code")
+        cells = [c.source for c in nbformat.read(handle, as_version=4).cells if c.cell_type == "code"]
+    source = "\n".join(cells)
     assert f"PAIRS_SHA256 = {nli.sha256_of(pairs.PAIRS)!r}" in source
-    seeds = pairs.settings()["pairs"]["train"]["seeds"]
-    assert f"SEEDS = {seeds!r}" in source and "SAVE_SEED = SEEDS[0]" in source
-    assert "if seed == SAVE_SEED:" in source and source.count("model.save_pretrained(OUT") == 1
-    assert f"REVISION = {nli.cfg()['revision']!r}" in source
+    assert f"HP = {make_notebook.hyperparameters()!r}" in source
+    assert "SAVE_SEED = SEEDS[0]" in source
+    assert make_notebook.hyperparameters()["revision"] == nli.cfg()["revision"]
+    # one source for the training code: the notebook cell is nli_train.py, which train_local imports
+    training = make_notebook.TRAINING_CODE.read_text(encoding="utf-8")
+    assert training in cells, "the notebook's training cell is not nlp/verify/nli_train.py: run make_notebook"
+    assert train_local.nli_train.__file__.endswith("nli_train.py") and train_local.hyperparameters is make_notebook.hyperparameters
+    assert "if seed == save_seed:" in training and training.count("model.save_pretrained(") == 1
 
 
 def test_summary_names_the_pairs_file():

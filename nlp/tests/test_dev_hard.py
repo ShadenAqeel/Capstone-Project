@@ -51,7 +51,14 @@ def test_every_sentence_is_in_its_report_once_and_states_its_value(claims):
         text = (HARD / row["report_file"]).read_text(encoding="utf-8")
         assert text.count(row["claim_text_ar"]) == 1 and row["claim_text_ar"] in sentences(text), row["claim_id"]
         value = normalize_value(row["claim_type"], row["claimed_value"])
-        assert B.states_value(row["claim_type"], value, row["claim_text_ar"]), row["claim_id"]
+        places = B.decimals(row["claimed_value"] or "0")
+        assert B.states_value(row["claim_type"], value, row["claim_text_ar"], places), row["claim_id"]
+
+
+def test_a_number_must_keep_its_precision():
+    assert B.states_value("disbursed", 2.3, "صُرف ما مجموعه 2.3 مليون دولار.", 1)
+    assert not B.states_value("disbursed", 2.3, "صُرف ما مجموعه 2.30 مليون دولار.", 1)
+    assert not B.states_value("pct", 86.0, "بلغت نسبة الصرف 86.0%.", 0)
 
 
 def test_rebuild_from_the_stored_answers_equals_the_committed_files(claims):

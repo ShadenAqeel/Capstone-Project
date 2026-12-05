@@ -16,7 +16,10 @@ Steps
    without a key or a call. The build stops before a call that could take its own spend past dev_hard.budget_usd.
 3. Check each rewrite by code. A rewrite is dropped, and counted by reason, when it is missing, is not one
    sentence, repeats the original, or does not state the claim's value in a form nlp.textnorm (and the rating and
-   status wordings of nlp/config/terms.yaml) reads back as exactly that value. An owner must appear as written.
+   status wordings of nlp/config/terms.yaml) reads back as exactly that value, numbers at the original's
+   precision. An owner must appear as written. Not checked by code: that a rating still names its kind, an
+   indicator its field, a closing date original or revised, an item description its item, and that an added
+   claim's Arabic rewrite does not describe an item the records hold (the check runs on the English name).
 4. Rebuild each report: the original text with every sentence replaced by its rewrite (a dropped claim's sentence
    is removed); the added claim goes at the end of the body. Header and closing line stay, so the report still
    names its project.
@@ -35,7 +38,7 @@ from nlp import data
 from nlp.dev.build_dev import CLAIM_COLUMNS, write_csv
 from nlp.extract.common import find_term, search_form, sentences
 from nlp.llm.client import LLMOutputError, LLMRequest, get_client, parse_json
-from nlp.schema import normalize_value
+from nlp.schema import CLAIM_TYPES, normalize_value
 from nlp.settings import NLP_ROOT, config_path, load_yaml, settings
 from nlp.textnorm import numbers_written, parse_amount, parse_date, parse_percent
 
@@ -137,16 +140,26 @@ def ask(rows_by_report: dict[str, list[dict]]) -> dict:
 
 # ---------------------------------------------------------------- checking a rewrite
 
-def states_value(claim_type: str, value, sentence: str) -> bool:
-    """Does the sentence state exactly this value, in a form our parsers read?"""
+def decimals(number: str) -> int:
+    number = number.replace(",", "").strip()
+    return len(number.split(".")[1]) if "." in number else 0
+
+
+def states_value(claim_type: str, value, sentence: str, places: int | None = None) -> bool:
+    """Does the sentence state exactly this value, in a form our parsers read? A number must also be written
+    with `places` decimals (the original's precision: 2.3 may not become 2.30), since the verifier rounds the
+    record to the precision the claim writes. An indicator's number may stand anywhere in the sentence."""
     if claim_type == "none":
         return True
-    if claim_type == "disbursed":
-        return parse_amount(sentence) == value
-    if claim_type == "pct":
-        return parse_percent(sentence) == value
-    if claim_type == "indicator":
-        return parse_percent(sentence) == value or value in [float(n) for n in numbers_written(sentence)]
+    if claim_type in ("disbursed", "pct", "indicator"):
+        written = [n for n in numbers_written(sentence) if float(n) == value]
+        if not written or (places is not None and all(decimals(n) != places for n in written)):
+            return False
+        if claim_type == "disbursed":
+            return parse_amount(sentence) == value
+        if claim_type == "pct":
+            return parse_percent(sentence) == value
+        return True
     if claim_type in ("closing", "closing_original", "task_finish"):
         found = {parse_date(sentence, day_first=True), parse_date(sentence)}
         return date.fromisoformat(value) in found
@@ -167,7 +180,8 @@ def check(row: dict, rewrite: dict | None) -> str:
         return "not one sentence"
     if search_form(sentence) == search_form(row["claim_text_ar"]):
         return "same as the original"
-    if not states_value(row["claim_type"], normalize_value(row["claim_type"], row["claimed_value"]), sentence):
+    value = normalize_value(row["claim_type"], row["claimed_value"])
+    if not states_value(row["claim_type"], value, sentence, decimals(row["claimed_value"] or "0")):
         return "value not readable as stated"
     return ""
 
@@ -223,6 +237,10 @@ def build() -> tuple[dict[str, str], list[dict], dict]:
         "kept": len(kept), "dropped": len(dropped),
         "dropped_by_reason": dict(Counter(d["reason"] for d in dropped)),
         "dropped_by_type": dict(sorted(Counter(d["claim_type"] for d in dropped).items())),
+        "dropped_by_value_kind": dict(sorted(Counter(
+            "repeat" if d["reason"].startswith("repeats") else
+            {"number": "number", "date": "date"}.get(CLAIM_TYPES[d["claim_type"]], "rating or status wording")
+            for d in dropped).items())),
         "kept_by_label": dict(sorted(Counter(r["label"] for r in kept).items())),
         "kept_by_type": dict(sorted(Counter(r["claim_type"] for r in kept).items())),
         "kept_added_claims": sum(r["template_id"] == "extra" for r in kept),

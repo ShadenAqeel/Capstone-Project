@@ -1,0 +1,14 @@
+{
+  "what": "LLM calls made by this run, from the client's spend ledger (nlp/cache/llm/ledger.jsonl) between the run's start and its save time",
+  "window_utc": [
+    "2026-12-05T19:47:41+00:00",
+    "2026-12-05T19:48:32+00:00"
+  ],
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "calls": 20,
+  "input_tokens": 44791,
+  "output_tokens": 8722,
+  "cost_usd": 0.008839
+}

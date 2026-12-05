@@ -21,6 +21,12 @@
     "task_finish": 4,
     "task_status": 3
   },
+  "dropped_by_value_kind": {
+    "date": 19,
+    "number": 9,
+    "rating or status wording": 8,
+    "repeat": 1
+  },
   "kept_by_label": {
     "consistent": 27,
     "contradicting": 22,

@@ -1,0 +1,46 @@
+{
+  "what": "dev_hard_dh2-rules-tfidf-v4_20261205-202029 by part (A: d01-d10, B: d11-d20)",
+  "A": {
+    "claims": 55,
+    "verification": {
+      "n": 55,
+      "accuracy": 0.7091,
+      "macro_f1": 0.7168,
+      "recall_contradicting": 0.55
+    },
+    "verification_by_type": {
+      "action_status": "1/1",
+      "closing": "5/5",
+      "closing_original": "5/5",
+      "disbursed": "5/5",
+      "indicator": "4/11",
+      "none": "9/9",
+      "pct": "5/5",
+      "rating": "3/5",
+      "task_finish": "1/4",
+      "task_status": "1/5"
+    }
+  },
+  "B": {
+    "claims": 53,
+    "verification": {
+      "n": 53,
+      "accuracy": 0.6981,
+      "macro_f1": 0.7055,
+      "recall_contradicting": 0.65
+    },
+    "verification_by_type": {
+      "action_owner": "0/4",
+      "action_status": "1/5",
+      "closing": "5/5",
+      "closing_original": "5/5",
+      "disbursed": "5/5",
+      "indicator": "1/4",
+      "none": "10/10",
+      "pct": "5/5",
+      "rating": "3/5",
+      "task_finish": "0/2",
+      "task_status": "2/3"
+    }
+  }
+}

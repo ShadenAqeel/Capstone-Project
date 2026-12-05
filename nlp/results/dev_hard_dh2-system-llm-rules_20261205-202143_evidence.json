@@ -1,0 +1,17 @@
+{
+  "what": "dev_hard_dh2-system-llm-rules_20261205-202143: evidence row chosen equals the gold evidence_ref",
+  "by_type": {
+    "action_owner": "0/4",
+    "action_status": "0/4",
+    "closing": "2/10",
+    "closing_original": "3/10",
+    "disbursed": "10/10",
+    "indicator": "0/10",
+    "pct": "8/10",
+    "rating": "5/10",
+    "task_finish": "0/5",
+    "task_status": "1/6"
+  },
+  "total": "29/79",
+  "right_label_wrong_row": []
+}

@@ -1,0 +1,25 @@
+# The 10 added claims of the hard development set: each is about an item the project's records do not hold
+# (an invented indicator, action or task, or an action or task of a project that has no action plan or task table).
+# Type is never none; label is not_enough_evidence. build_dev_hard.py checks that no record of the project names
+# the item. The sentence below is only the starting point: it is rewritten like every other claim.
+claims:
+  - {report: reports/d01.txt, type: indicator, item: "Kilometers of rural feeder roads paved", value: "35",
+     text: "بلغت القيمة الحالية لمؤشر «{item}» {value}."}
+  - {report: reports/d03.txt, type: indicator, item: "Number of solar irrigation pumps installed", value: "120",
+     text: "بلغت القيمة الحالية لمؤشر «{item}» {value}."}
+  - {report: reports/d05.txt, type: indicator, item: "Hospital beds added in district clinics", value: "18",
+     text: "بلغت القيمة المستهدفة لمؤشر «{item}» {value}."}
+  - {report: reports/d07.txt, type: indicator, item: "Farmers enrolled in index-based crop insurance", value: "2500",
+     text: "بلغت القيمة الحالية لمؤشر «{item}» {value}."}
+  - {report: reports/d15.txt, type: action_status, item: "Establish a telephone grievance hotline for contractors",
+     value: "Completed", text: "حالة الإجراء «{item}»: مكتمل."}
+  - {report: reports/d02.txt, type: action_status, item: "Publish quarterly procurement audit summaries",
+     value: "In Progress", text: "حالة الإجراء «{item}»: قيد التنفيذ."}
+  - {report: reports/d19.txt, type: action_owner, item: "Adopt an electronic archive for tender records",
+     value: "Ministry of Planning", text: "الجهة المسؤولة عن الإجراء «{item}» هي Ministry of Planning."}
+  - {report: reports/d08.txt, type: task_status, item: "Install site information boards", item_ar: "تركيب لوحات المعلومات في المواقع",
+     value: "Completed", text: "مهمة «{item_ar}» مكتملة."}
+  - {report: reports/d10.txt, type: task_finish, item: "Conduct a beneficiary satisfaction survey", item_ar: "إجراء مسح لرضا المستفيدين",
+     value: "2025-09-30", text: "موعد انتهاء مهمة «{item_ar}» هو 30/09/2025."}
+  - {report: reports/d11.txt, type: task_status, item: "Recruit the monitoring and evaluation officer", item_ar: "تعيين مسؤول المتابعة والتقييم",
+     value: "In Progress", text: "مهمة «{item_ar}» قيد التنفيذ."}

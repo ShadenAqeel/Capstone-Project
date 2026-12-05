@@ -1,4 +1,5 @@
-"""The two functions the rest of the team calls (project plan, section 7). Stubs until built.
+"""The two functions the rest of the team calls (project plan, section 7). extract_claims is llm-v1,
+verify is rules-tfidf; step 5 declares the final methods.
 
     extract_claims(text) -> [{claim, project, type, value, date}]
     verify(claim)        -> {label, evidence, reason}

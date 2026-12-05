@@ -46,6 +46,9 @@ class Tables:
 
     @classmethod
     def from_rows(cls, reports: list[dict], facts: list[dict], portfolios: dict[str, list[dict]]) -> "Tables":
+        choice = settings()["verification"]["evidence_report"]
+        if choice != "latest":   # open question 1: only the latest report is implemented
+            raise ValueError(f"verification.evidence_report: {choice!r} is not implemented, only 'latest'")
         latest: dict[str, dict] = {}
         for r in reports:
             key = (r["report_date"], float(r.get("seq_no") or 0), r["doc_id"])

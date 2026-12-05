@@ -1,0 +1,93 @@
+# Sentence templates and vocabulary for the development set (SPEC step 1). Our own wordings: the test's are unknown.
+# Each claim type has at least three wordings. The one marked dev_only is used in the development reports
+# but never in training pairs (step 4), so the development score includes one wording the model never saw.
+# Placeholders: {amount} {currency} {pct} {date} {rating} {rating_kind} {action} {status} {owner}
+# {indicator} {field} {value} {task} {n}. Values are rendered by nlp/dev/build_dev.py.
+
+templates:
+  disbursed:
+    - {id: disbursed-1, text: "بلغ إجمالي المبالغ المصروفة من التمويل {amount} مليون {currency}."}
+    - {id: disbursed-2, text: "وصلت المدفوعات التراكمية للمشروع إلى {amount} مليون {currency} حتى تاريخه."}
+    - {id: disbursed-3, dev_only: true, text: "تم صرف ما مجموعه {amount} مليون {currency} من قيمة القرض."}
+  pct:
+    - {id: pct-1, text: "بلغت نسبة الصرف {pct}% من إجمالي التمويل."}
+    - {id: pct-2, text: "وصلت نسبة المبالغ المصروفة إلى {pct} في المائة من قيمة التمويل."}
+    - {id: pct-3, dev_only: true, text: "صُرف {pct}٪ من التمويل المعتمد للمشروع."}
+  closing:
+    - {id: closing-1, text: "تاريخ إغلاق المشروع الساري هو {date}."}
+    - {id: closing-2, text: "يُغلق المشروع في {date} وفق آخر تعديل معتمد."}
+    - {id: closing-3, dev_only: true, text: "من المقرر أن ينتهي العمل بالمشروع في {date}."}
+  closing_original:
+    - {id: closing_original-1, text: "كان تاريخ الإغلاق الأصلي للمشروع {date}."}
+    - {id: closing_original-2, text: "حُدد تاريخ الإغلاق الأصلي عند الموافقة على المشروع بيوم {date}."}
+    - {id: closing_original-3, dev_only: true, text: "نصت اتفاقية التمويل في الأصل على إغلاق المشروع في {date}."}
+  rating:
+    - {id: rating-1, text: "تم تقييم {rating_kind} بدرجة «{rating}»."}
+    - {id: rating-2, text: "جاء تقييم {rating_kind} في هذه الفترة {rating}."}
+    - {id: rating-3, dev_only: true, text: "حصل المشروع على تقييم «{rating}» في {rating_kind}."}
+  action_status:
+    - {id: action_status-1, text: "حالة الإجراء «{action}»: {status}."}
+    - {id: action_status-2, text: "الإجراء «{action}» {status} حتى الآن."}
+    - {id: action_status-3, dev_only: true, text: "فيما يخص الإجراء «{action}»، فإنه {status}."}
+  action_owner:
+    - {id: action_owner-1, text: "تتولى جهة {owner} مسؤولية الإجراء «{action}»."}
+    - {id: action_owner-2, text: "الجهة المسؤولة عن الإجراء «{action}» هي {owner}."}
+    - {id: action_owner-3, dev_only: true, text: "يقع تنفيذ الإجراء «{action}» على عاتق {owner}."}
+  indicator:
+    - {id: indicator-1, text: "بلغت {field} لمؤشر «{indicator}» {value}."}
+    - {id: indicator-2, text: "وفق آخر قياس، {field} لمؤشر «{indicator}» هي {value}."}
+    - {id: indicator-3, dev_only: true, text: "{field} للمؤشر «{indicator}»: {value}."}
+  task_finish:
+    - {id: task_finish-1, text: "من المخطط أن تنتهي مهمة «{task}» في {date}."}
+    - {id: task_finish-2, text: "موعد الانتهاء المخطط لمهمة «{task}» هو {date}."}
+    - {id: task_finish-3, dev_only: true, text: "ستكتمل مهمة «{task}» بحسب الخطة في {date}."}
+  task_status:
+    - {id: task_status-1, text: "مهمة «{task}» {status}."}
+    - {id: task_status-2, text: "حالة مهمة «{task}» حاليًا: {status}."}
+    - {id: task_status-3, dev_only: true, text: "أفاد فريق المشروع بأن مهمة «{task}» {status}."}
+  none:                                   # statements no record holds
+    - {id: none-1, text: "عقد فريق المشروع ورشة عمل مع الجهات الشريكة لمراجعة خطة العمل."}
+    - {id: none-2, text: "زار فريق الإشراف {n} مواقع ميدانية خلال الفترة."}
+    - {id: none-3, text: "تم تعيين منسق جديد لوحدة إدارة المشروع."}
+    - {id: none-4, text: "أبدت المجتمعات المحلية رضاها عن الخدمات المقدمة."}
+    - {id: none-5, text: "شارك {n} موظفًا في برنامج تدريبي حول إدارة المشتريات."}
+    - {id: none-6, text: "تم تحديث دليل الإجراءات المالية للمشروع."}
+    - {id: none-7, text: "عُقد اجتماع التنسيق الفصلي مع الجهات المانحة."}
+    - {id: none-8, dev_only: true, text: "اعتمدت اللجنة التوجيهية خطة الاتصال الخاصة بالمشروع."}
+
+# How record values are written in Arabic. Several wordings per value; one is drawn per claim.
+currency: {USD: ["دولار أمريكي", "دولار"], EUR: ["يورو"]}
+rating_kind: {pdo_curr: "التقدم نحو تحقيق الهدف الإنمائي", ip_curr: "التقدم في التنفيذ"}
+rating:
+  Highly Satisfactory: ["مرضٍ جدًا", "مرضٍ للغاية"]
+  Satisfactory: ["مرضٍ"]
+  Moderately Satisfactory: ["مرضٍ إلى حد ما", "مرضٍ بدرجة متوسطة"]
+  Moderately Unsatisfactory: ["غير مرضٍ إلى حد ما"]
+  Unsatisfactory: ["غير مرضٍ"]
+  Highly Unsatisfactory: ["غير مرضٍ للغاية"]
+rating_scale: [Highly Unsatisfactory, Unsatisfactory, Moderately Unsatisfactory, Moderately Satisfactory, Satisfactory, Highly Satisfactory]
+action_status:
+  Completed: ["مكتمل", "تم إنجازه"]
+  In Progress: ["قيد التنفيذ", "جارٍ العمل عليه"]
+  Delayed: ["متأخر"]
+  Not Yet Due: ["لم يحن موعده بعد"]
+  Dropped: ["تم إلغاؤه"]
+task_status:
+  Completed: ["مكتملة", "أُنجزت"]
+  In progress: ["قيد التنفيذ", "جارية"]
+  Not started: ["لم تبدأ بعد", "لم يبدأ العمل عليها"]
+indicator_field: {current: "القيمة الحالية", target: "القيمة المستهدفة"}
+
+# The invented task table (nlp/dev/dev_portfolio.csv): generic tasks, in plan order.
+tasks:
+  - {en: "Prepare bidding documents", ar: "إعداد وثائق المناقصة"}
+  - {en: "Select the supervision consultant", ar: "اختيار الاستشاري المشرف"}
+  - {en: "Baseline survey", ar: "إجراء المسح المرجعي"}
+  - {en: "Award the main works contract", ar: "ترسية عقد الأعمال الرئيسي"}
+  - {en: "Train implementing staff", ar: "تدريب الكوادر المنفذة"}
+  - {en: "Install the monitoring system", ar: "تركيب نظام الرصد والمتابعة"}
+  - {en: "Mid-term review", ar: "المراجعة المرحلية"}
+roles: [PMU, Ministry of Planning, Ministry of Finance, Line Ministry, Consultant, World Bank Task Team]
+header: "تقرير حالة المشروع: {project_name} ({project_id})"
+header_date: "تاريخ التقرير: {date}"
+closing_line: "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."

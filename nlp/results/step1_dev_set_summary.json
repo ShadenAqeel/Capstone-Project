@@ -1,0 +1,72 @@
+{
+  "what": "step 1: development set built by nlp/dev/build_dev.py (counts from nlp/dev/dev_claims.csv)",
+  "reports": 20,
+  "claims": 100,
+  "projects": 19,
+  "labels": {
+    "contradicting": 40,
+    "consistent": 40,
+    "not_enough_evidence": 20
+  },
+  "by_type": {
+    "action_owner": {
+      "consistent": 3,
+      "contradicting": 1
+    },
+    "action_status": {
+      "consistent": 1,
+      "contradicting": 3
+    },
+    "closing": {
+      "consistent": 5,
+      "contradicting": 5
+    },
+    "closing_original": {
+      "consistent": 5,
+      "contradicting": 5
+    },
+    "disbursed": {
+      "consistent": 5,
+      "contradicting": 5
+    },
+    "indicator": {
+      "consistent": 5,
+      "contradicting": 5
+    },
+    "none": {
+      "not_enough_evidence": 20
+    },
+    "pct": {
+      "consistent": 5,
+      "contradicting": 5
+    },
+    "rating": {
+      "consistent": 5,
+      "contradicting": 5
+    },
+    "task_finish": {
+      "consistent": 3,
+      "contradicting": 3
+    },
+    "task_status": {
+      "consistent": 3,
+      "contradicting": 3
+    }
+  },
+  "error_types": {
+    "inflated_amount": 5,
+    "wrong_target": 3,
+    "wrong_percentage": 4,
+    "overstated_rating": 5,
+    "wrong_indicator_value": 2,
+    "wrong_date": 9,
+    "premature_completion": 4,
+    "wrong_finish_date": 3,
+    "wrong_status": 2,
+    "outdated_closing_date": 1,
+    "inflated_percentage": 1,
+    "wrong_owner": 1
+  },
+  "claims_with_dev_only_wording": 38,
+  "tasks_in_dev_portfolio": 24
+}

@@ -1,6 +1,6 @@
 # Every value tuned on the development set lives here; prompts live in nlp/prompts/.
 # Nothing tuned is written into the code. Step 5 freezes this file before the final test.
-version: 9            # raise by one whenever a value below changes
+version: 10           # raise by one whenever a value below changes
 
 llm:                  # the client in nlp/llm/client.py. The key is read from .env by the SDK, never written here
   provider: anthropic
@@ -52,3 +52,15 @@ verification:         # step 3, rules + TF-IDF
   evidence_report: latest            # the project's latest report in reports.csv is the evidence (open question 1)
   min_item_similarity: 0.6           # a «quoted name» matches an indicator, action or task at this cosine or above;
                                      # set from the invented near-miss names in test_verify_rules.py, not tuned on dev
+  nli:                               # step 4: nlp/verify/nli.py and hybrid.py
+    model: MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7    # MIT; chosen from the Hub on 2026-12-05
+    revision: b5113eb38ab63efdd7f280f8c144ea8b13f978ce                  # pinned; not tuned
+    max_length: 256                  # tokens of premise + hypothesis; not tuned
+    batch_size: 16                   # inference batch on CPU; not tuned
+    finetuned_path: models/nli-finetuned      # relative to nlp/; git-ignored. Copied from MyDrive/pmo-m2-nli/
+    threshold_grid: [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+    # Thresholds on 1 - P(neutral), chosen on part A of dev_hard only (nlp/scripts/tune_threshold.py;
+    # nlp/results/step4_threshold_<method>.json). null until chosen.
+    tau_zero_shot: 0.5                # step4_threshold_zero_shot.json
+    tau_finetuned: null
+    tau_about_hybrid: null

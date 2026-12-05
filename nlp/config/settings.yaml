@@ -1,6 +1,6 @@
 # Every value tuned on the development set lives here; prompts live in nlp/prompts/.
 # Nothing tuned is written into the code. Step 5 freezes this file before the final test.
-version: 4            # raise by one whenever a value below changes
+version: 5            # raise by one whenever a value below changes
 
 llm:                  # the client in nlp/llm/client.py. The key is read from .env by the SDK, never written here
   provider: anthropic
@@ -35,4 +35,6 @@ extraction:           # step 2
 verification:         # step 3, rules + TF-IDF
   rules_file: config/verification.yaml
   evidence_report: latest            # the project's latest report in reports.csv is the evidence (open question 1)
-  min_similarity: 0.1                # TF-IDF cosine below which no indicator, action or task matches the claim; not tuned
+  min_similarity: 0.1                # TF-IDF cosine below which no rating kind matches the claim; not tuned
+  min_item_similarity: 0.6           # a «quoted name» matches an indicator, action or task at this cosine or above;
+                                     # set from the invented near-miss names in test_verify_rules.py, not tuned on dev

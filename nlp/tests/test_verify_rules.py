@@ -107,7 +107,19 @@ def test_missing_evidence_is_never_contradicting(claim_type, value, project):
     assert check("جملة عن المشروع.", claim_type, value, project)["label"] == "not_enough_evidence"
 
 
-def test_an_unmatched_item_gives_not_enough_evidence(monkeypatch):
-    from nlp.verify import rules
-    monkeypatch.setattr(rules, "settings", lambda: {"verification": {"min_similarity": 0.9, "rules_file": "config/verification.yaml"}})
-    assert check("الإجراء «Build a bridge» مكتمل.", "action_status", "Completed")["label"] == "not_enough_evidence"
+@pytest.mark.parametrize("sentence, claim_type, value", [
+    ("الإجراء «Build a bridge» مكتمل.", "action_status", "Completed"),
+    ("الإجراء «Publish annual audit reports online» مكتمل.", "action_status", "Completed"),   # shares words with a row
+    ("الإجراء «Hire a procurement specialist» مكتمل.", "action_status", "Completed"),
+    ("القيمة الحالية لمؤشر «Schools built» 12.", "indicator", 12.0),
+    ("مهمة «إعداد التقرير السنوي» قيد التنفيذ.", "task_status", "In Progress"),
+    ("الإجراء مكتمل.", "action_status", "Completed"),                                        # names no item
+])
+def test_an_item_not_in_the_records_gives_not_enough_evidence(sentence, claim_type, value):
+    """At the default thresholds: a claim about another item is never compared with the closest row."""
+    assert check(sentence, claim_type, value)["label"] == "not_enough_evidence"
+
+
+def test_without_quotes_the_item_name_must_appear_whole():
+    v = check("The action Hire environmental specialist is in progress.", "action_status", "In Progress")
+    assert v["label"] == "contradicting" and v["evidence"]["ref"] == "D2|action_plan|Hire environmental specialist|status"

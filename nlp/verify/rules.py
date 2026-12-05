@@ -5,8 +5,10 @@ tables as an optional parameter.
    disbursed, pct, closing, closing_original, rating  -> the project's latest report in reports.csv
    indicator, action_status, action_owner             -> that report's rows in facts.csv
    task_finish, task_status                           -> the project's tasks in the portfolio tables
-   When several rows qualify (indicators, action items, tasks, the three ratings) TF-IDF over character n-grams
-   picks the one closest to the claim sentence; below verification.min_similarity none qualifies.
+   When several rows qualify (indicators, action items, tasks) the claim must name the item: a «quoted name» is
+   matched by TF-IDF over character n-grams and must reach verification.min_item_similarity; without a quoted
+   name the item's own name must appear whole in the sentence. Otherwise no row qualifies. Ratings pick their
+   kind by TF-IDF over the kind descriptions in nlp/config/verification.yaml.
 2. Compare. A number is consistent when it equals the record rounded to the precision the claim writes
    (45 against 45.27 is consistent, 60 is not). Dates must be equal. Ratings, statuses and owners are compared
    in the record's English form, Arabic wordings mapped through nlp/config/terms.yaml.
@@ -23,7 +25,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 from nlp import data
-from nlp.extract.common import find_term, search_form, without_quotes
+from nlp.extract.common import QUOTED, find_term, search_form, without_quotes
 from nlp.schema import CLAIM_TYPES
 from nlp.settings import config_path, load_yaml, settings
 from nlp.textnorm import numbers_written
@@ -63,6 +65,8 @@ class Tables:
 
 @lru_cache(maxsize=2)
 def default_tables(folder: Path | None = None) -> Tables:
+    """Evidence for lookup only. These tables hold held-out task rows (data/demo_portfolio.csv): never build
+    training or development examples from them."""
     folder = folder or data.data_dir()
     portfolios = {}
     for relative in rules()["portfolio_files"]:
@@ -90,6 +94,26 @@ def best_match(query: str, candidates: list[str]) -> tuple[int, float] | None:
     if scores[best] < settings()["verification"]["min_similarity"]:
         return None
     return best, float(scores[best])
+
+
+def match_item(sentence: str, names: list[list[str]]) -> int | None:
+    """Index of the item the claim names, or None. names[i] lists item i's names (e.g. English and Arabic).
+
+    A «quoted name» in the sentence is compared with every name by TF-IDF; the best must reach
+    verification.min_item_similarity. Without a quoted name, an item qualifies only when one of its names appears
+    whole in the sentence (the longest such name wins)."""
+    quoted = [q[1:-1] for q in QUOTED.findall(sentence)]
+    flat = [(i, n) for i, item in enumerate(names) for n in item if n and n.strip()]
+    if not flat:
+        return None
+    if quoted:
+        found = best_match(" ".join(quoted), [n for _, n in flat])
+        if found is None or found[1] < settings()["verification"]["min_item_similarity"]:
+            return None
+        return flat[found[0]][0]
+    text = search_form(sentence)
+    whole = [(len(n), i) for i, n in flat if search_form(n) in text]
+    return max(whole)[1] if whole else None
 
 
 # ---------------------------------------------------------------- comparing
@@ -146,10 +170,10 @@ def find_evidence(claim: dict, tables: Tables) -> tuple[dict | None, str]:
         tasks = tables.tasks_by_project.get(project, [])
         if not tasks:
             return None, f"no task table for project {project}"
-        found = best_match(sentence, [f"{t['task_name']} {t.get('task_name_ar', '')}" for _, t in tasks])
+        found = match_item(sentence, [[t["task_name"], t.get("task_name_ar", "")] for _, t in tasks])
         if found is None:
             return None, "no task of the project matches the claim"
-        name, task = tasks[found[0]]
+        name, task = tasks[found]
         column = TASK_FIELDS[claim_type]
         return {"file": name, "ref": f"{task['task_id']}:{column}", "value": task[column]}, ""
 
@@ -178,10 +202,10 @@ def find_evidence(claim: dict, tables: Tables) -> tuple[dict | None, str]:
         rows = [f for f in facts if f["section"] == "action_plan" and f["field"] == field]
     if not rows:
         return None, f"the latest report of {project} has no {'indicator' if claim_type == 'indicator' else 'action plan'} rows"
-    found = best_match(sentence, [f["item"] for f in rows])
+    found = match_item(sentence, [[f["item"]] for f in rows])
     if found is None:
         return None, "no item of the latest report matches the claim"
-    row = rows[found[0]]
+    row = rows[found]
     return {"file": "facts.csv", "ref": f"{doc}|{row['section']}|{row['item']}|{row['field']}", "value": row["value"]}, ""
 
 

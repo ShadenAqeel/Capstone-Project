@@ -4,7 +4,8 @@
 
 Writes, under nlp/dev/:
     reports/dNN.txt      one short Arabic status report per file
-    dev_claims.csv       the labeled claims, in the columns of the test file (plus template_id)
+    dev_claims.csv       the labeled claims, in the columns of the test file, plus template_id and value_text
+                         (the words of the sentence that state the value, used to show the LLM extractor examples)
     dev_portfolio.csv    an invented task table for a few development projects, in demo_portfolio.csv's columns
 
 Only val-split projects are used (nlp.data.projects_in("val"), which never returns a held-out project).
@@ -31,11 +32,14 @@ from nlp.textnorm import format_date_long
 DEV_DIR = NLP_ROOT / "dev"
 TEMPLATES_FILE = DEV_DIR / "templates.yaml"
 CLAIM_COLUMNS = ("claim_id", "report_file", "project_id", "claim_text_ar", "claim_type", "claimed_value", "label",
-                 "true_value", "evidence_file", "evidence_ref", "error_type", "checked_by", "template_id")
+                 "true_value", "evidence_file", "evidence_ref", "error_type", "checked_by", "template_id", "value_text")
 PORTFOLIO_COLUMNS = ("project_id", "project_name", "task_id", "task_name", "task_name_ar", "duration_days",
                      "predecessors", "planned_start", "planned_finish", "status", "pct_complete", "status_date",
                      "responsible", "accountable", "consulted", "informed")
 TO_INDIC = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+VALUE_FIELD = {"disbursed": "amount", "pct": "pct", "closing": "date", "closing_original": "date", "rating": "rating",
+               "action_status": "status", "action_owner": "owner", "indicator": "value", "task_finish": "date",
+               "task_status": "status"}
 WRITTEN_UNITS = {"Number": "", "Percentage": "%"}       # indicator units whose values are written as numbers
 
 
@@ -346,14 +350,15 @@ def build(folder: Path | None = None) -> tuple[dict[str, str], list[dict], list[
             fill, value, error = writer.claim(ev, label)
             claims.append({"claim_type": claim_type, "label": label, "text": template["text"].format(**fill),
                            "claimed_value": value, "true_value": ev.true_value, "evidence_file": ev.evidence_file,
-                           "evidence_ref": ev.evidence_ref, "error_type": error, "template_id": template["id"]})
+                           "evidence_ref": ev.evidence_ref, "error_type": error, "template_id": template["id"],
+                           "value_text": fill[VALUE_FIELD[claim_type]]})
         for _ in range(cfg["per_report"]["not_enough_evidence"]):
             template = rng.choice(vocab["templates"]["none"])
             type_count["none"] += 1
             text = template["text"].format(n=writer.digits(str(rng.randint(2, 12))))
             claims.append({"claim_type": "none", "label": "not_enough_evidence", "text": text, "claimed_value": "",
                            "true_value": "", "evidence_file": "", "evidence_ref": "", "error_type": "",
-                           "template_id": template["id"]})
+                           "template_id": template["id"], "value_text": ""})
         rng.shuffle(claims)
         texts = [c["text"] for c in claims]
         if len(set(texts)) != len(texts):
@@ -367,7 +372,7 @@ def build(folder: Path | None = None) -> tuple[dict[str, str], list[dict], list[
                          "claim_text_ar": c["text"], "claim_type": c["claim_type"], "claimed_value": c["claimed_value"],
                          "label": c["label"], "true_value": c["true_value"], "evidence_file": c["evidence_file"],
                          "evidence_ref": c["evidence_ref"], "error_type": c["error_type"], "checked_by": "",
-                         "template_id": c["template_id"]})
+                         "template_id": c["template_id"], "value_text": c["value_text"]})
     return reports, rows, portfolio
 
 

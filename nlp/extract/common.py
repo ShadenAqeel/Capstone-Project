@@ -9,7 +9,7 @@ from functools import lru_cache
 
 from nlp.schema import CLAIM_TYPES
 from nlp.settings import config_path, load_yaml, settings
-from nlp.textnorm import normalize_arabic, parse_amount, parse_date, parse_percent
+from nlp.textnorm import normalize_arabic, parse_amount, parse_date, parse_percent, with_number_words
 
 PROJECT_ID = re.compile(r"(?<![A-Za-z0-9])P\d{6}(?!\d)")
 ARABIC_LETTER = re.compile(r"[ء-ي]")
@@ -71,7 +71,7 @@ def find_term(kind: str, text: str) -> str | None:
 
 
 def first_number(text: str) -> float | None:
-    m = _NUMBER.search(normalize_arabic(text))
+    m = _NUMBER.search(with_number_words(text))           # numbers in words are read as digits (textnorm)
     return float(m.group().replace(",", "")) if m else None
 
 

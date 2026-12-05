@@ -1,0 +1,19 @@
+# Wordings of record values, read by extraction (to give a value its record form) and by verification (step 3).
+# Keys are matched on normalize_arabic(text).casefold(), longest first, as whole words.
+# Written from general Arabic usage, wider than the development templates.
+
+rating:
+  Highly Satisfactory: ["مرض جدا", "مرض للغايه", "مرض بدرجه عاليه", "highly satisfactory"]
+  Satisfactory: ["مرض", "مرضي", "satisfactory"]
+  Moderately Satisfactory: ["مرض الى حد ما", "مرض بدرجه متوسطه", "مرض نسبيا", "moderately satisfactory"]
+  Moderately Unsatisfactory: ["غير مرض الى حد ما", "غير مرض بدرجه متوسطه", "غير مرض نسبيا", "moderately unsatisfactory"]
+  Unsatisfactory: ["غير مرض", "غير مرضي", "unsatisfactory"]
+  Highly Unsatisfactory: ["غير مرض للغايه", "غير مرض جدا", "غير مرض اطلاقا", "highly unsatisfactory"]
+
+status:                     # action-plan items and portfolio tasks
+  Completed: ["مكتمل", "مكتمله", "اكتمل", "اكتملت", "منجز", "منجزه", "تم انجازه", "تم انجازها", "انجز", "انجزت", "completed", "complete"]
+  In Progress: ["قيد التنفيذ", "قيد الانجاز", "جار العمل عليه", "جار العمل عليها", "جار تنفيذه", "جاري", "جاريه", "in progress", "ongoing"]
+  Delayed: ["متاخر", "متاخره", "delayed"]
+  Not Yet Due: ["لم يحن موعده", "لم يحن موعدها", "not yet due"]
+  Dropped: ["ملغى", "ملغي", "ملغاه", "تم الغاوه", "تم الغاوها", "الغي", "الغيت", "dropped", "cancelled"]
+  Not started: ["لم تبدا", "لم يبدا", "لم يبدا العمل عليها", "لم يبدا العمل عليه", "not started", "not yet started"]

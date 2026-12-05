@@ -1,0 +1,72 @@
+"""Extraction: sentences, project, value parsing, and the regex-v1 rules. Sentences are invented for these tests."""
+import pytest
+
+from nlp.extract import common as C
+from nlp.extract import regex_v1
+from nlp.schema import check_claim
+
+
+def test_sentences_keep_quoted_names_and_numbers_whole():
+    text = ("تقرير حالة المشروع: Test Project (P000001)\nتاريخ التقرير: 1 يناير 2030\n\n"
+            "بلغ الصرف 12.5 مليون دولار. حالة الإجراء «Hire staff. Then train them.»: مكتمل.\n\nهل تم ذلك؟")
+    assert C.sentences(text) == ["بلغ الصرف 12.5 مليون دولار.", "حالة الإجراء «Hire staff. Then train them.»: مكتمل.",
+                                 "هل تم ذلك؟"]
+    for s in C.sentences(text):
+        assert s in text
+
+
+def test_project_only_when_the_text_names_exactly_one():
+    assert C.project_of("مشروع (P000001) و P000001") == "P000001"
+    assert C.project_of("P000001 و P000002") is None
+    assert C.project_of("لا يوجد رقم") is None
+    assert C.project_of("XP0000012") is None
+
+
+@pytest.mark.parametrize("words, expected", [
+    ("مرضٍ إلى حد ما", "Moderately Satisfactory"),
+    ("غير مرضٍ إلى حد ما", "Moderately Unsatisfactory"),
+    ("غيرُ مرضٍ", "Unsatisfactory"),
+    ("مرضٍ جدًا", "Highly Satisfactory"),
+    ("مرضٍ", "Satisfactory"),
+    ("Moderately Satisfactory", "Moderately Satisfactory"),
+    ("ممتاز", None),
+])
+def test_ratings_to_record_form(words, expected):
+    assert C.parse_value("rating", words, words) == expected
+
+
+@pytest.mark.parametrize("words, expected", [
+    ("تم إنجازه", "Completed"), ("قيد التنفيذ", "In Progress"), ("لم يبدأ العمل عليها", "Not started"),
+    ("متأخر", "Delayed"), ("لم يحن موعده بعد", "Not Yet Due"), ("تم إلغاؤه", "Dropped"), ("غامض", None),
+])
+def test_statuses_to_record_form(words, expected):
+    assert C.parse_value("action_status", words, words) == expected
+
+
+def test_numbers_and_dates():
+    assert C.parse_value("disbursed", "٣٣٫٢ مليون دولار", "x") == 33.2
+    assert C.parse_value("pct", "٧١٪", "x") == 71.0
+    assert C.parse_value("indicator", "71%", "x") == 71.0
+    assert C.parse_value("indicator", "١٢٣٤.", "x") == 1234.0
+    assert C.parse_value("closing", "05/06/2031", "ينتهي في 05/06/2031.") == "2031-06-05"   # Arabic text: day first
+    assert C.parse_value("closing", "05/06/2031", "closes on 05/06/2031.") is None           # order unknown
+    assert C.parse_value("action_owner", "  Ministry  of Water ", "x") == "Ministry of Water"
+    assert C.parse_value("none", "anything", "x") is None
+
+
+@pytest.mark.parametrize("sentence, claim_type, value", [
+    ("بلغت المبالغ المصروفة 12.5 مليون دولار.", "disbursed", 12.5),
+    ("وصلت نسبة الصرف إلى 61 في المائة.", "pct", 61.0),
+    ("يُغلق المشروع في 15 مارس 2031.", "closing", "2031-03-15"),
+    ("كان تاريخ الإغلاق الأصلي 15/03/2031.", "closing_original", "2031-03-15"),
+    ("جاء تقييم التقدم في التنفيذ مرضٍ إلى حد ما.", "rating", "Moderately Satisfactory"),
+    ("حالة الإجراء «Raise inspections by 20% in 2031»: متأخر.", "action_status", "Delayed"),
+    ("الجهة المسؤولة عن الإجراء «Publish 4 reports» هي Ministry of Water.", "action_owner", "Ministry of Water"),
+    ("بلغت القيمة الحالية لمؤشر «Schools built in 2030» 17.", "indicator", 17.0),
+    ("موعد انتهاء مهمة «تدريب الفرق» هو 15/03/2031.", "task_finish", "2031-03-15"),
+    ("مهمة «تدريب الفرق» قيد التنفيذ.", "task_status", "In Progress"),
+    ("عقد الفريق ثلاثة اجتماعات.", "none", None),
+])
+def test_regex_rules(sentence, claim_type, value):
+    [claim] = regex_v1.extract(f"تقرير (P000001)\n\n{sentence}")
+    assert check_claim(claim) == {"claim": sentence, "project": "P000001", "type": claim_type, "value": value, "date": None}

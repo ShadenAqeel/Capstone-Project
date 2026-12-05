@@ -1,0 +1,10 @@
+# regex-v1 (step 2): which words make a sentence a claim of each type. Matched as substrings of
+# normalize_arabic(sentence).casefold(), outside «quoted names». General domain words, not the development templates.
+action: ["اجراء", "action"]
+task: ["مهمه", "task"]
+owner: ["مسوول", "مسووليه", "عاتق", "تتولى", "يتولى", "responsib"]
+indicator: ["موشر", "indicator"]
+rating: ["تقييم", "تصنيف", "rated", "rating"]
+closing: ["اغلاق", "ينتهي", "يغلق", "انتهاء", "closing", "close"]
+original: ["الاصلي", "في الاصل", "original"]
+disbursement: ["صرف", "مصروف", "مدفوع", "disburs"]

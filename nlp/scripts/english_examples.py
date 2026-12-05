@@ -25,8 +25,9 @@ def main(n: int = 3) -> None:
     for r in chosen:
         text = r["key_issues"]
         examples.append({"doc_id": r["doc_id"], "project_id": r["project_id"], "text": text,
-                         "regex-v1": regex_v1.extract(text), "llm-v1": llm_v1.extract(text)})
-    OUT.write_text(json.dumps({"what": __doc__.strip().splitlines()[0], "examples": examples,
+                         "regex": regex_v1.extract(text), "llm": llm_v1.extract(text)})
+    from nlp.evalkit.run import repo_state
+    OUT.write_text(json.dumps({"what": __doc__.strip().splitlines()[0], "repo": repo_state(), "examples": examples,
                                "llm_run_stats": llm_v1.run_stats()}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(examples)} reports -> {OUT}")
 

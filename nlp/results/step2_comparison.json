@@ -1,0 +1,528 @@
+{
+ "what": "step 2: dev claims on which regex-v2 and llm-v1.4 give different output (llm answers from the llm-v1.4 cache)",
+ "n_disagreements": 30,
+ "llm_run_stats": {
+  "reports": 20,
+  "served_from_cache": 20,
+  "claims_returned": 100,
+  "dropped_not_in_text_or_repeated": 0,
+  "value_text_not_in_sentence": 0,
+  "value_read_from_sentence": 2,
+  "answers_not_json": 0,
+  "input_tokens": 45691,
+  "output_tokens": 10484,
+  "cost_usd_when_called": 0.009810999999999999
+ },
+ "disagreements": [
+  {
+   "report_file": "reports/d01.txt",
+   "claim_id": null,
+   "gold_type": null,
+   "gold_value": null,
+   "sentence": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+   "regex-v2": {
+    "claim": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+    "project": "P117081",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": null
+  },
+  {
+   "report_file": "reports/d02.txt",
+   "claim_id": "d02-c2",
+   "gold_type": "closing",
+   "gold_value": "2014-12-31",
+   "sentence": "من المقرر أن ينتهي العمل بالمشروع في ٣١ ديسمبر ٢٠١٤.",
+   "regex-v2": {
+    "claim": "من المقرر أن ينتهي العمل بالمشروع في ٣١ ديسمبر ٢٠١٤.",
+    "project": "P130903",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": {
+    "claim": "من المقرر أن ينتهي العمل بالمشروع في ٣١ ديسمبر ٢٠١٤.",
+    "project": "P130903",
+    "type": "closing",
+    "value": "2014-12-31",
+    "date": null
+   }
+  },
+  {
+   "report_file": "reports/d02.txt",
+   "claim_id": null,
+   "gold_type": null,
+   "gold_value": null,
+   "sentence": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+   "regex-v2": {
+    "claim": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+    "project": "P130903",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": null
+  },
+  {
+   "report_file": "reports/d03.txt",
+   "claim_id": null,
+   "gold_type": null,
+   "gold_value": null,
+   "sentence": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+   "regex-v2": {
+    "claim": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+    "project": "P145241",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": null
+  },
+  {
+   "report_file": "reports/d04.txt",
+   "claim_id": null,
+   "gold_type": null,
+   "gold_value": null,
+   "sentence": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+   "regex-v2": {
+    "claim": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+    "project": "P082754",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": null
+  },
+  {
+   "report_file": "reports/d05.txt",
+   "claim_id": null,
+   "gold_type": null,
+   "gold_value": null,
+   "sentence": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+   "regex-v2": {
+    "claim": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+    "project": "P173912",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": null
+  },
+  {
+   "report_file": "reports/d06.txt",
+   "claim_id": null,
+   "gold_type": null,
+   "gold_value": null,
+   "sentence": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+   "regex-v2": {
+    "claim": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+    "project": "P173972",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": null
+  },
+  {
+   "report_file": "reports/d07.txt",
+   "claim_id": "d07-c5",
+   "gold_type": "closing_original",
+   "gold_value": "2015-06-30",
+   "sentence": "نصت اتفاقية التمويل في الأصل على إغلاق المشروع في 30/06/2015.",
+   "regex-v2": {
+    "claim": "نصت اتفاقية التمويل في الأصل على إغلاق المشروع في 30/06/2015.",
+    "project": "P118090",
+    "type": "closing",
+    "value": "2015-06-30",
+    "date": null
+   },
+   "llm-v1.4": {
+    "claim": "نصت اتفاقية التمويل في الأصل على إغلاق المشروع في 30/06/2015.",
+    "project": "P118090",
+    "type": "closing_original",
+    "value": "2015-06-30",
+    "date": null
+   }
+  },
+  {
+   "report_file": "reports/d07.txt",
+   "claim_id": null,
+   "gold_type": null,
+   "gold_value": null,
+   "sentence": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+   "regex-v2": {
+    "claim": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+    "project": "P118090",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": null
+  },
+  {
+   "report_file": "reports/d08.txt",
+   "claim_id": null,
+   "gold_type": null,
+   "gold_value": null,
+   "sentence": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+   "regex-v2": {
+    "claim": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+    "project": "P172809",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": null
+  },
+  {
+   "report_file": "reports/d09.txt",
+   "claim_id": "d09-c2",
+   "gold_type": "closing",
+   "gold_value": "2020-06-30",
+   "sentence": "من المقرر أن ينتهي العمل بالمشروع في 30 يونيو 2020.",
+   "regex-v2": {
+    "claim": "من المقرر أن ينتهي العمل بالمشروع في 30 يونيو 2020.",
+    "project": "P120161",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": {
+    "claim": "من المقرر أن ينتهي العمل بالمشروع في 30 يونيو 2020.",
+    "project": "P120161",
+    "type": "closing",
+    "value": "2020-06-30",
+    "date": null
+   }
+  },
+  {
+   "report_file": "reports/d09.txt",
+   "claim_id": "d09-c5",
+   "gold_type": "closing_original",
+   "gold_value": "2018-06-30",
+   "sentence": "نصت اتفاقية التمويل في الأصل على إغلاق المشروع في 30 يونيو 2018.",
+   "regex-v2": {
+    "claim": "نصت اتفاقية التمويل في الأصل على إغلاق المشروع في 30 يونيو 2018.",
+    "project": "P120161",
+    "type": "closing",
+    "value": "2018-06-30",
+    "date": null
+   },
+   "llm-v1.4": {
+    "claim": "نصت اتفاقية التمويل في الأصل على إغلاق المشروع في 30 يونيو 2018.",
+    "project": "P120161",
+    "type": "closing_original",
+    "value": "2018-06-30",
+    "date": null
+   }
+  },
+  {
+   "report_file": "reports/d09.txt",
+   "claim_id": null,
+   "gold_type": null,
+   "gold_value": null,
+   "sentence": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+   "regex-v2": {
+    "claim": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+    "project": "P120161",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": null
+  },
+  {
+   "report_file": "reports/d10.txt",
+   "claim_id": null,
+   "gold_type": null,
+   "gold_value": null,
+   "sentence": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+   "regex-v2": {
+    "claim": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+    "project": "P177932",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": null
+  },
+  {
+   "report_file": "reports/d11.txt",
+   "claim_id": null,
+   "gold_type": null,
+   "gold_value": null,
+   "sentence": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+   "regex-v2": {
+    "claim": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+    "project": "P116557",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": null
+  },
+  {
+   "report_file": "reports/d12.txt",
+   "claim_id": "d12-c5",
+   "gold_type": "closing",
+   "gold_value": "2013-10-05",
+   "sentence": "من المقرر أن ينتهي العمل بالمشروع في 05/10/2013.",
+   "regex-v2": {
+    "claim": "من المقرر أن ينتهي العمل بالمشروع في 05/10/2013.",
+    "project": "P121209",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": {
+    "claim": "من المقرر أن ينتهي العمل بالمشروع في 05/10/2013.",
+    "project": "P121209",
+    "type": "closing",
+    "value": "2013-10-05",
+    "date": null
+   }
+  },
+  {
+   "report_file": "reports/d12.txt",
+   "claim_id": null,
+   "gold_type": null,
+   "gold_value": null,
+   "sentence": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+   "regex-v2": {
+    "claim": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+    "project": "P121209",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": null
+  },
+  {
+   "report_file": "reports/d13.txt",
+   "claim_id": "d13-c3",
+   "gold_type": "closing_original",
+   "gold_value": "2016-12-31",
+   "sentence": "نصت اتفاقية التمويل في الأصل على إغلاق المشروع في ٣١/١٢/٢٠١٦.",
+   "regex-v2": {
+    "claim": "نصت اتفاقية التمويل في الأصل على إغلاق المشروع في ٣١/١٢/٢٠١٦.",
+    "project": "P154047",
+    "type": "closing",
+    "value": "2016-12-31",
+    "date": null
+   },
+   "llm-v1.4": {
+    "claim": "نصت اتفاقية التمويل في الأصل على إغلاق المشروع في ٣١/١٢/٢٠١٦.",
+    "project": "P154047",
+    "type": "closing_original",
+    "value": "2016-12-31",
+    "date": null
+   }
+  },
+  {
+   "report_file": "reports/d13.txt",
+   "claim_id": null,
+   "gold_type": null,
+   "gold_value": null,
+   "sentence": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+   "regex-v2": {
+    "claim": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+    "project": "P154047",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": null
+  },
+  {
+   "report_file": "reports/d14.txt",
+   "claim_id": null,
+   "gold_type": null,
+   "gold_value": null,
+   "sentence": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+   "regex-v2": {
+    "claim": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+    "project": "P179665",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": null
+  },
+  {
+   "report_file": "reports/d15.txt",
+   "claim_id": null,
+   "gold_type": null,
+   "gold_value": null,
+   "sentence": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+   "regex-v2": {
+    "claim": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+    "project": "P175662",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": null
+  },
+  {
+   "report_file": "reports/d16.txt",
+   "claim_id": "d16-c3",
+   "gold_type": "closing_original",
+   "gold_value": "2013-02-28",
+   "sentence": "نصت اتفاقية التمويل في الأصل على إغلاق المشروع في ٢٨ فبراير ٢٠١٣.",
+   "regex-v2": {
+    "claim": "نصت اتفاقية التمويل في الأصل على إغلاق المشروع في ٢٨ فبراير ٢٠١٣.",
+    "project": "P090073",
+    "type": "closing",
+    "value": "2013-02-28",
+    "date": null
+   },
+   "llm-v1.4": {
+    "claim": "نصت اتفاقية التمويل في الأصل على إغلاق المشروع في ٢٨ فبراير ٢٠١٣.",
+    "project": "P090073",
+    "type": "closing_original",
+    "value": "2013-02-28",
+    "date": null
+   }
+  },
+  {
+   "report_file": "reports/d16.txt",
+   "claim_id": null,
+   "gold_type": null,
+   "gold_value": null,
+   "sentence": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+   "regex-v2": {
+    "claim": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+    "project": "P090073",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": null
+  },
+  {
+   "report_file": "reports/d17.txt",
+   "claim_id": null,
+   "gold_type": null,
+   "gold_value": null,
+   "sentence": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+   "regex-v2": {
+    "claim": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+    "project": "P130517",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": null
+  },
+  {
+   "report_file": "reports/d18.txt",
+   "claim_id": null,
+   "gold_type": null,
+   "gold_value": null,
+   "sentence": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+   "regex-v2": {
+    "claim": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+    "project": "P128654",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": null
+  },
+  {
+   "report_file": "reports/d19.txt",
+   "claim_id": "d19-c2",
+   "gold_type": "action_owner",
+   "gold_value": "All agencies covered by the Program",
+   "sentence": "يقع تنفيذ الإجراء «Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.» على عاتق All agencies covered by the Program.",
+   "regex-v2": {
+    "claim": "يقع تنفيذ الإجراء «Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.» على عاتق All agencies covered by the Program.",
+    "project": "P175662",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": {
+    "claim": "يقع تنفيذ الإجراء «Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.» على عاتق All agencies covered by the Program.",
+    "project": "P175662",
+    "type": "action_owner",
+    "value": "All agencies covered by the Program",
+    "date": null
+   }
+  },
+  {
+   "report_file": "reports/d19.txt",
+   "claim_id": "d19-c5",
+   "gold_type": "action_owner",
+   "gold_value": "Reform",
+   "sentence": "يقع تنفيذ الإجراء «Annual Work Plans of different entities validated by the Reform Secretariat» على عاتق Reform.",
+   "regex-v2": {
+    "claim": "يقع تنفيذ الإجراء «Annual Work Plans of different entities validated by the Reform Secretariat» على عاتق Reform.",
+    "project": "P175662",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": {
+    "claim": "يقع تنفيذ الإجراء «Annual Work Plans of different entities validated by the Reform Secretariat» على عاتق Reform.",
+    "project": "P175662",
+    "type": "action_owner",
+    "value": "Reform",
+    "date": null
+   }
+  },
+  {
+   "report_file": "reports/d19.txt",
+   "claim_id": null,
+   "gold_type": null,
+   "gold_value": null,
+   "sentence": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+   "regex-v2": {
+    "claim": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+    "project": "P175662",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": null
+  },
+  {
+   "report_file": "reports/d20.txt",
+   "claim_id": "d20-c2",
+   "gold_type": "closing",
+   "gold_value": "2023-12-31",
+   "sentence": "من المقرر أن ينتهي العمل بالمشروع في ٣١ ديسمبر ٢٠٢٣.",
+   "regex-v2": {
+    "claim": "من المقرر أن ينتهي العمل بالمشروع في ٣١ ديسمبر ٢٠٢٣.",
+    "project": "P145699",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": {
+    "claim": "من المقرر أن ينتهي العمل بالمشروع في ٣١ ديسمبر ٢٠٢٣.",
+    "project": "P145699",
+    "type": "closing",
+    "value": "2023-12-31",
+    "date": null
+   }
+  },
+  {
+   "report_file": "reports/d20.txt",
+   "claim_id": null,
+   "gold_type": null,
+   "gold_value": null,
+   "sentence": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+   "regex-v2": {
+    "claim": "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع.",
+    "project": "P145699",
+    "type": "none",
+    "value": null,
+    "date": null
+   },
+   "llm-v1.4": null
+  }
+ ]
+}

@@ -57,13 +57,13 @@ verification:         # step 3, rules + TF-IDF
     revision: b5113eb38ab63efdd7f280f8c144ea8b13f978ce                  # pinned; not tuned
     max_length: 256                  # tokens of premise + hypothesis; not tuned
     batch_size: 16                   # inference batch on CPU; not tuned
-    finetuned_path: models/nli-finetuned      # relative to nlp/; git-ignored. Copied from MyDrive/pmo-m2-nli/
+    finetuned_path: models/nli-finetuned      # relative to nlp/; git-ignored. Written by verify/train_local.py
     threshold_grid: [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
     # Thresholds on 1 - P(neutral), chosen on part A of dev_hard only (nlp/scripts/tune_threshold.py;
     # nlp/results/step4_threshold_<method>.json). null until chosen.
     tau_zero_shot: 0.5                # step4_threshold_zero_shot.json
-    tau_finetuned: 0.5                # step4_threshold_finetuned.json (flat grid: tie rule)
-    tau_about_hybrid: 0.5             # step4_threshold_hybrid.json (flat grid: tie rule)
+    tau_finetuned: 0.5                # step4_threshold_finetuned.json: flat grid, so 0.5 by the tie rule, not tuned
+    tau_about_hybrid: 0.5             # step4_threshold_hybrid.json: flat grid, so 0.5 by the tie rule, not tuned
 
 pairs:                # step 4 training pairs (nlp/verify/pairs.py) and the Colab notebook; design values, not tuned
   vocab_file: config/pairs.yaml

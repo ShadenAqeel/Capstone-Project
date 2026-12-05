@@ -1,7 +1,8 @@
 """NLI verifiers (SPEC step 4): a multilingual NLI model reads the claim against each candidate record.
 
     verify_zero_shot(claim)   the pinned checkpoint as published (verification.nli.model, .revision)
-    verify_finetuned(claim)   the same model trained on our claim-evidence pairs (nlp/train_nli.ipynb)
+    verify_finetuned(claim)   the same model trained on our claim-evidence pairs (nlp/verify/train_local.py,
+                              or nlp/train_nli.ipynb in Colab; both run nlp/verify/nli_train.py)
 
 Same signature as nlp.api.verify, with the evidence tables as an optional parameter.
 
@@ -176,8 +177,9 @@ def check_finetuned(folder: Path | None = None) -> dict:
     """The fine-tuned weights' train_report.json, after checking the weights are there and were trained on the
     current pairs from the pinned revision. Stops with a message otherwise: never falls back to zero-shot."""
     folder = folder or finetuned_dir()
-    how = ("Run nlp/train_nli.ipynb in Colab, then copy MyDrive/pmo-m2-nli/ to "
-           f"{folder} (verification.nli.finetuned_path in nlp/config/settings.yaml).")
+    how = ("Train them with `caffeinate -i python -m nlp.verify.train_local` (writes them there), or run "
+           f"nlp/train_nli.ipynb in Colab and copy MyDrive/pmo-m2-nli/ to {folder} "
+           "(verification.nli.finetuned_path in nlp/config/settings.yaml).")
     report_file = folder / "train_report.json"
     if not (folder / "config.json").exists() or not (folder / "model.safetensors").exists() or not report_file.exists():
         raise MissingWeights(f"The fine-tuned NLI weights are not at {folder}. {how}")
@@ -186,7 +188,10 @@ def check_finetuned(folder: Path | None = None) -> dict:
     if report.get("revision") != cfg()["revision"]:
         raise MissingWeights(f"{report_file} names revision {report.get('revision')!r}, settings pin "
                              f"{cfg()['revision']!r}. {how}")
-    if PAIRS_FILE.exists() and report.get("pairs_sha256") != sha256_of(PAIRS_FILE):
+    if not PAIRS_FILE.exists():
+        raise MissingWeights(f"{PAIRS_FILE} is missing, so the weights cannot be checked against their pairs: "
+                             "rebuild it with python -m nlp.verify.pairs.")
+    if report.get("pairs_sha256") != sha256_of(PAIRS_FILE):
         raise MissingWeights(f"The weights at {folder} were trained on other pairs than {PAIRS_FILE.name}. {how}")
     return report
 

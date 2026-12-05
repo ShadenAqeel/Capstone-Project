@@ -113,6 +113,7 @@ def test_weights_from_other_pairs_or_revision_are_refused(tmp_path):
     if nli.PAIRS_FILE.exists():
         with pytest.raises(SystemExit, match="other pairs"):
             nli.check_finetuned(tmp_path)
+    report["pairs_sha256"] = nli.sha256_of(nli.PAIRS_FILE) if nli.PAIRS_FILE.exists() else "0" * 64
     report["revision"] = "main"
     (tmp_path / "train_report.json").write_text(json.dumps(report), encoding="utf-8")
     with pytest.raises(SystemExit, match="revision"):
@@ -133,3 +134,12 @@ def test_the_pinned_checkpoint_reads_arabic_against_english():
                                         "تاريخ إغلاق المشروع هو 30 يونيو 2029.")])[0]
     assert p[0] > max(p[1], p[2])
     assert next(scorer._model.parameters()).dtype.is_floating_point and str(next(scorer._model.parameters()).dtype) == "torch.float32"
+
+
+def test_a_missing_pairs_file_is_an_error(tmp_path, monkeypatch):
+    (tmp_path / "config.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "model.safetensors").write_bytes(b"x")
+    (tmp_path / "train_report.json").write_text(json.dumps({"revision": nli.cfg()["revision"]}), encoding="utf-8")
+    monkeypatch.setattr(nli, "PAIRS_FILE", tmp_path / "absent.jsonl")
+    with pytest.raises(SystemExit, match="cannot be checked"):
+        nli.check_finetuned(tmp_path)

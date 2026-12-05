@@ -1,4 +1,4 @@
 # LLM responses and the spend ledger: local, rebuilt by running
 cache/
-# Fine-tuned NLI weights: copied from Google Drive (nlp/train_nli.ipynb), too large for git
+# Fine-tuned NLI weights: written by nlp/verify/train_local.py (or copied from Colab), too large for git
 models/

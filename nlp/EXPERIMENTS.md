@@ -5,6 +5,7 @@ One line per scored run, newest at the bottom. Numbers are copied from the resul
 | Date | Step | Label | Result file | Main numbers | What changed and why |
 |---|---|---|---|---|---|
 | 2026-12-05 | 2 | regex-v1 | dev_regex-v1_20261205-191900.json | detection P 0.8333 (100/120), R 1.0 (100/100), F1 0.9091; type, value, project 1.0 (100/100 matched); 20 spurious | First run. Optimistic: the rules and the templates were written by the same person, and one parser fix (a number before a full stop) followed a dry run on the development set. The 20 spurious claims are each report's closing line. |
+| 2026-12-05 | 2 | llm-v1 | dev_llm-v1_20261205-192107.json | detection P 1.0 (100/100), R 1.0 (100/100), F1 1.0; type 1.0 (100/100), value 0.95 (95/100), project 1.0 (100/100); cost 0.011072 USD (_stats.json) | First run, prompt not tried before. All 5 value errors: the model copied a number without its currency or % sign, and the parser refuses a bare number. |
 
 ## Metric changes
 

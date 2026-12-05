@@ -1,0 +1,12 @@
+{
+  "what": "llm_v1.run_stats() of the run dev_llm-v1_20261205-192107",
+  "reports": 20,
+  "served_from_cache": 0,
+  "claims_returned": 100,
+  "dropped_not_in_text_or_repeated": 0,
+  "value_text_not_in_sentence": 0,
+  "answers_not_json": 0,
+  "input_tokens": 55201,
+  "output_tokens": 11103,
+  "cost_usd_when_called": 0.011072
+}

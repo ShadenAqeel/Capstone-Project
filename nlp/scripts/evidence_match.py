@@ -17,7 +17,7 @@ from nlp.settings import NLP_ROOT
 def main(result_file: str) -> dict:
     path = Path(result_file)
     run = json.loads(path.read_text(encoding="utf-8"))
-    gold = {r["claim_id"]: r for r in read_csv(NLP_ROOT / "dev" / "dev_claims.csv")}
+    gold = {r["claim_id"]: r for r in read_csv(NLP_ROOT / run["set"] / "dev_claims.csv")}
     total, same = Counter(), Counter()
     right_label_wrong_row = []
     for d in run["verification_details"]:

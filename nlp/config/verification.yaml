@@ -7,8 +7,10 @@ rating_kinds:
   ip_curr: ["التنفيذ", "implementation"]
   risk_curr: ["المخاطر", "risk"]
 
-# An indicator claim is about the target when one of these words is in the sentence, else about the current value.
+# An indicator claim says which value it is about: the target or the current value. With words of neither, or of
+# both, it does not say: not_enough_evidence (a baseline is not in the records).
 target_words: ["المستهدفه", "المستهدف", "مستهدف", "target"]
+current_words: ["الحاليه", "الحالي", "حاليا", "current", "achieved", "to date"]
 
 # Evidence for task claims. Both tables are read; a claim only ever looks at its own project's tasks
 # (development projects are in the first, the test's projects only in the second).

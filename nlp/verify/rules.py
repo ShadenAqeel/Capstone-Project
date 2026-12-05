@@ -8,7 +8,8 @@ tables as an optional parameter.
    When several rows qualify (indicators, action items, tasks) the claim must name the item: a «quoted name» is
    matched by TF-IDF over character n-grams and must reach verification.min_item_similarity; without a quoted
    name the item's own name must appear whole in the sentence. Otherwise no row qualifies. A rating claim must
-   use the words of exactly one rating kind (nlp/config/verification.yaml).
+   use the words of exactly one rating kind, an indicator claim those of the target or the current value
+   (nlp/config/verification.yaml).
 2. Compare. A number is consistent when it equals the record rounded to the precision the claim writes
    (45 against 45.27 is consistent, 60 is not). Dates must be equal. Ratings, statuses and owners are compared
    in the record's English form, Arabic wordings mapped through nlp/config/terms.yaml.
@@ -196,8 +197,11 @@ def find_evidence(claim: dict, tables: Tables) -> tuple[dict | None, str]:
 
     facts = tables.facts_by_doc.get(doc, [])
     if claim_type == "indicator":
-        target = any(search_form(w) in search_form(without_quotes(sentence)) for w in rules()["target_words"])
-        field = "target" if target else "current"
+        text = search_form(without_quotes(sentence))
+        said = [f for f in ("target", "current") if any(search_form(w) in text for w in rules()[f"{f}_words"])]
+        if len(said) != 1:
+            return None, "the claim does not say whether it gives the target or the current value"
+        field = said[0]
         rows = [f for f in facts if f["section"] == "indicator" and f["field"] == field]
     else:
         field = ACTION_FIELDS[claim_type]

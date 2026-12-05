@@ -91,6 +91,11 @@ def test_indicators_pick_the_row_and_the_field():
     assert check("القيمة الحالية لمؤشر «Teachers trained in new curriculum» 1250.", "indicator", 1250.0)["label"] == "consistent"
 
 
+def test_an_indicator_claim_that_does_not_say_which_value_gives_not_enough_evidence():
+    assert check("قيمة الأساس لمؤشر «Schools rehabilitated» 12.", "indicator", 12.0)["label"] == "not_enough_evidence"
+    assert check("Schools rehabilitated: 12 achieved against a target of 40.", "indicator", 12.0)["label"] == "not_enough_evidence"
+
+
 def test_actions_statuses_and_owners():
     assert check("الإجراء «Publish procurement plans online» قيد التنفيذ.", "action_status", "In Progress")["label"] == "consistent"
     assert check("الإجراء «Publish procurement plans online» مكتمل.", "action_status", "Completed")["label"] == "contradicting"

@@ -64,3 +64,44 @@ verification:         # step 3, rules + TF-IDF
     tau_zero_shot: 0.5                # step4_threshold_zero_shot.json
     tau_finetuned: null
     tau_about_hybrid: null
+
+pairs:                # step 4 training pairs (nlp/verify/pairs.py) and the Colab notebook; design values, not tuned
+  vocab_file: config/pairs.yaml
+  seed: 20261206
+  per_type: 240                        # claims per checkable type, at most (fewer when the records hold fewer)
+  check_share: 0.15                    # train projects held out as the notebook's validation slice (by project)
+  english_share: 0.2                   # template claims written with an English template
+  reword_share: 0.5                    # claims sent to the rewording model
+  share_arabic_indic_digits: 0.3       # as dev: values in template sentences
+  share_numeric_dates: 0.5
+  share_rounded: 0.5
+  task_projects: 40                    # train projects that get an invented task table
+  tasks_per_project: 6
+  negatives:                           # not_enough_evidence pairs: the claim against a record it is not about
+    single_record_rate: 0.33           # disbursed, pct, closing, closing_original: chance of one other-field pair
+    same_value_share: 0.5              # multi-record types: prefer another record with the same value
+    other_project_share: 0.25          # ... or a record of another train project (an item this project lacks)
+  reword:                              # writes the reworded claims; not Sonnet, which wrote dev_hard
+    model: claude-haiku-5-5
+    effort: medium
+    max_tokens: 12000
+    batch: 20
+    budget_usd: 0.40
+    prompt_file: prompts/pairs_reword.md
+  reader:                              # reads the text value (rating, status, owner) of a reworded claim
+    model: claude-sonnet-5-5
+    effort: low
+    max_tokens: 6000
+    batch: 40
+    budget_usd: 0.80
+    prompt_file: prompts/pairs_read_value.md
+  train:                               # nlp/train_nli.ipynb
+    seeds: [13, 42, 2026]              # fixed in advance; the weights of the first seed are the ones kept
+    epochs: 3
+    learning_rate: 2.0e-5
+    batch_size: 16
+    max_length: 256
+    warmup_ratio: 0.1
+    weight_decay: 0.01
+    transformers: "5.26.0"             # the version installed locally (nlp/requirements.txt)
+    drive_folder: pmo-m2-nli

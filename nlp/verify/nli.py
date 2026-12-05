@@ -17,8 +17,9 @@ Same signature as nlp.api.verify, with the evidence tables as an optional parame
    P(entailment) >= P(contradiction) for that candidate, else contradicting; that record is the evidence.
    tau is chosen on part A of dev_hard only (nlp/scripts/tune_threshold.py) and kept in settings.yaml.
 
-Pair probabilities are cached under nlp/cache/nli/, one file per model (name and revision, or a hash of the
-fine-tuned weights), so a second run reads the cache and gives the same scores.
+The model always runs in fp32 (the checkpoint is stored in float16). Pair probabilities are cached under
+nlp/cache/nli/, one file per model (name and revision, or a hash of the fine-tuned weights), so a second run reads
+the cache and gives the same scores.
 """
 import hashlib
 import json
@@ -216,8 +217,10 @@ class Scorer:
 
             torch.manual_seed(0)
             self._tokenizer = AutoTokenizer.from_pretrained(self.source, revision=self.revision)
+            # fp32 always: the checkpoint is stored in float16, which transformers 5 keeps by default, and the
+            # model card says mDeBERTa does not support fp16.
             self._model = AutoModelForSequenceClassification.from_pretrained(
-                self.source, revision=self.revision, use_safetensors=True).eval()
+                self.source, revision=self.revision, use_safetensors=True, dtype=torch.float32).eval()
             names = {i: n.lower() for i, n in self._model.config.id2label.items()}
             self._order = [next(i for i, n in names.items() if n.startswith(label)) for label in NLI_LABELS]
         return self._model, self._tokenizer
@@ -249,14 +252,14 @@ class Scorer:
 def zero_shot_scorer() -> Scorer:
     c = cfg()
     name = c["model"].replace("/", "__")
-    return Scorer(c["model"], c["revision"], f"zero-shot__{name}__{c['revision'][:12]}")
+    return Scorer(c["model"], c["revision"], f"zero-shot__{name}__{c['revision'][:12]}__fp32")
 
 
 @lru_cache(maxsize=1)
 def finetuned_scorer() -> Scorer:
     folder = finetuned_dir()
     check_finetuned(folder)
-    return Scorer(str(folder), None, f"finetuned__{sha256_of(folder / 'model.safetensors')[:16]}")
+    return Scorer(str(folder), None, f"finetuned__{sha256_of(folder / 'model.safetensors')[:16]}__fp32")
 
 
 # ---------------------------------------------------------------- the verdict

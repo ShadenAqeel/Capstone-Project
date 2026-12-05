@@ -8,7 +8,8 @@ Few-shot examples are development reports (nlp/dev/), never the report being pro
 project the processed text names, chosen by a stable rotation over the text so a run is reproducible.
 
 Every answer is checked: a sentence that is not in the text is dropped, and value_text that is not in its
-sentence is ignored (the value is then read from the sentence). The counts are kept in run_stats().
+sentence is ignored; when
+value_text gives no value (a number copied without its currency or % sign), the value is read from the sentence. The counts are kept in run_stats().
 """
 import hashlib
 import json
@@ -38,7 +39,7 @@ OUTPUT_SCHEMA = {
 }
 
 _stats = {"reports": 0, "served_from_cache": 0, "claims_returned": 0, "dropped_not_in_text_or_repeated": 0,
-          "value_text_not_in_sentence": 0, "answers_not_json": 0, "input_tokens": 0, "output_tokens": 0,
+          "value_text_not_in_sentence": 0, "value_read_from_sentence": 0, "answers_not_json": 0, "input_tokens": 0, "output_tokens": 0,
           "cost_usd_when_called": 0.0}
 
 
@@ -113,7 +114,12 @@ def extract(text: str) -> list[dict]:
             _stats["value_text_not_in_sentence"] += 1
             words = None
         claim_type = item["type"]
-        claims.append(make_claim(sentence, claim_type, parse_value(claim_type, words, sentence), project))
+        value = parse_value(claim_type, words, sentence)
+        if value is None and words:
+            # value_text without its unit ("3.80" for "3.80 مليون دولار") gives no value: the sentence is read instead
+            value = parse_value(claim_type, None, sentence)
+            _stats["value_read_from_sentence"] += value is not None
+        claims.append(make_claim(sentence, claim_type, value, project))
     return claims
 
 

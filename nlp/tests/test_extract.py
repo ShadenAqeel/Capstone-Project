@@ -88,10 +88,11 @@ def test_examples_are_never_the_report_or_its_project():
 
 
 def test_the_model_points_and_our_code_reads_the_value(monkeypatch):
-    text = "تقرير (P000001)\n\nبلغت نسبة الصرف ٦١٪ من التمويل. عقد الفريق ورشة عمل."
+    text = "تقرير (P000001)\n\nبلغت نسبة الصرف ٦١٪ من التمويل. عقد الفريق ورشة عمل. صُرف 3.80 مليون دولار."
     answer = {"claims": [
         {"sentence": "بلغت نسبة الصرف ٦١٪ من التمويل.", "type": "pct", "value_text": "٦١٪"},
         {"sentence": "عقد الفريق ورشة عمل.", "type": "none", "value_text": None},
+        {"sentence": "صُرف 3.80 مليون دولار.", "type": "disbursed", "value_text": "3.80"},       # no currency in value_text
         {"sentence": "جملة غير موجودة.", "type": "none", "value_text": None},                 # not in the text
         {"sentence": "بلغت نسبة الصرف ٦١٪ من التمويل.", "type": "pct", "value_text": "70%"},  # repeated
     ]}
@@ -101,7 +102,8 @@ def test_the_model_points_and_our_code_reads_the_value(monkeypatch):
     claims = llm_v1.extract(text)
     assert [check_claim(c) for c in claims] == [
         {"claim": "بلغت نسبة الصرف ٦١٪ من التمويل.", "project": "P000001", "type": "pct", "value": 61.0, "date": None},
-        {"claim": "عقد الفريق ورشة عمل.", "project": "P000001", "type": "none", "value": None, "date": None}]
+        {"claim": "عقد الفريق ورشة عمل.", "project": "P000001", "type": "none", "value": None, "date": None},
+        {"claim": "صُرف 3.80 مليون دولار.", "project": "P000001", "type": "disbursed", "value": 3.8, "date": None}]
     [request] = backend.requests
     assert request.json_schema == llm_v1.OUTPUT_SCHEMA and "Report to process" in request.user
 

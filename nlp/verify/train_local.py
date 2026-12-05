@@ -11,7 +11,8 @@ Device: Apple MPS if it works, otherwise CPU.
 2. If a loss is not finite in the first EARLY_STEPS steps on MPS, or MPS runs out of memory, the run restarts
    on CPU.
 3. After EARLY_STEPS steps the total time is estimated; over MAX_HOURS the run stops and says so.
-The report records which device was used and why. Progress goes to nlp/cache/train_nli.log.
+The report records which device was used and why. --cpu-because "<reason>" skips MPS and records the reason
+(used when MPS passed the check but did not train, e.g. memory swapping). Progress goes to nlp/cache/train_nli.log.
 
 Weights, tokenizer and train_report.json go to verification.nli.finetuned_path (nlp/models/nli-finetuned/,
 git-ignored); train_report.json is also copied to nlp/results/step4_train_report.json.
@@ -103,7 +104,9 @@ class Watch:
 
 
 def main(argv=None) -> int:
-    overwrite = "--overwrite" in (argv if argv is not None else sys.argv[1:])
+    args = argv if argv is not None else sys.argv[1:]
+    overwrite = "--overwrite" in args
+    forced = args[args.index("--cpu-because") + 1] if "--cpu-because" in args else None
     out = nli.finetuned_dir()
     if (out / "model.safetensors").exists() and not overwrite:
         log(f"{out} already holds weights; pass --overwrite to train again")
@@ -116,7 +119,10 @@ def main(argv=None) -> int:
     fit = [p for p in pairs if p["part"] == "fit"]
     log(f"pairs {len(pairs)} ({len(fit)} fit, {len(check)} check), sha256 {sha[:16]}, seeds {hp['seeds']}")
 
-    device_check = mps_check(hp, check)
+    if forced:
+        device_check = {"use_mps": False, "why": f"CPU chosen by hand: {forced}"}
+    else:
+        device_check = mps_check(hp, check)
     log(f"device check: {json.dumps(device_check)}")
     device = "mps" if device_check["use_mps"] else "cpu"
     total = len(hp["seeds"]) * nli_train.steps_per_seed(fit, hp)

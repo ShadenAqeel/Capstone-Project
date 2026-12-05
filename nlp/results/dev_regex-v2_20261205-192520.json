@@ -1,0 +1,332 @@
+{
+  "label": "regex-v2",
+  "set": "dev",
+  "time_utc": "2026-12-05T19:25:20+00:00",
+  "repo": {
+    "commit": "2db1fb5",
+    "dirty": false,
+    "final_tag": null
+  },
+  "n_claims": 100,
+  "extractor": "nlp.extract.regex_v1:extract",
+  "verifier": "nlp.api:verify",
+  "mode": "gold",
+  "extraction": {
+    "n_gold": 100,
+    "n_predicted": 120,
+    "matched": 100,
+    "spurious": 20,
+    "missed": 0,
+    "detection": {
+      "precision": 0.8333,
+      "recall": 1.0,
+      "f1": 0.9091
+    },
+    "field_accuracy": {
+      "type": 0.9,
+      "value": 0.9,
+      "project": 1.0
+    },
+    "field_end_to_end": {
+      "type": 0.9,
+      "value": 0.9,
+      "project": 1.0
+    },
+    "all_fields_correct": {
+      "matched": 0.9,
+      "end_to_end": 0.9
+    },
+    "reports": 20,
+    "predicted_not_in_text": 0
+  },
+  "extraction_details": [
+    {
+      "report_file": "reports/d01.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d02.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d02-c2",
+          "predicted": {
+            "claim": "من المقرر أن ينتهي العمل بالمشروع في ٣١ ديسمبر ٢٠١٤.",
+            "project": "P130903",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "closing",
+          "gold_value": "2014-12-31"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d03.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d04.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d05.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d06.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d07.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d07-c5",
+          "predicted": {
+            "claim": "نصت اتفاقية التمويل في الأصل على إغلاق المشروع في 30/06/2015.",
+            "project": "P118090",
+            "type": "closing",
+            "value": "2015-06-30",
+            "date": null
+          },
+          "gold_type": "closing_original",
+          "gold_value": "2015-06-30"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d08.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d09.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d09-c2",
+          "predicted": {
+            "claim": "من المقرر أن ينتهي العمل بالمشروع في 30 يونيو 2020.",
+            "project": "P120161",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "closing",
+          "gold_value": "2020-06-30"
+        },
+        {
+          "claim_id": "d09-c5",
+          "predicted": {
+            "claim": "نصت اتفاقية التمويل في الأصل على إغلاق المشروع في 30 يونيو 2018.",
+            "project": "P120161",
+            "type": "closing",
+            "value": "2018-06-30",
+            "date": null
+          },
+          "gold_type": "closing_original",
+          "gold_value": "2018-06-30"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d10.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d11.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d12.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d12-c5",
+          "predicted": {
+            "claim": "من المقرر أن ينتهي العمل بالمشروع في 05/10/2013.",
+            "project": "P121209",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "closing",
+          "gold_value": "2013-10-05"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d13.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d13-c3",
+          "predicted": {
+            "claim": "نصت اتفاقية التمويل في الأصل على إغلاق المشروع في ٣١/١٢/٢٠١٦.",
+            "project": "P154047",
+            "type": "closing",
+            "value": "2016-12-31",
+            "date": null
+          },
+          "gold_type": "closing_original",
+          "gold_value": "2016-12-31"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d14.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d15.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d16.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d16-c3",
+          "predicted": {
+            "claim": "نصت اتفاقية التمويل في الأصل على إغلاق المشروع في ٢٨ فبراير ٢٠١٣.",
+            "project": "P090073",
+            "type": "closing",
+            "value": "2013-02-28",
+            "date": null
+          },
+          "gold_type": "closing_original",
+          "gold_value": "2013-02-28"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d17.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d18.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d19.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d19-c2",
+          "predicted": {
+            "claim": "يقع تنفيذ الإجراء «Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.» على عاتق All agencies covered by the Program.",
+            "project": "P175662",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_owner",
+          "gold_value": "All agencies covered by the Program"
+        },
+        {
+          "claim_id": "d19-c5",
+          "predicted": {
+            "claim": "يقع تنفيذ الإجراء «Annual Work Plans of different entities validated by the Reform Secretariat» على عاتق Reform.",
+            "project": "P175662",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_owner",
+          "gold_value": "Reform"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d20.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d20-c2",
+          "predicted": {
+            "claim": "من المقرر أن ينتهي العمل بالمشروع في ٣١ ديسمبر ٢٠٢٣.",
+            "project": "P145699",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "closing",
+          "gold_value": "2023-12-31"
+        }
+      ]
+    }
+  ]
+}

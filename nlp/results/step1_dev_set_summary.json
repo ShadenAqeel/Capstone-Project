@@ -67,6 +67,7 @@
     "inflated_percentage": 1,
     "wrong_owner": 1
   },
-  "claims_with_dev_only_wording": 38,
-  "tasks_in_dev_portfolio": 24
+  "claims_with_dev_only_wording": 37,
+  "tasks_in_dev_portfolio": 24,
+  "correction": "2026-12-05: claims_with_dev_only_wording was 38, counted with none-3 by mistake; dev-only ids come from templates.yaml"
 }

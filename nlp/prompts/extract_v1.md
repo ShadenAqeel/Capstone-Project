@@ -14,7 +14,7 @@ A claim is one sentence of the report that states something about the project. G
 - task_status: the status of a task
 - none: any other statement about the project's work (meetings, visits, staffing, training, documents) that none of the types above covers
 
-Headings, the report's own title and date, and sentences about the report itself are not claims.
+Headings and the report's own title and date are not claims.
 
 For each claim return:
 - sentence: the whole sentence, copied character for character from the report, with its final punctuation. Never shorten, translate, correct or rewrite it. One sentence per claim.

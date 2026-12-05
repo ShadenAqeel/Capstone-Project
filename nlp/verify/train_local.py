@@ -8,13 +8,15 @@ seeds, hyperparameters (make_notebook.hyperparameters, from settings.yaml), fp32
 Device: Apple MPS if it works, otherwise CPU.
 1. Before training, one batch of check pairs is scored on MPS and on CPU with the untouched checkpoint. If the
    logits differ by more than LOGIT_TOLERANCE, or the predicted labels differ, training runs on CPU.
-2. If a loss is not finite in the first EARLY_STEPS steps on MPS, the run restarts on CPU.
+2. If a loss is not finite in the first EARLY_STEPS steps on MPS, or MPS runs out of memory, the run restarts
+   on CPU.
 3. After EARLY_STEPS steps the total time is estimated; over MAX_HOURS the run stops and says so.
 The report records which device was used and why. Progress goes to nlp/cache/train_nli.log.
 
 Weights, tokenizer and train_report.json go to verification.nli.finetuned_path (nlp/models/nli-finetuned/,
 git-ignored); train_report.json is also copied to nlp/results/step4_train_report.json.
 """
+import gc
 import json
 import platform
 import shutil
@@ -64,7 +66,10 @@ def mps_check(hp: dict, rows: list[dict]) -> dict:
         _, enc = next(nli_train.batches(tokenizer, rows[:16], 16, hp["max_length"], device))
         with torch.no_grad():
             logits[device] = model(**enc).logits.float().cpu()
-        del model
+        del model, enc
+    del tokenizer
+    gc.collect()
+    torch.mps.empty_cache()                   # free the check's MPS memory before training
     diff = (logits["cpu"] - logits["mps"]).abs().max().item()
     same = bool((logits["cpu"].argmax(-1) == logits["mps"].argmax(-1)).all())
     use = diff <= LOGIT_TOLERANCE and same
@@ -132,6 +137,16 @@ def main(argv=None) -> int:
             log(f"STOPPED: {stop}. Nothing was saved as final weights.")
             shutil.rmtree(out, ignore_errors=True)
             return 2
+        except RuntimeError as error:
+            if device == "mps" and "out of memory" in str(error):
+                log(f"MPS out of memory ({str(error)[:160]}); restarting on CPU")
+                where["fallback"] = f"MPS ran out of memory ({str(error)[:160]}); trained on CPU instead"
+                shutil.rmtree(out, ignore_errors=True)
+                gc.collect()
+                torch.mps.empty_cache()
+                device = "cpu"
+                continue
+            raise
     REPORT_COPY.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     log(f"done on {device}. Spread over seeds: {json.dumps(report['spread_over_seeds'])}")
     log(f"weights of seed {report['saved_seed']} in {out}; report copied to {REPORT_COPY}")

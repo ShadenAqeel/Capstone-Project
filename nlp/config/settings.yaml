@@ -1,6 +1,6 @@
 # Every value tuned on the development set lives here; prompts live in nlp/prompts/.
 # Nothing tuned is written into the code. Step 5 freezes this file before the final test.
-version: 10           # raise by one whenever a value below changes
+version: 11           # raise by one whenever a value below changes
 
 llm:                  # the client in nlp/llm/client.py. The key is read from .env by the SDK, never written here
   provider: anthropic
@@ -62,8 +62,8 @@ verification:         # step 3, rules + TF-IDF
     # Thresholds on 1 - P(neutral), chosen on part A of dev_hard only (nlp/scripts/tune_threshold.py;
     # nlp/results/step4_threshold_<method>.json). null until chosen.
     tau_zero_shot: 0.5                # step4_threshold_zero_shot.json
-    tau_finetuned: null
-    tau_about_hybrid: null
+    tau_finetuned: 0.5                # step4_threshold_finetuned.json (flat grid: tie rule)
+    tau_about_hybrid: 0.5             # step4_threshold_hybrid.json (flat grid: tie rule)
 
 pairs:                # step 4 training pairs (nlp/verify/pairs.py) and the Colab notebook; design values, not tuned
   vocab_file: config/pairs.yaml

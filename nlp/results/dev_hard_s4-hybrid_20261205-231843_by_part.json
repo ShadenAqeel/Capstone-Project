@@ -1,0 +1,47 @@
+{
+  "what": "dev_hard_s4-hybrid_20261205-231843 by part (A: d01-d10, B: d11-d20)",
+  "excluded": [],
+  "A": {
+    "claims": 55,
+    "verification": {
+      "n": 55,
+      "accuracy": 0.9636,
+      "macro_f1": 0.9642,
+      "recall_contradicting": 0.95
+    },
+    "verification_by_type": {
+      "action_status": "1/1",
+      "closing": "5/5",
+      "closing_original": "5/5",
+      "disbursed": "5/5",
+      "indicator": "10/11",
+      "none": "9/9",
+      "pct": "5/5",
+      "rating": "5/5",
+      "task_finish": "3/4",
+      "task_status": "5/5"
+    }
+  },
+  "B": {
+    "claims": 53,
+    "verification": {
+      "n": 53,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "recall_contradicting": 1.0
+    },
+    "verification_by_type": {
+      "action_owner": "4/4",
+      "action_status": "5/5",
+      "closing": "5/5",
+      "closing_original": "5/5",
+      "disbursed": "5/5",
+      "indicator": "4/4",
+      "none": "10/10",
+      "pct": "5/5",
+      "rating": "5/5",
+      "task_finish": "2/2",
+      "task_status": "3/3"
+    }
+  }
+}

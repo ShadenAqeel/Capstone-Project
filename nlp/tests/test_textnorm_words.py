@@ -129,3 +129,13 @@ def test_ascii_and_indic_digit_dates_are_unchanged():
     assert parse_date("15 مارس 2031") == date(2031, 3, 15)
     assert parse_date("١٥ مارس ٢٠٣١") == date(2031, 3, 15)
     assert parse_date("15/03/2031") == date(2031, 3, 15)
+
+
+def test_the_second_word_of_an_ordinal_is_no_ten():
+    assert numbers_written("في الأسبوع الخامس عشر من التنفيذ") == []
+    assert numbers_written("للمرة الحادية عشرة") == []
+
+
+def test_digits_win_over_words_in_the_same_text():
+    assert numbers_written("نفذ إجراء واحد على الأقل وبلغ العدد 2310") == ["2310"]
+    assert numbers_written("ستة وسبعون بالمئة أي 76.0 في المئة") == ["76.0"]

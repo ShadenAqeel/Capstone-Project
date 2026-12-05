@@ -99,6 +99,10 @@ _WORDS_NUMBER = re.compile(rf"(?P<int>{_FIRST_WORD}(?:\s+{_INTEGER_WORDS})*)"
 _TOKEN = re.compile("و?(?:" + "|".join(sorted(map(re.escape, _ELEVEN_TWELVE), key=len, reverse=True)) + r")|\S+")
 
 
+# The first word of an ordinal 11-19 ("الخامس عشر", "حادي عشر"); its عشر is not the cardinal ten.
+_ORDINAL_UNIT_BEFORE = (r"(?<![ء-ي])(?:ال)?(?:حادي|ثاني|ثالث|رابع|خامس|سادس|سابع|ثامن|تاسع)ه?\s+$")
+
+
 def _words_value(words: str) -> int | None:
     """The integer that a run of cardinal number words states ("ثلاثه الاف وخمسمايه" gives 3500), or None."""
     total, current, after_unit = 0, 0, False
@@ -148,6 +152,8 @@ def _words_to_digits(t: str) -> str:
         words = m["int"]
         first = _TOKEN.findall(words)[0].removeprefix("و")
         alone = len(_TOKEN.findall(words)) == 1
+        if words in _TEN and re.search(_ORDINAL_UNIT_BEFORE, t[:m.start()]):
+            return m.group()                         # the second word of an ordinal: "الخامس عشر" is no 10
         if first in _SCALE_WORDS and (re.search(r"\d\s*$", t[:m.start()]) or (alone and first in ("الاف", "ملايين"))):
             return m.group()
         value = _words_value(words)
@@ -265,7 +271,7 @@ def _alternation(names) -> str:
 
 
 _AR_ONE_MONTH = rf"(?<![ء-ي])(?:{_alternation(_AR_MONTHS)})(?![ء-ي])"
-# A month may be given in two conventions at once: "شباط/فبراير", "كانون الاول (ديسمبر)". Both must agree.
+# A month may be given in two conventions at once: "شباط/فبراير", "حزيران (يونيو)". Both must agree.
 _AR_MONTH = rf"{_AR_ONE_MONTH}(?:\s*[/(]\s*{_AR_ONE_MONTH}\s*\)?)?"
 _ORDINALS = {}
 for _value, _masc, _fem in ((1, "الاول", "الاولي"), (2, "الثاني", "الثانيه"), (3, "الثالث", "الثالثه"),
@@ -373,5 +379,10 @@ _WRITTEN_NUMBER = re.compile(_NOT_IN_NUMBER_BEFORE + _NUMBER + _NOT_IN_NUMBER_AF
 
 def numbers_written(text: str) -> list[str]:
     """Every number in the text as written (ASCII digits, thousands commas removed): "٤٥٫٢٧٪" gives ["45.27"].
-    The verifier uses it to know the precision a claim states (45 against 45.27)."""
+    The verifier uses it to know the precision a claim states (45 against 45.27). When the text writes numbers in
+    digits, only those are returned; numbers in words are returned only from a text that has no digits."""
+    digits = _ARABIC_COMMA_IN_NUMBER.sub(",", normalize_arabic(text).translate(_ARABIC_SEPARATORS))
+    written = [m.group().replace(",", "") for m in _WRITTEN_NUMBER.finditer(digits)]
+    if written:
+        return written            # numbers in digits state their precision; words are read only when there are none
     return [m.group().replace(",", "") for m in _WRITTEN_NUMBER.finditer(_prepare(text))]

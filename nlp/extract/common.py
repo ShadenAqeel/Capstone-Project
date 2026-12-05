@@ -71,7 +71,8 @@ def find_term(kind: str, text: str) -> str | None:
 
 
 def first_number(text: str) -> float | None:
-    m = _NUMBER.search(with_number_words(text))           # numbers in words are read as digits (textnorm)
+    # digits first; numbers in words (textnorm) only when the text writes none in digits ("إجراء واحد" is no value)
+    m = _NUMBER.search(normalize_arabic(text)) or _NUMBER.search(with_number_words(text))
     return float(m.group().replace(",", "")) if m else None
 
 

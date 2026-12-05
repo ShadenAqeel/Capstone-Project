@@ -40,3 +40,4 @@ One line per scored run, newest at the bottom. Numbers are copied from the resul
 
 | Date | Change | Reason | Results re-run |
 |---|---|---|---|
+| 2026-12-05 | nlp/evalkit/run.py: `--set dev_hard`, a third choice, reads nlp/dev_hard/dev_claims.csv and its reports. No metric or other evalkit code changed. Approved by the user for this change only. | The development set cannot tell methods apart (every method near 100/100); the hard set rewrites its claims so step 4 has something to measure against. | None: dev results are unchanged; dev_hard runs are new. |

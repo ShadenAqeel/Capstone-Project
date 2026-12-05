@@ -10,6 +10,7 @@ nlp.api.verify, so every method is scored by the same code. Results go to nlp/re
 Both sets use the columns of data/test_claims.csv:
     claim_id, report_file, project_id, claim_text_ar, claim_type, claimed_value, label
 dev:  nlp/dev/dev_claims.csv, report_file relative to nlp/dev/
+dev_hard: nlp/dev_hard/dev_claims.csv, report_file relative to nlp/dev_hard/ (the development claims rewritten)
 test: data/test_claims.csv,   report_file relative to data/
 
 The test set runs only from a clean tree on a tag m2-final-*. Every test run is appended to
@@ -54,7 +55,7 @@ def repo_state() -> dict:
 
 
 def load_set(which: str) -> tuple[list[dict], Path]:
-    base = data.data_dir() if which == "test" else data.REPO_ROOT / "nlp" / "dev"
+    base = data.data_dir() if which == "test" else data.REPO_ROOT / "nlp" / which
     path = base / ("test_claims.csv" if which == "test" else "dev_claims.csv")
     if not path.exists():
         raise SystemExit(f"{path} not found")
@@ -120,7 +121,7 @@ def run_verification(verifier, rows: list[dict], claims: dict) -> tuple[dict, li
 
 def main(argv=None) -> dict:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--set", dest="which", choices=("dev", "test"), default="dev")
+    p.add_argument("--set", dest="which", choices=("dev", "dev_hard", "test"), default="dev")
     p.add_argument("--task", choices=("extraction", "verification", "all"), default="all")
     p.add_argument("--mode", choices=("gold", "predicted"), default="gold",
                    help="verification input: the labeled claims (verification alone) or the extracted ones (end to end)")

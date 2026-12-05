@@ -113,3 +113,10 @@ def test_an_answer_that_is_not_json_gives_no_claims(monkeypatch):
     monkeypatch.setattr(llm_v1, "get_client", lambda: LLM.CachedClient(backend, LLM.CACHE_DIR / "_test_unused"))
     monkeypatch.setattr(LLM.CachedClient, "complete", lambda self, request: self.backend.complete(request))
     assert llm_v1.extract("تقرير (P000001)\n\nجملة.") == []
+
+
+def test_without_value_words_a_quoted_name_gives_no_value():
+    sentence = "بلغت القيمة الحالية لمؤشر «Schools built by 2030» حتى الآن."
+    assert C.parse_value("indicator", None, sentence) is None
+    assert C.parse_value("task_finish", None, "مهمة «إنجاز 15 مارس 2031» جارية.") is None
+    assert C.parse_value("indicator", None, "بلغت القيمة الحالية لمؤشر «Schools built by 2030» 17.") == 17.0

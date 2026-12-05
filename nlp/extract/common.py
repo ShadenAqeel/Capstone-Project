@@ -81,7 +81,12 @@ def parse_value(claim_type: str, words: str | None, sentence: str):
     kind = CLAIM_TYPES[claim_type]
     if kind == "empty":
         return None
-    text = words if words and words.strip() else sentence
+    # Without value words, numbers and dates are read outside «quoted names» (a year in an indicator's name is
+    # not its value); ratings and statuses from the whole sentence, since they may be quoted.
+    if words and words.strip():
+        text = words
+    else:
+        text = without_quotes(sentence) if kind in ("number", "date") else sentence
     day_first = True if ARABIC_LETTER.search(sentence) else None
     if claim_type == "disbursed":
         return parse_amount(text)

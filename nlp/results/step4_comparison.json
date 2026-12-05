@@ -173,7 +173,7 @@
     "nli-zero-shot": {
       "dev_hard": {
         "labeled": {
-          "file": "dev_hard_s4-nli-zero-shot-fp32_20261205-212315.json",
+          "file": "dev_hard_s4-nli-zero-shot-fp32_20261205-232426.json",
           "n": 108,
           "accuracy": 0.7037,
           "macro_f1": 0.7021,
@@ -232,7 +232,7 @@
           }
         },
         "end_to_end": {
-          "file": "dev_hard_s4-system-llm-nli-zero-shot-fp32_20261205-212317.json",
+          "file": "dev_hard_s4-system-llm-nli-zero-shot-fp32_20261205-232427.json",
           "n": 108,
           "accuracy": 0.7037,
           "macro_f1": 0.7021,
@@ -293,7 +293,7 @@
       },
       "dev": {
         "labeled": {
-          "file": "dev_s4-nli-zero-shot-fp32_20261205-212331.json",
+          "file": "dev_s4-nli-zero-shot-fp32_20261205-232436.json",
           "n": 100,
           "accuracy": 0.68,
           "macro_f1": 0.6769,
@@ -313,7 +313,7 @@
           }
         },
         "end_to_end": {
-          "file": "dev_s4-system-llm-nli-zero-shot-fp32_20261205-212333.json",
+          "file": "dev_s4-system-llm-nli-zero-shot-fp32_20261205-232438.json",
           "n": 100,
           "accuracy": 0.68,
           "macro_f1": 0.6769,
@@ -337,7 +337,7 @@
     "nli-finetuned": {
       "dev_hard": {
         "labeled": {
-          "file": "dev_hard_s4-nli-finetuned_20261205-231839.json",
+          "file": "dev_hard_s4-nli-finetuned_20261205-232429.json",
           "n": 108,
           "accuracy": 0.963,
           "macro_f1": 0.9646,
@@ -396,7 +396,7 @@
           }
         },
         "end_to_end": {
-          "file": "dev_hard_s4-system-llm-nli-finetuned_20261205-231841.json",
+          "file": "dev_hard_s4-system-llm-nli-finetuned_20261205-232431.json",
           "n": 108,
           "accuracy": 0.963,
           "macro_f1": 0.9646,
@@ -457,7 +457,7 @@
       },
       "dev": {
         "labeled": {
-          "file": "dev_s4-nli-finetuned_20261205-231858.json",
+          "file": "dev_s4-nli-finetuned_20261205-232439.json",
           "n": 100,
           "accuracy": 1.0,
           "macro_f1": 1.0,
@@ -477,7 +477,7 @@
           }
         },
         "end_to_end": {
-          "file": "dev_s4-system-llm-nli-finetuned_20261205-231901.json",
+          "file": "dev_s4-system-llm-nli-finetuned_20261205-232441.json",
           "n": 100,
           "accuracy": 1.0,
           "macro_f1": 1.0,
@@ -525,7 +525,7 @@
     "hybrid": {
       "dev_hard": {
         "labeled": {
-          "file": "dev_hard_s4-hybrid_20261205-231843.json",
+          "file": "dev_hard_s4-hybrid_20261205-232433.json",
           "n": 108,
           "accuracy": 0.9815,
           "macro_f1": 0.9817,
@@ -584,7 +584,7 @@
           }
         },
         "end_to_end": {
-          "file": "dev_hard_s4-system-llm-hybrid_20261205-231845.json",
+          "file": "dev_hard_s4-system-llm-hybrid_20261205-232435.json",
           "n": 108,
           "accuracy": 0.9259,
           "macro_f1": 0.9245,
@@ -645,7 +645,7 @@
       },
       "dev": {
         "labeled": {
-          "file": "dev_s4-hybrid_20261205-231903.json",
+          "file": "dev_s4-hybrid_20261205-232443.json",
           "n": 100,
           "accuracy": 1.0,
           "macro_f1": 1.0,
@@ -665,7 +665,7 @@
           }
         },
         "end_to_end": {
-          "file": "dev_s4-system-llm-hybrid_20261205-231905.json",
+          "file": "dev_s4-system-llm-hybrid_20261205-232445.json",
           "n": 100,
           "accuracy": 1.0,
           "macro_f1": 1.0,

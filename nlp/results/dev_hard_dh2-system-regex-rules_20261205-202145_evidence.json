@@ -1,0 +1,28 @@
+{
+  "what": "dev_hard_dh2-system-regex-rules_20261205-202145: evidence row chosen equals the gold evidence_ref",
+  "by_type": {
+    "action_owner": "0/4",
+    "action_status": "0/4",
+    "closing": "1/10",
+    "closing_original": "0/10",
+    "disbursed": "9/10",
+    "indicator": "0/10",
+    "pct": "8/10",
+    "rating": "2/10",
+    "task_finish": "0/5",
+    "task_status": "0/6"
+  },
+  "total": "20/79",
+  "right_label_wrong_row": [
+    {
+      "claim_id": "d05-c5",
+      "gold_ref": "34348325:orig_closing",
+      "used_ref": "34348325:rev_closing"
+    },
+    {
+      "claim_id": "d09-c5",
+      "gold_ref": "30705699:orig_closing",
+      "used_ref": "30705699:rev_closing"
+    }
+  ]
+}

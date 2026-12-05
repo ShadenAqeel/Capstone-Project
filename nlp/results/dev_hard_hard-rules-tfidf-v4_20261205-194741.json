@@ -1,0 +1,762 @@
+{
+  "label": "hard-rules-tfidf-v4",
+  "set": "dev_hard",
+  "time_utc": "2026-12-05T19:47:40+00:00",
+  "repo": {
+    "commit": "8d70e8b",
+    "dirty": false,
+    "final_tag": null
+  },
+  "n_claims": 73,
+  "extractor": "nlp.api:extract_claims",
+  "verifier": "nlp.verify.rules:verify",
+  "mode": "gold",
+  "verification": {
+    "n": 73,
+    "accuracy": 0.726,
+    "macro_f1": 0.7326,
+    "recall_contradicting": 0.6364,
+    "per_label": {
+      "consistent": {
+        "precision": 1.0,
+        "recall": 0.5556,
+        "f1": 0.7143,
+        "support": 27
+      },
+      "contradicting": {
+        "precision": 1.0,
+        "recall": 0.6364,
+        "f1": 0.7778,
+        "support": 22
+      },
+      "not_enough_evidence": {
+        "precision": 0.5455,
+        "recall": 1.0,
+        "f1": 0.7059,
+        "support": 24
+      }
+    },
+    "confusion_gold_then_predicted": {
+      "consistent -> consistent": 15,
+      "consistent -> not_enough_evidence": 12,
+      "contradicting -> contradicting": 14,
+      "contradicting -> not_enough_evidence": 8,
+      "not_enough_evidence -> not_enough_evidence": 24
+    },
+    "correct_by_claim_type": {
+      "action_owner": "1/5",
+      "action_status": "0/2",
+      "closing": "2/2",
+      "closing_original": "3/3",
+      "disbursed": "10/10",
+      "indicator": "2/7",
+      "none": "19/19",
+      "pct": "8/8",
+      "rating": "5/9",
+      "task_finish": "0/3",
+      "task_status": "3/5"
+    }
+  },
+  "verification_details": [
+    {
+      "claim_id": "d01-c1",
+      "claim_type": "disbursed",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "25124790:disbursed_m",
+        "value": "2.91"
+      },
+      "reason": "The claim states 3.8, but reports.csv (25124790:disbursed_m) holds 2.91."
+    },
+    {
+      "claim_id": "d01-c2",
+      "claim_type": "indicator",
+      "gold": "consistent",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "d01-c3",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d01-c5",
+      "claim_type": "pct",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "25124790:pct_disbursed",
+        "value": "66.9"
+      },
+      "reason": "The claim matches reports.csv (25124790:pct_disbursed): 66.9."
+    },
+    {
+      "claim_id": "d02-c2",
+      "claim_type": "closing",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "19786484:rev_closing",
+        "value": "2014-12-31"
+      },
+      "reason": "The claim matches reports.csv (19786484:rev_closing): 2014-12-31."
+    },
+    {
+      "claim_id": "d02-c3",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d02-c5",
+      "claim_type": "rating",
+      "gold": "contradicting",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: the claim does not say which rating it is about."
+    },
+    {
+      "claim_id": "d03-c2",
+      "claim_type": "disbursed",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "27250899:disbursed_m",
+        "value": "2.32"
+      },
+      "reason": "The claim matches reports.csv (27250899:disbursed_m): 2.32."
+    },
+    {
+      "claim_id": "d03-c3",
+      "claim_type": "indicator",
+      "gold": "contradicting",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "d03-c4",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d03-c5",
+      "claim_type": "rating",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "27250899:ip_curr",
+        "value": "Moderately Satisfactory"
+      },
+      "reason": "The claim matches reports.csv (27250899:ip_curr): Moderately Satisfactory."
+    },
+    {
+      "claim_id": "d03-x1",
+      "claim_type": "indicator",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "d04-c1",
+      "claim_type": "pct",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "14314613:pct_disbursed",
+        "value": "115.44"
+      },
+      "reason": "The claim matches reports.csv (14314613:pct_disbursed): 115.44."
+    },
+    {
+      "claim_id": "d04-c3",
+      "claim_type": "disbursed",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "14314613:disbursed_m",
+        "value": "42.55"
+      },
+      "reason": "The claim matches reports.csv (14314613:disbursed_m): 42.55."
+    },
+    {
+      "claim_id": "d04-c4",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d05-c2",
+      "claim_type": "indicator",
+      "gold": "consistent",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "d05-c4",
+      "claim_type": "indicator",
+      "gold": "consistent",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "d05-c5",
+      "claim_type": "closing_original",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34348325:orig_closing",
+        "value": "2022-06-30"
+      },
+      "reason": "The claim states 2021-06-30, but reports.csv (34348325:orig_closing) holds 2022-06-30."
+    },
+    {
+      "claim_id": "d06-c1",
+      "claim_type": "rating",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34311222:pdo_curr",
+        "value": "Satisfactory"
+      },
+      "reason": "The claim matches reports.csv (34311222:pdo_curr): Satisfactory."
+    },
+    {
+      "claim_id": "d06-c3",
+      "claim_type": "disbursed",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34311222:disbursed_m",
+        "value": "75.89"
+      },
+      "reason": "The claim states 103.39, but reports.csv (34311222:disbursed_m) holds 75.89."
+    },
+    {
+      "claim_id": "d06-c4",
+      "claim_type": "pct",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34311222:pct_disbursed",
+        "value": "90.61"
+      },
+      "reason": "The claim states 76.37, but reports.csv (34311222:pct_disbursed) holds 90.61."
+    },
+    {
+      "claim_id": "d06-c5",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d07-c1",
+      "claim_type": "rating",
+      "gold": "contradicting",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: the claim does not say which rating it is about."
+    },
+    {
+      "claim_id": "d07-c4",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d07-x1",
+      "claim_type": "indicator",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "d08-c3",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d08-c4",
+      "claim_type": "task_finish",
+      "gold": "consistent",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no task of the project matches the claim."
+    },
+    {
+      "claim_id": "d08-c5",
+      "claim_type": "task_status",
+      "gold": "consistent",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no task of the project matches the claim."
+    },
+    {
+      "claim_id": "d08-x1",
+      "claim_type": "task_status",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no task of the project matches the claim."
+    },
+    {
+      "claim_id": "d09-c1",
+      "claim_type": "disbursed",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "30705699:disbursed_m",
+        "value": "99.93"
+      },
+      "reason": "The claim matches reports.csv (30705699:disbursed_m): 99.93."
+    },
+    {
+      "claim_id": "d09-c3",
+      "claim_type": "pct",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "30705699:pct_disbursed",
+        "value": "90.85"
+      },
+      "reason": "The claim matches reports.csv (30705699:pct_disbursed): 90.85."
+    },
+    {
+      "claim_id": "d09-c4",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d09-c5",
+      "claim_type": "closing_original",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "30705699:orig_closing",
+        "value": "2016-12-31"
+      },
+      "reason": "The claim states 2018-06-30, but reports.csv (30705699:orig_closing) holds 2016-12-31."
+    },
+    {
+      "claim_id": "d10-c2",
+      "claim_type": "task_finish",
+      "gold": "consistent",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no task of the project matches the claim."
+    },
+    {
+      "claim_id": "d10-c3",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d10-c4",
+      "claim_type": "task_status",
+      "gold": "contradicting",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no task of the project matches the claim."
+    },
+    {
+      "claim_id": "d11-c1",
+      "claim_type": "disbursed",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "14491727:disbursed_m",
+        "value": "0.0"
+      },
+      "reason": "The claim states 6.3, but reports.csv (14491727:disbursed_m) holds 0.0."
+    },
+    {
+      "claim_id": "d11-c3",
+      "claim_type": "closing_original",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "14491727:orig_closing",
+        "value": "2011-06-08"
+      },
+      "reason": "The claim matches reports.csv (14491727:orig_closing): 2011-06-08."
+    },
+    {
+      "claim_id": "d11-c4",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d11-c5",
+      "claim_type": "rating",
+      "gold": "consistent",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: the claim does not say which rating it is about."
+    },
+    {
+      "claim_id": "d11-x1",
+      "claim_type": "task_status",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no task table for project P116557."
+    },
+    {
+      "claim_id": "d12-c2",
+      "claim_type": "rating",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "18214495:pdo_curr",
+        "value": "Moderately Unsatisfactory"
+      },
+      "reason": "The claim states moderately satisfactory, but reports.csv (18214495:pdo_curr) holds Moderately Unsatisfactory."
+    },
+    {
+      "claim_id": "d12-c3",
+      "claim_type": "disbursed",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "18214495:disbursed_m",
+        "value": "0.03"
+      },
+      "reason": "The claim matches reports.csv (18214495:disbursed_m): 0.03."
+    },
+    {
+      "claim_id": "d12-c4",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d13-c1",
+      "claim_type": "pct",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "27677969:pct_disbursed",
+        "value": "100.0"
+      },
+      "reason": "The claim states 86.0, but reports.csv (27677969:pct_disbursed) holds 100.0."
+    },
+    {
+      "claim_id": "d13-c2",
+      "claim_type": "rating",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "27677969:pdo_curr",
+        "value": "Satisfactory"
+      },
+      "reason": "The claim matches reports.csv (27677969:pdo_curr): Satisfactory."
+    },
+    {
+      "claim_id": "d13-c4",
+      "claim_type": "indicator",
+      "gold": "contradicting",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "d13-c5",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d14-c3",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d14-c4",
+      "claim_type": "task_finish",
+      "gold": "contradicting",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no task of the project matches the claim."
+    },
+    {
+      "claim_id": "d14-c5",
+      "claim_type": "task_status",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DD5:status",
+        "value": "Not started"
+      },
+      "reason": "The claim states completed, but dev_portfolio.csv (DD5:status) holds Not started."
+    },
+    {
+      "claim_id": "d15-c1",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d15-c2",
+      "claim_type": "action_owner",
+      "gold": "contradicting",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "d15-c3",
+      "claim_type": "action_status",
+      "gold": "contradicting",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "d15-c4",
+      "claim_type": "action_status",
+      "gold": "consistent",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "d15-c5",
+      "claim_type": "action_owner",
+      "gold": "consistent",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "d16-c1",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d16-c2",
+      "claim_type": "disbursed",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "19676528:disbursed_m",
+        "value": "18.11"
+      },
+      "reason": "The claim states 21.37, but reports.csv (19676528:disbursed_m) holds 18.11."
+    },
+    {
+      "claim_id": "d16-c4",
+      "claim_type": "pct",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "19676528:pct_disbursed",
+        "value": "85.34"
+      },
+      "reason": "The claim matches reports.csv (19676528:pct_disbursed): 85.34."
+    },
+    {
+      "claim_id": "d17-c2",
+      "claim_type": "rating",
+      "gold": "consistent",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: the claim does not say which rating it is about."
+    },
+    {
+      "claim_id": "d17-c3",
+      "claim_type": "disbursed",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "25724483:disbursed_m",
+        "value": "0.25"
+      },
+      "reason": "The claim states 0.33, but reports.csv (25724483:disbursed_m) holds 0.25."
+    },
+    {
+      "claim_id": "d17-c4",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d17-c5",
+      "claim_type": "pct",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "25724483:pct_disbursed",
+        "value": "100.0"
+      },
+      "reason": "The claim matches reports.csv (25724483:pct_disbursed): 100.0."
+    },
+    {
+      "claim_id": "d18-c1",
+      "claim_type": "rating",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "30518091:pdo_curr",
+        "value": "Moderately Unsatisfactory"
+      },
+      "reason": "The claim states moderately satisfactory, but reports.csv (30518091:pdo_curr) holds Moderately Unsatisfactory."
+    },
+    {
+      "claim_id": "d18-c4",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d18-c5",
+      "claim_type": "closing",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "30518091:rev_closing",
+        "value": "2018-12-31"
+      },
+      "reason": "The claim states 2017-12-31, but reports.csv (30518091:rev_closing) holds 2018-12-31."
+    },
+    {
+      "claim_id": "d19-c2",
+      "claim_type": "action_owner",
+      "gold": "consistent",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "d19-c3",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d19-c5",
+      "claim_type": "action_owner",
+      "gold": "consistent",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "d19-x1",
+      "claim_type": "action_owner",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "d20-c3",
+      "claim_type": "pct",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34129034:pct_disbursed",
+        "value": "99.99"
+      },
+      "reason": "The claim states 81.16, but reports.csv (34129034:pct_disbursed) holds 99.99."
+    },
+    {
+      "claim_id": "d20-c4",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d20-c5",
+      "claim_type": "disbursed",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34129034:disbursed_m",
+        "value": "899.95"
+      },
+      "reason": "The claim matches reports.csv (34129034:disbursed_m): 899.95."
+    }
+  ]
+}

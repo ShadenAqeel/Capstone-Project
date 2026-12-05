@@ -1,6 +1,6 @@
 # Every value tuned on the development set lives here; prompts live in nlp/prompts/.
 # Nothing tuned is written into the code. Step 5 freezes this file before the final test.
-version: 7            # raise by one whenever a value below changes
+version: 9            # raise by one whenever a value below changes
 
 llm:                  # the client in nlp/llm/client.py. The key is read from .env by the SDK, never written here
   provider: anthropic
@@ -13,6 +13,7 @@ llm:                  # the client in nlp/llm/client.py. The key is read from .e
   prices:                              # USD per million tokens, Anthropic list price as of 2026-12-05
     claude-haiku-5-5: {input: 0.10, output: 0.50}
     claude-sonnet-5-5: {input: 2.0, output: 10.0}
+    claude-opus-5-5: {input: 4.0, output: 20.0}
 
 dev:                  # the development set (SPEC step 1, nlp/dev/build_dev.py); design values, not tuned
   seed: 20261205
@@ -24,6 +25,20 @@ dev:                  # the development set (SPEC step 1, nlp/dev/build_dev.py);
   share_arabic_indic_digits: 0.3       # values written with ٠-٩ instead of 0-9
   share_numeric_dates: 0.5             # 15/03/2031 instead of 15 مارس 2031
   share_rounded: 0.5                   # consistent numbers written at lower precision (45 for 45.27)
+
+dev_hard:             # the hard development set (nlp/dev_hard/build_dev_hard.py); design values, not tuned
+  model: claude-sonnet-5-5             # rewrites the development claims; not one of the scored methods
+  effort: medium
+  max_tokens: 8000                     # one answer: the rewritten claims of one report
+  budget_usd: 0.50                     # the build stops before a call that could take its own spend past this
+  prompt_file: prompts/dev_hard_rewrite.md
+  extra_file: dev_hard/extra.yaml      # the 10 added claims about items the records do not hold
+  reader:                              # the value check: a second model reads the value each rewrite states
+    model: claude-opus-5-5
+    effort: low
+    max_tokens: 4000
+    budget_usd: 0.40                   # the reading calls stop before a call that could take their spend past this
+    prompt_file: prompts/dev_hard_read_value.md
 
 extraction:           # step 2
   rules_file: config/extraction_rules.yaml      # regex-v1

@@ -1,0 +1,67 @@
+{
+  "what": "hard development set: development claims rewritten by dev_hard.model, plus 10 claims about items the records do not hold",
+  "model": "claude-sonnet-5-5",
+  "claims_in": 110,
+  "original_claims": 100,
+  "added_claims": 10,
+  "kept": 108,
+  "dropped": 2,
+  "dropped_by_reason": {
+    "repeats other text of the report": 1,
+    "reader disagrees with the claimed value": 1
+  },
+  "dropped_by_type": {
+    "none": 1,
+    "task_finish": 1
+  },
+  "kept_by_part": {
+    "A": 55,
+    "B": 53
+  },
+  "kept_by_label": {
+    "consistent": 39,
+    "contradicting": 40,
+    "not_enough_evidence": 29
+  },
+  "kept_by_type": {
+    "action_owner": 4,
+    "action_status": 6,
+    "closing": 10,
+    "closing_original": 10,
+    "disbursed": 10,
+    "indicator": 15,
+    "none": 19,
+    "pct": 10,
+    "rating": 10,
+    "task_finish": 6,
+    "task_status": 8
+  },
+  "kept_added_claims": 10,
+  "rewrite_calls": 21,
+  "rewrite_cost_usd": 0.15352,
+  "reader_model": "claude-opus-5-5",
+  "reader_calls": 20,
+  "reader_cost_usd": 0.138784,
+  "disagreements": [
+    {
+      "claim_id": "d10-c2",
+      "claim_type": "task_finish",
+      "label": "consistent",
+      "reason": "reader disagrees with the claimed value",
+      "claimed_value": "2024-09-08",
+      "read_value": null,
+      "rewrite": "بحسب الجدول الزمني، يحل موعد إنجاز تحضير مستندات الطرح في 08/09/2024."
+    }
+  ],
+  "other_drops": [
+    {
+      "claim_id": "d05-c3",
+      "claim_type": "none",
+      "label": "not_enough_evidence",
+      "reason": "repeats other text of the report",
+      "claimed_value": "",
+      "read_value": null,
+      "rewrite": "أقرت اللجنة التوجيهية خطة التواصل الخاصة بالمشروع."
+    }
+  ]
+}

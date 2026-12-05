@@ -1,0 +1,14 @@
+{
+  "what": "llm_v1.run_stats() of the run dev_llm-v1.1_20261205-192139",
+  "reports": 20,
+  "served_from_cache": 20,
+  "claims_returned": 100,
+  "dropped_not_in_text_or_repeated": 0,
+  "value_text_not_in_sentence": 0,
+  "value_read_from_sentence": 5,
+  "answers_not_json": 0,
+  "input_tokens": 55201,
+  "output_tokens": 11103,
+  "cost_usd_when_called": 0.011072,
+  "note": "all 20 answers served from the cache of the llm-v1 run: no new cost"
+}

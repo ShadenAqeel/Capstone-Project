@@ -1,0 +1,135 @@
+"""Extraction: sentences, project, value parsing, and the regex-v1 rules. Sentences are invented for these tests."""
+import json
+
+import pytest
+
+from nlp.extract import common as C
+from nlp.extract import regex_v1
+from nlp.schema import check_claim
+
+
+def test_sentences_keep_quoted_names_and_numbers_whole():
+    text = ("تقرير حالة المشروع: Test Project (P000001)\nتاريخ التقرير: 1 يناير 2030\n\n"
+            "بلغ الصرف 12.5 مليون دولار. حالة الإجراء «Hire staff. Then train them.»: مكتمل.\n\nهل تم ذلك؟")
+    assert C.sentences(text) == ["بلغ الصرف 12.5 مليون دولار.", "حالة الإجراء «Hire staff. Then train them.»: مكتمل.",
+                                 "هل تم ذلك؟"]
+    for s in C.sentences(text):
+        assert s in text
+
+
+def test_project_only_when_the_text_names_exactly_one():
+    assert C.project_of("مشروع (P000001) و P000001") == "P000001"
+    assert C.project_of("P000001 و P000002") is None
+    assert C.project_of("لا يوجد رقم") is None
+    assert C.project_of("XP0000012") is None
+
+
+@pytest.mark.parametrize("words, expected", [
+    ("مرضٍ إلى حد ما", "Moderately Satisfactory"),
+    ("غير مرضٍ إلى حد ما", "Moderately Unsatisfactory"),
+    ("غيرُ مرضٍ", "Unsatisfactory"),
+    ("مرضٍ جدًا", "Highly Satisfactory"),
+    ("مرضٍ", "Satisfactory"),
+    ("Moderately Satisfactory", "Moderately Satisfactory"),
+    ("ممتاز", None),
+])
+def test_ratings_to_record_form(words, expected):
+    assert C.parse_value("rating", words, words) == expected
+
+
+@pytest.mark.parametrize("words, expected", [
+    ("تم إنجازه", "Completed"), ("قيد التنفيذ", "In Progress"), ("لم يبدأ العمل عليها", "Not started"),
+    ("متأخر", "Delayed"), ("لم يحن موعده بعد", "Not Yet Due"), ("تم إلغاؤه", "Dropped"), ("غامض", None),
+])
+def test_statuses_to_record_form(words, expected):
+    assert C.parse_value("action_status", words, words) == expected
+
+
+def test_numbers_and_dates():
+    assert C.parse_value("disbursed", "٣٣٫٢ مليون دولار", "x") == 33.2
+    assert C.parse_value("pct", "٧١٪", "x") == 71.0
+    assert C.parse_value("indicator", "71%", "x") == 71.0
+    assert C.parse_value("indicator", "١٢٣٤.", "x") == 1234.0
+    assert C.parse_value("closing", "05/06/2031", "ينتهي في 05/06/2031.") == "2031-06-05"   # Arabic text: day first
+    assert C.parse_value("closing", "05/06/2031", "closes on 05/06/2031.") is None           # order unknown
+    assert C.parse_value("action_owner", "  Ministry  of Water ", "x") == "Ministry of Water"
+    assert C.parse_value("none", "anything", "x") is None
+
+
+@pytest.mark.parametrize("sentence, claim_type, value", [
+    ("بلغت المبالغ المصروفة 12.5 مليون دولار.", "disbursed", 12.5),
+    ("وصلت نسبة الصرف إلى 61 في المائة.", "pct", 61.0),
+    ("يُغلق المشروع في 15 مارس 2031.", "closing", "2031-03-15"),
+    ("كان تاريخ الإغلاق الأصلي 15/03/2031.", "closing_original", "2031-03-15"),
+    ("جاء تقييم التقدم في التنفيذ مرضٍ إلى حد ما.", "rating", "Moderately Satisfactory"),
+    ("حالة الإجراء «Raise inspections by 20% in 2031»: متأخر.", "action_status", "Delayed"),
+    ("الجهة المسؤولة عن الإجراء «Publish 4 reports» هي Ministry of Water.", "action_owner", "Ministry of Water"),
+    ("بلغت القيمة الحالية لمؤشر «Schools built in 2030» 17.", "indicator", 17.0),
+    ("موعد انتهاء مهمة «تدريب الفرق» هو 15/03/2031.", "task_finish", "2031-03-15"),
+    ("مهمة «تدريب الفرق» قيد التنفيذ.", "task_status", "In Progress"),
+    ("عقد الفريق ثلاثة اجتماعات.", "none", None),
+])
+def test_regex_rules(sentence, claim_type, value):
+    [claim] = regex_v1.extract(f"تقرير (P000001)\n\n{sentence}")
+    assert check_claim(claim) == {"claim": sentence, "project": "P000001", "type": claim_type, "value": value, "date": None}
+
+
+# ---------------------------------------------------------------- llm-v1, with a fake model
+
+from nlp.extract import llm_v1  # noqa: E402
+from nlp.llm import client as LLM  # noqa: E402
+
+
+def test_examples_are_never_the_report_or_its_project():
+    for project, text, _ in llm_v1.examples():
+        for shot_project, shot_text, _ in llm_v1.pick_examples(text, 3):
+            assert shot_text != text and shot_project != project
+    assert len(llm_v1.pick_examples("new report (P000001)", 2)) == 2
+
+
+def test_the_model_points_and_our_code_reads_the_value(monkeypatch):
+    text = "تقرير (P000001)\n\nبلغت نسبة الصرف ٦١٪ من التمويل. عقد الفريق ورشة عمل. صُرف 3.80 مليون دولار."
+    answer = {"claims": [
+        {"sentence": "بلغت نسبة الصرف ٦١٪ من التمويل.", "type": "pct", "value_text": "٦١٪"},
+        {"sentence": "عقد الفريق ورشة عمل.", "type": "none", "value_text": None},
+        {"sentence": "صُرف 3.80 مليون دولار.", "type": "disbursed", "value_text": "3.80"},       # no currency in value_text
+        {"sentence": "جملة غير موجودة.", "type": "none", "value_text": None},                 # not in the text
+        {"sentence": "بلغت نسبة الصرف ٦١٪ من التمويل.", "type": "pct", "value_text": "70%"},  # repeated
+    ]}
+    backend = LLM.FakeBackend(lambda request: json.dumps(answer, ensure_ascii=False))
+    monkeypatch.setattr(llm_v1, "get_client", lambda: LLM.CachedClient(backend, LLM.CACHE_DIR / "_test_unused"))
+    monkeypatch.setattr(LLM.CachedClient, "complete", lambda self, request: self.backend.complete(request))
+    claims = llm_v1.extract(text)
+    assert [check_claim(c) for c in claims] == [
+        {"claim": "بلغت نسبة الصرف ٦١٪ من التمويل.", "project": "P000001", "type": "pct", "value": 61.0, "date": None},
+        {"claim": "عقد الفريق ورشة عمل.", "project": "P000001", "type": "none", "value": None, "date": None},
+        {"claim": "صُرف 3.80 مليون دولار.", "project": "P000001", "type": "disbursed", "value": 3.8, "date": None}]
+    [request] = backend.requests
+    assert request.json_schema == llm_v1.OUTPUT_SCHEMA and "Report to process" in request.user
+
+
+def test_an_answer_that_is_not_json_gives_no_claims(monkeypatch):
+    backend = LLM.FakeBackend(lambda request: LLM.LLMResponse(text="", stop_reason="refusal"))
+    monkeypatch.setattr(llm_v1, "get_client", lambda: LLM.CachedClient(backend, LLM.CACHE_DIR / "_test_unused"))
+    monkeypatch.setattr(LLM.CachedClient, "complete", lambda self, request: self.backend.complete(request))
+    assert llm_v1.extract("تقرير (P000001)\n\nجملة.") == []
+
+
+def test_without_value_words_a_quoted_name_gives_no_value():
+    sentence = "بلغت القيمة الحالية لمؤشر «Schools built by 2030» حتى الآن."
+    assert C.parse_value("indicator", None, sentence) is None
+    assert C.parse_value("task_finish", None, "مهمة «إنجاز 15 مارس 2031» جارية.") is None
+    assert C.parse_value("indicator", None, "بلغت القيمة الحالية لمؤشر «Schools built by 2030» 17.") == 17.0
+
+
+def test_examples_never_show_a_dev_only_wording():
+    import yaml as _yaml
+    templates = _yaml.safe_load((llm_v1.DEV_DIR / "templates.yaml").read_text(encoding="utf-8"))["templates"]
+    dev_only = {w["id"] for wordings in templates.values() for w in wordings if w.get("dev_only")}
+    hidden = [r["claim_text_ar"] for r in llm_v1.read_csv(llm_v1.DEV_DIR / "dev_claims.csv") if r["template_id"] in dev_only]
+    assert hidden
+    for _, text, answer in llm_v1.examples():
+        for sentence in hidden:
+            assert sentence not in text and sentence not in answer
+        for claim in json.loads(answer)["claims"]:
+            assert claim["sentence"] in text

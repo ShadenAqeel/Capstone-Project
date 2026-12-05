@@ -1,0 +1,18 @@
+{
+  "what": "inventory of val-split projects (nlp.data.projects_in('val')) for planning step 1",
+  "val_projects": 28,
+  "val_reports": 162,
+  "val_reports_with_key_issues": 101,
+  "val_projects_with_facts_by_section": {
+    "action_plan": 1,
+    "disbursement": 28,
+    "indicator": 19,
+    "key_date": 28,
+    "rating": 28
+  },
+  "val_action_plan_rows_by_field": {
+    "responsibility": 68,
+    "due": 76,
+    "status": 60
+  }
+}

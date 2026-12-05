@@ -1,0 +1,287 @@
+{
+ "what": "Run both extractors on the English key_issues of a few val-project reports (SPEC step 2, qualitative only).",
+ "repo": {
+  "commit": "a1441d7",
+  "dirty": false,
+  "final_tag": null
+ },
+ "examples": [
+  {
+   "doc_id": "24583166",
+   "project_id": "P119805",
+   "text": "The negotiations for amendment to the project management and technical assistance (PM/TA) consultant contract under this project was completed and the amendment was signed on September 30, 2014 to enable the PM/TA consultant to carry out contract management of Phase II schemes of ISSIP1 in order to ensure the quality of works and timely completion of the contracts. Most of Phase II contracts for centralized schemes are expected to be signed by December 31, 2014 and those for decentralized schemes by March 31, 2015. ISSIP1 was restructured by increasing Bank financing from 67% to 100% to complete civil works by its loan closing date (December 31, 2015) as much as possible. The Government sent to the Bank its commitment letter to finance all the remaining works after the loan closing date.",
+   "regex": [
+    {
+     "claim": "The negotiations for amendment to the project management and technical assistance (PM/TA) consultant contract under this project was completed and the amendment was signed on September 30, 2014 to enable the PM/TA consultant to carry out contract management of Phase II schemes of ISSIP1 in order to ensure the quality of works and timely completion of the contracts.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "Most of Phase II contracts for centralized schemes are expected to be signed by December 31, 2014 and those for decentralized schemes by March 31, 2015.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "ISSIP1 was restructured by increasing Bank financing from 67% to 100% to complete civil works by its loan closing date (December 31, 2015) as much as possible.",
+     "project": null,
+     "type": "closing",
+     "value": "2015-12-31",
+     "date": null
+    },
+    {
+     "claim": "The Government sent to the Bank its commitment letter to finance all the remaining works after the loan closing date.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    }
+   ],
+   "llm": [
+    {
+     "claim": "The negotiations for amendment to the project management and technical assistance (PM/TA) consultant contract under this project was completed and the amendment was signed on September 30, 2014 to enable the PM/TA consultant to carry out contract management of Phase II schemes of ISSIP1 in order to ensure the quality of works and timely completion of the contracts.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "Most of Phase II contracts for centralized schemes are expected to be signed by December 31, 2014 and those for decentralized schemes by March 31, 2015.",
+     "project": null,
+     "type": "task_finish",
+     "value": "2014-12-31",
+     "date": null
+    },
+    {
+     "claim": "ISSIP1 was restructured by increasing Bank financing from 67% to 100% to complete civil works by its loan closing date (December 31, 2015) as much as possible.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "The Government sent to the Bank its commitment letter to finance all the remaining works after the loan closing date.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    }
+   ]
+  },
+  {
+   "doc_id": "24622593",
+   "project_id": "P120161",
+   "text": "The National Organization of Potable Water and Sanitary Drainage (NOPWASD) has been excluded from project implementing agency to streamline the project implementation arrangement. HCWW under the MHUUC is now a solo implementing agency to implement ISSIP2. The transfer of awarded contracts from the NOPWASD to the HCWW has been being carried out and expected to be completed soon. After the transfer is completed, disbursement of advance payment of US$8 million will be immediately disbursed.",
+   "regex": [
+    {
+     "claim": "The National Organization of Potable Water and Sanitary Drainage (NOPWASD) has been excluded from project implementing agency to streamline the project implementation arrangement.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "HCWW under the MHUUC is now a solo implementing agency to implement ISSIP2.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "The transfer of awarded contracts from the NOPWASD to the HCWW has been being carried out and expected to be completed soon.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "After the transfer is completed, disbursement of advance payment of US$8 million will be immediately disbursed.",
+     "project": null,
+     "type": "disbursed",
+     "value": 8.0,
+     "date": null
+    }
+   ],
+   "llm": [
+    {
+     "claim": "The National Organization of Potable Water and Sanitary Drainage (NOPWASD) has been excluded from project implementing agency to streamline the project implementation arrangement.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "HCWW under the MHUUC is now a solo implementing agency to implement ISSIP2.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "The transfer of awarded contracts from the NOPWASD to the HCWW has been being carried out and expected to be completed soon.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "After the transfer is completed, disbursement of advance payment of US$8 million will be immediately disbursed.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    }
+   ]
+  },
+  {
+   "doc_id": "24636695",
+   "project_id": "P073977",
+   "text": "Overall, project implementation continues to improve. Except for subsurface drainage works and electricity connections, there has been a sustained improvement in the pace of implementation of civil works contracts and institutional reform over the last year. In terms of disbursement, while the overall commitment is about 92%, disbursement stands at about 73% of the total loan. With only about nine months remaining until project closure, urgent actions are needed to expedite implementation progress and deliver important irrigation and drainage services to beneficiary farmers. In the irrigation sector, the progress made regarding devolution of irrigation and drainage management responsibilities from a centrally managed system to a participatory and community-based water user organizations (WUOs) is encouraging. More resources and efforts are needed to make the WUOs fully operational and sustainable. The Government is particularly advised to push for legalizing the branch canal level WUO and irrigation water management district to enable them collect fees and operate with legal backing. In the drainage sector, poorly performing contractors continue to delay implementation of subsurface drainage works. The Government is advised to terminate excessively delayed contracts and distribute remianing works among well performing contractors to ensure timely completion of all project activities and full achievement of the objectives.",
+   "regex": [
+    {
+     "claim": "Overall, project implementation continues to improve.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "Except for subsurface drainage works and electricity connections, there has been a sustained improvement in the pace of implementation of civil works contracts and institutional reform over the last year.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "In terms of disbursement, while the overall commitment is about 92%, disbursement stands at about 73% of the total loan.",
+     "project": null,
+     "type": "pct",
+     "value": 92.0,
+     "date": null
+    },
+    {
+     "claim": "With only about nine months remaining until project closure, urgent actions are needed to expedite implementation progress and deliver important irrigation and drainage services to beneficiary farmers.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "In the irrigation sector, the progress made regarding devolution of irrigation and drainage management responsibilities from a centrally managed system to a participatory and community-based water user organizations (WUOs) is encouraging.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "More resources and efforts are needed to make the WUOs fully operational and sustainable.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "The Government is particularly advised to push for legalizing the branch canal level WUO and irrigation water management district to enable them collect fees and operate with legal backing.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "In the drainage sector, poorly performing contractors continue to delay implementation of subsurface drainage works.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "The Government is advised to terminate excessively delayed contracts and distribute remianing works among well performing contractors to ensure timely completion of all project activities and full achievement of the objectives.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    }
+   ],
+   "llm": [
+    {
+     "claim": "Overall, project implementation continues to improve.",
+     "project": null,
+     "type": "rating",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "Except for subsurface drainage works and electricity connections, there has been a sustained improvement in the pace of implementation of civil works contracts and institutional reform over the last year.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "In terms of disbursement, while the overall commitment is about 92%, disbursement stands at about 73% of the total loan.",
+     "project": null,
+     "type": "pct",
+     "value": 73.0,
+     "date": null
+    },
+    {
+     "claim": "With only about nine months remaining until project closure, urgent actions are needed to expedite implementation progress and deliver important irrigation and drainage services to beneficiary farmers.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "In the irrigation sector, the progress made regarding devolution of irrigation and drainage management responsibilities from a centrally managed system to a participatory and community-based water user organizations (WUOs) is encouraging.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "More resources and efforts are needed to make the WUOs fully operational and sustainable.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "The Government is particularly advised to push for legalizing the branch canal level WUO and irrigation water management district to enable them collect fees and operate with legal backing.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "In the drainage sector, poorly performing contractors continue to delay implementation of subsurface drainage works.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    },
+    {
+     "claim": "The Government is advised to terminate excessively delayed contracts and distribute remianing works among well performing contractors to ensure timely completion of all project activities and full achievement of the objectives.",
+     "project": null,
+     "type": "none",
+     "value": null,
+     "date": null
+    }
+   ]
+  }
+ ],
+ "llm_run_stats": {
+  "reports": 3,
+  "served_from_cache": 3,
+  "claims_returned": 17,
+  "dropped_not_in_text_or_repeated": 0,
+  "value_text_not_in_sentence": 1,
+  "value_read_from_sentence": 0,
+  "answers_not_json": 0,
+  "input_tokens": 6930,
+  "output_tokens": 2761,
+  "cost_usd_when_called": 0.002073
+ }
+}

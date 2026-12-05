@@ -1,0 +1,12 @@
+# regex-v1 (step 2): which words make a sentence a claim of each type. Matched as substrings of
+# normalize_arabic(sentence).casefold(), outside «quoted names». Written by the person who wrote the development
+# templates, so the words of the non-dev-only templates are here; words found only in a dev-only template are not
+# (removed after the step 2 review: عاتق, ينتهي, في الاصل), so the dev-only wordings measure unseen phrasing.
+action: ["اجراء", "action"]
+task: ["مهمه", "task"]
+owner: ["مسوول", "مسووليه", "تتولى", "يتولى", "responsib"]
+indicator: ["موشر", "indicator"]
+rating: ["تقييم", "تصنيف", "rated", "rating"]
+closing: ["اغلاق", "يغلق", "انتهاء", "closing", "close"]
+original: ["الاصلي", "original"]
+disbursement: ["صرف", "مصروف", "مدفوع", "disburs"]

@@ -16,7 +16,8 @@ def extract_claims(text: str) -> list[dict]:
     value    a number, an ISO date, or text, as the type requires; None for type "none"
     date     the date the claim refers to (ISO), or None
     """
-    raise NotImplementedError("step 1: extraction")
+    from nlp.extract import llm_v1  # step 2: llm-v1 (Claude Haiku); regex-v1 is the baseline
+    return llm_v1.extract(text)
 
 
 def verify(claim: dict) -> dict:

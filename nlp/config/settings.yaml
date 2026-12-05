@@ -1,6 +1,6 @@
 # Every value tuned on the development set lives here; prompts live in nlp/prompts/.
 # Nothing tuned is written into the code. Step 5 freezes this file before the final test.
-version: 1            # raise by one whenever a value below changes
+version: 3            # raise by one whenever a value below changes
 
 llm:                  # the client in nlp/llm/client.py. The key is read from .env by the SDK, never written here
   provider: anthropic
@@ -13,3 +13,21 @@ llm:                  # the client in nlp/llm/client.py. The key is read from .e
   prices:                              # USD per million tokens, Anthropic list price as of 2026-12-05
     claude-haiku-5-5: {input: 0.10, output: 0.50}
     claude-sonnet-5-5: {input: 2.0, output: 10.0}
+
+dev:                  # the development set (SPEC step 1, nlp/dev/build_dev.py); design values, not tuned
+  seed: 20261205
+  reports: 20
+  per_report: {consistent: 2, contradicting: 2, not_enough_evidence: 1}   # the test's 2:2:1 mix
+  task_projects: 4                     # val projects that get an invented task table
+  tasks_per_project: 6
+  reports_per_action_project: 2        # action plans exist for one val project only
+  share_arabic_indic_digits: 0.3       # values written with ٠-٩ instead of 0-9
+  share_numeric_dates: 0.5             # 15/03/2031 instead of 15 مارس 2031
+  share_rounded: 0.5                   # consistent numbers written at lower precision (45 for 45.27)
+
+extraction:           # step 2
+  rules_file: config/extraction_rules.yaml      # regex-v1
+  terms_file: config/terms.yaml                 # record forms of ratings and statuses (both extractors)
+  llm:                                          # llm-v1; the model and effort are llm: above
+    prompt_file: prompts/extract_v1.md
+    few_shot: 2                                 # development reports shown as examples; not tuned

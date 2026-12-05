@@ -1,0 +1,38 @@
+{
+  "result_file": "dev_llm-v1.3_20261205-192702.json",
+  "label": "llm-v1.3",
+  "seen_wording": {
+    "claims": 63,
+    "type_and_value_correct": 63,
+    "by_type": {
+      "action_owner": "2/2",
+      "action_status": "1/1",
+      "closing": "6/6",
+      "closing_original": "6/6",
+      "disbursed": "9/9",
+      "indicator": "6/6",
+      "none": "15/15",
+      "pct": "5/5",
+      "rating": "7/7",
+      "task_finish": "4/4",
+      "task_status": "2/2"
+    }
+  },
+  "dev_only_wording": {
+    "claims": 37,
+    "type_and_value_correct": 37,
+    "by_type": {
+      "action_owner": "2/2",
+      "action_status": "3/3",
+      "closing": "4/4",
+      "closing_original": "4/4",
+      "disbursed": "1/1",
+      "indicator": "4/4",
+      "none": "5/5",
+      "pct": "5/5",
+      "rating": "3/3",
+      "task_finish": "2/2",
+      "task_status": "4/4"
+    }
+  }
+}

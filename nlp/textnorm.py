@@ -3,11 +3,11 @@
 Ported from the archived PF-A repository (tag pfa-archive, src/pmo_nlp/textnorm.py): normalize_arabic,
 normalize_with_offsets, the Arabic month names and the day-first date patterns. Changed: amounts are
 read in millions of any currency (PF-A read riyals), and English forms are added, as World Bank reports
-write them: "US$ 56.59 million", "45 percent", "30-Jun-2029", "June 30, 2029".
+write them: "US$ 17.35 million", "61.25 percent", "15-Mar-2031", "March 15, 2031".
 
 Nothing here drops or changes a digit (Arabic-Indic digits become ASCII digits, one for one), and nothing
-guesses: a month without a day is not a date, a bare number is not an amount, an ambiguous separator
-gives None. Month names, currency words and number words are language constants, not data.
+guesses: a month without a day is not a date, a number without a currency is not an amount, an
+ambiguous separator or an all-numeric date whose order is not known gives None. Month names, currency words and number words are language constants, not data.
 """
 import re
 from datetime import date
@@ -74,33 +74,36 @@ def _number(text: str) -> float:
 _CURRENCY_BEFORE = r"(?:\bUS\s?\$|\b(?:USD|EUR|SAR|JOD|EGP|MAD)(?![A-Za-z])|\$|€)"
 _CURRENCY_AFTER = (r"(?:US\s+dollars?|dollars?|USD|EUR|euros?|"
                    r"دولار(?:ا|ات)?(?:\s+امريكي)?|يورو|دينار|ريال(?:ا)?|جنيه|درهم)")
-# A scale word read alone (no currency) still makes a number an amount; "m", "mn", "thousand" need a currency.
 _SCALES = {"million": 1.0, "mn": 1.0, "m": 1.0, "مليون": 1.0,
            "billion": 1000.0, "bn": 1000.0, "مليار": 1000.0,
            "thousand": 0.001, "الف": 0.001}
-_SCALE_ALONE = {"million", "billion", "bn", "مليون", "مليار"}
 _SCALE = "|".join(sorted(map(re.escape, _SCALES), key=len, reverse=True))
 _AMOUNT = re.compile(
     rf"(?P<before>{_CURRENCY_BEFORE})?\s*{_NOT_IN_NUMBER_BEFORE}(?P<number>{_NUMBER}){_NOT_IN_NUMBER_AFTER}"
-    rf"\s*(?:(?P<scale>{_SCALE}){_NO_LETTER})?\s*(?:(?P<after>{_CURRENCY_AFTER}){_NO_LETTER})?",
+    rf"\s*(?:(?P<scale>{_SCALE}){_NO_LETTER})?"
+    # a currency code that is followed by a number belongs to that number ("2024 USD 30 million")
+    rf"\s*(?:(?P<after>{_CURRENCY_AFTER}){_NO_LETTER}(?!\s*[\d$€]))?",
     re.IGNORECASE)
-# "لا يوجد إنفاق", "لم يتم أي صرف", "no disbursement": a stated amount of zero.
-_ZERO_SPEND = re.compile(r"(?:لا يوجد|لا توجد|لم يتم|لم يجر|لا)\s+(?:اي\s+)?(?:انفاق|صرف)"
-                         r"|\bno\s+(?:funds\s+)?(?:disbursements?|disbursed)\b", re.IGNORECASE)
+# A stated amount of zero, in fixed wordings only: "لا يوجد إنفاق", "لم يتم أي صرف", "nothing has been
+# disbursed". "لم يتم صرف كامل المبلغ" (not fully disbursed) or "no disbursement delays" is no zero.
+_ZERO_SPEND = re.compile(r"(?:^|(?<=\s))(?:(?:لا يوجد|لا توجد)\s+(?:اي\s+)?|(?:لم يتم|لم يجر)\s+اي\s+)(?:انفاق|صرف)"
+                         r"(?!\s+(?:كامل|جميع|كل))"
+                         r"|\b(?:nothing|no\s+funds)\s+(?:has|have)\s+been\s+disbursed\b"
+                         r"|\bno\s+disbursements?\s+(?:has|have)\s+been\s+made\b", re.IGNORECASE)
 
 
 def parse_amount(text: str) -> float | None:
     """The first amount the text states, in millions of its currency, or None.
 
-    A number is an amount only with a currency ("US$", "USD", "دولار", ...) or with million or billion
-    (مليون, مليار) after it: "US$ 56.59 million" and "56.59 مليون دولار" give 56.59, "US$ 500,000"
-    gives 0.5, "$1.2 billion" gives 1200. "لا يوجد إنفاق" and "no disbursement" are a stated zero.
+    A number is an amount only with a currency ("US$", "USD", "دولار", ...): "US$ 17.35 million" and
+    "17.35 مليون دولار" give 17.35, "US$ 500,000" gives 0.5, "$1.2 billion" gives 1200. "2 million
+    beneficiaries" is no amount. "لا يوجد إنفاق" and "nothing has been disbursed" are a stated zero.
     The currency itself is not returned: the records hold one currency per loan.
     """
     t = _prepare(text)
     for m in _AMOUNT.finditer(t):
         scale = (m["scale"] or "").lower()
-        if not (m["before"] or m["after"] or scale in _SCALE_ALONE):
+        if not (m["before"] or m["after"]):
             continue
         number = _number(m["number"])
         value = number * _SCALES[scale] if scale else number / 1_000_000
@@ -120,8 +123,8 @@ _PERCENT = re.compile(
 
 
 def parse_percent(text: str) -> float | None:
-    """The first percentage the text states, or None: "45%", "45 percent", "45 per cent",
-    "٤٥٪", "%45", "45 في المائة", "45 بالمئة". A number without a percent sign or word is not one."""
+    """The first percentage the text states, or None: "61%", "61.25 percent", "61 per cent",
+    "٦١٪", "%61", "61 في المائة", "61 بالمئة". A number without a percent sign or word is not one."""
     m = _PERCENT.search(_prepare(text))
     return _number(m["after"] or m["before"]) if m else None
 
@@ -150,15 +153,13 @@ _AR_MONTH = _alternation(_AR_MONTHS)
 _EN_MONTH = rf"(?:{_alternation(_EN_MONTHS)})\b\.?"
 _DAY = r"(\d{1,2})(?:st|nd|rd|th)?"
 _DATE_PATTERNS = (
-    # 30/06/2029: day first, as written in Arabic reports. 06/30/2029 is then no date: never guessed.
-    (re.compile(r"(?<![\d/])(\d{1,2})/(\d{1,2})/(\d{4})(?!\d)"), lambda m: (m[3], m[2], m[1])),
     (re.compile(r"(?<![\d\-/])(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?!\d)"), lambda m: (m[1], m[2], m[3])),
     (re.compile(r"(?<!\d)(\d{1,2})\s+(" + _AR_MONTH + r")\s+(\d{4})(?!\d)"),
      lambda m: (m[3], _AR_MONTHS[m[2]], m[1])),
-    # 30-Jun-2029, 30 June 2029, 30th June, 2029
+    # 15-Mar-2031, 15 March 2031, 15th March, 2031
     (re.compile(rf"(?<!\d){_DAY}[\s\-]+({_EN_MONTH})[\s\-,]+(\d{{4}})(?!\d)", re.IGNORECASE),
      lambda m: (m[3], _EN_MONTHS[m[2].rstrip(".").lower()], m[1])),
-    # June 30, 2029, Jun. 30 2029
+    # March 15, 2031, Mar. 15 2031
     (re.compile(rf"\b({_EN_MONTH})\s+{_DAY},?\s+(\d{{4}})(?!\d)", re.IGNORECASE),
      lambda m: (m[3], _EN_MONTHS[m[1].rstrip(".").lower()], m[2])),
 )
@@ -168,16 +169,38 @@ GREGORIAN_MONTHS = ("يناير", "فبراير", "مارس", "أبريل", "م�
                     "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر")
 
 
+def _valid(year: int, month: int, day: int) -> bool:
+    try:
+        date(year, month, day)
+    except ValueError:
+        return False
+    return True
+
+
 def format_date_long(day: date) -> str:
     """A date written with its Arabic month name, day first: read back by parse_date."""
     return f"{day.day} {GREGORIAN_MONTHS[day.month - 1]} {day.year}"
 
 
-def parse_date(text: str) -> date | None:
+_NUMERIC_DATE = re.compile(r"(?<![\d/])(\d{1,2})/(\d{1,2})/(\d{4})(?!\d)")
+
+
+def parse_date(text: str, day_first: bool | None = None) -> date | None:
     """The first full calendar date (day, month and year) the text states, or None.
-    A month alone ("في نهاية مارس", "December 2021") is not a date."""
+    A month alone ("في نهاية مارس", "December 2021") is not a date.
+
+    An all-numeric date (15/03/2031) is read in the order the caller knows the text uses: day_first=True
+    for Arabic reports, False for month first. With None (not known) it is read only when one order alone
+    gives a calendar date (15/03/2031, 03/15/2031); 05/06/2031 then gives None.
+    """
     t = normalize_arabic(text)
     found = []
+    for m in _NUMERIC_DATE.finditer(t):
+        a, b, year = (int(x) for x in m.groups())
+        orders = {True: [(b, a)], False: [(a, b)], None: [(b, a), (a, b)]}[day_first]
+        dates = {date(year, month, day) for month, day in orders if 1 <= month <= 12 and _valid(year, month, day)}
+        if len(dates) == 1:
+            found.append((m.start(), dates.pop()))
     for pattern, parts in _DATE_PATTERNS:
         for m in pattern.finditer(t):
             year, month, day = (int(x) for x in parts(m))

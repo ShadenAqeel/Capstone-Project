@@ -4,8 +4,9 @@ The model does three things only: it copies each claim's sentence, names its typ
 state the value (value_text). The value itself is read from those words by our code (nlp.extract.common), the
 project from the text's project ID; the model produces no number, date, ID or record value.
 
-Few-shot examples are development reports (nlp/dev/), never the report being processed and never one about a
-project the processed text names, chosen by a stable rotation over the text so a run is reproducible.
+Few-shot examples are development reports (nlp/dev/) with their dev-only sentences taken out, never the report
+being processed and never one about a project the processed text names, chosen by a stable rotation over the text
+so a run is reproducible.
 
 Every answer is checked: a sentence that is not in the text is dropped, and value_text that is not in its
 sentence is ignored; when
@@ -13,7 +14,10 @@ value_text gives no value (a number copied without its currency or % sign), the 
 """
 import hashlib
 import json
+import re
 from functools import lru_cache
+
+import yaml
 
 from nlp.data import read_csv
 from nlp.extract.common import make_claim, parse_value, project_of
@@ -49,16 +53,26 @@ def run_stats() -> dict:
 
 @lru_cache(maxsize=1)
 def examples() -> list[tuple[str, str, str]]:
-    """(project ID, report text, expected answer as JSON) for every development report, in file order."""
+    """(project ID, report text, expected answer as JSON) for every development report, in file order.
+
+    A claim written with a dev-only template is removed from the example, from its text and from its answer, so
+    the dev-only wordings stay unseen and their score measures phrasing the model was not shown (SPEC step 1).
+    """
+    templates = yaml.safe_load((DEV_DIR / "templates.yaml").read_text(encoding="utf-8"))["templates"]
+    dev_only = {w["id"] for wordings in templates.values() for w in wordings if w.get("dev_only")}
     by_report: dict[str, list[dict]] = {}
     for row in read_csv(DEV_DIR / "dev_claims.csv"):
         by_report.setdefault(row["report_file"], []).append(row)
     out = []
     for report_file, rows in sorted(by_report.items()):
         text = (DEV_DIR / report_file).read_text(encoding="utf-8")
-        rows = sorted(rows, key=lambda r: text.index(r["claim_text_ar"]))
+        for row in rows:
+            if row["template_id"] in dev_only:
+                text = re.sub(re.escape(row["claim_text_ar"]) + r" ?", "", text, count=1)
+        text = re.sub(r" +\n", "\n", text)
+        kept = sorted((r for r in rows if r["template_id"] not in dev_only), key=lambda r: text.index(r["claim_text_ar"]))
         answer = {"claims": [{"sentence": r["claim_text_ar"], "type": r["claim_type"],
-                              "value_text": r["value_text"] or None} for r in rows]}
+                              "value_text": r["value_text"] or None} for r in kept]}
         out.append((rows[0]["project_id"], text, json.dumps(answer, ensure_ascii=False, indent=1)))
     return out
 

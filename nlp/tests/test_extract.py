@@ -120,3 +120,16 @@ def test_without_value_words_a_quoted_name_gives_no_value():
     assert C.parse_value("indicator", None, sentence) is None
     assert C.parse_value("task_finish", None, "مهمة «إنجاز 15 مارس 2031» جارية.") is None
     assert C.parse_value("indicator", None, "بلغت القيمة الحالية لمؤشر «Schools built by 2030» 17.") == 17.0
+
+
+def test_examples_never_show_a_dev_only_wording():
+    import yaml as _yaml
+    templates = _yaml.safe_load((llm_v1.DEV_DIR / "templates.yaml").read_text(encoding="utf-8"))["templates"]
+    dev_only = {w["id"] for wordings in templates.values() for w in wordings if w.get("dev_only")}
+    hidden = [r["claim_text_ar"] for r in llm_v1.read_csv(llm_v1.DEV_DIR / "dev_claims.csv") if r["template_id"] in dev_only]
+    assert hidden
+    for _, text, answer in llm_v1.examples():
+        for sentence in hidden:
+            assert sentence not in text and sentence not in answer
+        for claim in json.loads(answer)["claims"]:
+            assert claim["sentence"] in text

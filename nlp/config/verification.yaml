@@ -1,0 +1,15 @@
+# rules + TF-IDF verifier (SPEC step 3). Matched on normalize_arabic(text).casefold().
+
+# A rating claim names which rating it is about. Each kind is described in both languages; TF-IDF picks the kind
+# whose description is closest to the claim sentence.
+rating_kinds:
+  pdo_curr: "progress toward the project development objective PDO التقدم نحو تحقيق الهدف الانمائي للمشروع"
+  ip_curr: "implementation progress IP التقدم في التنفيذ تنفيذ المشروع"
+  risk_curr: "overall risk rating المخاطر الكليه للمشروع مستوى المخاطر"
+
+# An indicator claim is about the target when one of these words is in the sentence, else about the current value.
+target_words: ["المستهدفه", "المستهدف", "مستهدف", "target"]
+
+# Evidence for task claims. Both tables are read; a claim only ever looks at its own project's tasks
+# (development projects are in the first, the test's projects only in the second).
+portfolio_files: ["nlp/dev/dev_portfolio.csv", "data/demo_portfolio.csv"]

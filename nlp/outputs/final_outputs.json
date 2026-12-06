@@ -1,0 +1,938 @@
+{
+  "time_utc": "2026-12-06T10:44:33+00:00",
+  "repo": {
+    "commit": "d4246af",
+    "dirty": false,
+    "final_tag": "m2-final-1"
+  },
+  "folder": "data/arabic_reports",
+  "extractor": "nlp.api:extract_claims",
+  "verifier": "nlp.api:verify",
+  "reports": 10,
+  "claims": 50,
+  "counts_by_label": {
+    "consistent": 18,
+    "contradicting": 21,
+    "not_enough_evidence": 11
+  },
+  "counts_by_claim_type": {
+    "action_owner": 2,
+    "action_status": 6,
+    "closing": 7,
+    "disbursed": 5,
+    "indicator": 4,
+    "none": 8,
+    "pct": 5,
+    "rating": 7,
+    "task_finish": 4,
+    "task_status": 2
+  },
+  "outputs": [
+    {
+      "report_file": "r01.txt",
+      "claim": {
+        "claim": "بلغ إجمالي المبالغ المصروفة 56.59 مليون دولار.",
+        "project": "P167946",
+        "type": "disbursed",
+        "value": 56.59,
+        "date": null
+      },
+      "verdict": {
+        "label": "consistent",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34452145:disbursed_m",
+          "value": "56.59"
+        },
+        "reason": "The claim matches reports.csv (34452145:disbursed_m): 56.59."
+      }
+    },
+    {
+      "report_file": "r01.txt",
+      "claim": {
+        "claim": "تاريخ إغلاق المشروع المعتمد هو 30 يونيو 2028.",
+        "project": "P167946",
+        "type": "closing",
+        "value": "2028-06-30",
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34452145:rev_closing",
+          "value": "2029-06-30"
+        },
+        "reason": "The claim states 2028-06-30, but reports.csv (34452145:rev_closing) holds 2029-06-30."
+      }
+    },
+    {
+      "report_file": "r01.txt",
+      "claim": {
+        "claim": "إجراء «إعداد الشروط المرجعية لتصميم نظام التتبع»: اكتمل.",
+        "project": "P167946",
+        "type": "action_status",
+        "value": "Completed",
+        "date": null
+      },
+      "verdict": {
+        "label": "consistent",
+        "evidence": {
+          "file": "facts.csv",
+          "ref": "34452145|action_plan|Complete ToRs for conceptualization of traceability system|status",
+          "value": "Completed"
+        },
+        "reason": "The claim matches facts.csv (34452145|action_plan|Complete ToRs for conceptualization of traceability system|status): Completed."
+      }
+    },
+    {
+      "report_file": "r01.txt",
+      "claim": {
+        "claim": "إجراء «تحسين آلية التظلمات في البرنامج»: اكتمل.",
+        "project": "P167946",
+        "type": "action_status",
+        "value": "Completed",
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "demo_portfolio.csv",
+          "ref": "A8:status",
+          "value": "In progress"
+        },
+        "reason": "The claim states Completed, but demo_portfolio.csv (A8:status) holds In progress."
+      }
+    },
+    {
+      "report_file": "r01.txt",
+      "claim": {
+        "claim": "عقدت اللجنة التوجيهية ثلاثة اجتماعات خلال الفترة.",
+        "project": "P167946",
+        "type": "none",
+        "value": null,
+        "date": null
+      },
+      "verdict": {
+        "label": "not_enough_evidence",
+        "evidence": null,
+        "reason": "No record speaks to the claim (best: 34452145|action_plan|National RWH committee meets at least quarterly, is chaired by MoA, deputy chairmanship MOWI, other members include JVA, MoEnv.|responsibility, 1 - P(neutral) = 0.01)."
+      }
+    },
+    {
+      "report_file": "r02.txt",
+      "claim": {
+        "claim": "وصلت نسبة الصرف إلى 60.3% من إجمالي التمويل.",
+        "project": "P167946",
+        "type": "pct",
+        "value": 60.3,
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34452145:pct_disbursed",
+          "value": "45.27"
+        },
+        "reason": "The claim states 60.3, but reports.csv (34452145:pct_disbursed) holds 45.27."
+      }
+    },
+    {
+      "report_file": "r02.txt",
+      "claim": {
+        "claim": "تقييم تقدم التنفيذ في هذه الفترة «مُرضٍ».",
+        "project": "P167946",
+        "type": "rating",
+        "value": "Satisfactory",
+        "date": null
+      },
+      "verdict": {
+        "label": "consistent",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34452145:ip_curr",
+          "value": "Satisfactory"
+        },
+        "reason": "The claim matches reports.csv (34452145:ip_curr): Satisfactory."
+      }
+    },
+    {
+      "report_file": "r02.txt",
+      "claim": {
+        "claim": "الجهة المسؤولة عن «اعتماد أنظمة مالية محدّثة وفق المعايير الدولية للمحاسبة» هي مؤسسة الإقراض الزراعي.",
+        "project": "P167946",
+        "type": "action_owner",
+        "value": "مؤسسة الإقراض الزراعي",
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "facts.csv",
+          "ref": "34452145|action_plan|ACC adopts up to date financial regulations that follow international accounting standards|responsibility",
+          "value": "ACC"
+        },
+        "reason": "The claim states مؤسسة الإقراض الزراعي, but facts.csv (34452145|action_plan|ACC adopts up to date financial regulations that follow international accounting standards|responsibility) holds ACC."
+      }
+    },
+    {
+      "report_file": "r02.txt",
+      "claim": {
+        "claim": "من المتوقع إنجاز «إعداد الخطة الوطنية لحصاد مياه الأمطار» في 6 أبريل 2023.",
+        "project": "P167946",
+        "type": "task_finish",
+        "value": "2023-04-06",
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "demo_portfolio.csv",
+          "ref": "A2:planned_finish",
+          "value": "2023-08-06"
+        },
+        "reason": "The claim states 2023-04-06, but demo_portfolio.csv (A2:planned_finish) holds 2023-08-06."
+      }
+    },
+    {
+      "report_file": "r02.txt",
+      "claim": {
+        "claim": "تم تدريب 450 مزارعًا على الممارسات الجديدة خلال الفترة.",
+        "project": "P167946",
+        "type": "none",
+        "value": null,
+        "date": null
+      },
+      "verdict": {
+        "label": "not_enough_evidence",
+        "evidence": null,
+        "reason": "No record speaks to the claim (best: A2:planned_finish, 1 - P(neutral) = 0.00)."
+      }
+    },
+    {
+      "report_file": "r03.txt",
+      "claim": {
+        "claim": "تاريخ إغلاق المشروع المعتمد هو 30 يونيو 2029.",
+        "project": "P167946",
+        "type": "closing",
+        "value": "2029-06-30",
+        "date": null
+      },
+      "verdict": {
+        "label": "consistent",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34452145:rev_closing",
+          "value": "2029-06-30"
+        },
+        "reason": "The claim matches reports.csv (34452145:rev_closing): 2029-06-30."
+      }
+    },
+    {
+      "report_file": "r03.txt",
+      "claim": {
+        "claim": "تقييم تقدم التنفيذ في هذه الفترة «مُرضٍ جدًا».",
+        "project": "P167946",
+        "type": "rating",
+        "value": "Highly Satisfactory",
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34452145:ip_curr",
+          "value": "Satisfactory"
+        },
+        "reason": "The claim states Highly Satisfactory, but reports.csv (34452145:ip_curr) holds Satisfactory."
+      }
+    },
+    {
+      "report_file": "r03.txt",
+      "claim": {
+        "claim": "إجراء «تنفيذ جميع عمليات الشراء عبر نظام الشراء الإلكتروني (JONEPS)»: اكتمل.",
+        "project": "P167946",
+        "type": "action_status",
+        "value": "Completed",
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "facts.csv",
+          "ref": "34452145|action_plan|Execution of all procurement transactions through JONEPS (electronic government procurement system).|status",
+          "value": "Delayed"
+        },
+        "reason": "The claim states Completed, but facts.csv (34452145|action_plan|Execution of all procurement transactions through JONEPS (electronic government procurement system).|status) holds Delayed."
+      }
+    },
+    {
+      "report_file": "r03.txt",
+      "claim": {
+        "claim": "حالة «تدريب المزارعين على الزراعة الذكية مناخيًا»: اكتمل.",
+        "project": "P167946",
+        "type": "action_status",
+        "value": "Completed",
+        "date": null
+      },
+      "verdict": {
+        "label": "consistent",
+        "evidence": {
+          "file": "demo_portfolio.csv",
+          "ref": "A5:status",
+          "value": "Completed"
+        },
+        "reason": "The claim matches demo_portfolio.csv (A5:status): Completed."
+      }
+    },
+    {
+      "report_file": "r03.txt",
+      "claim": {
+        "claim": "بلغت نسبة رضا المستفيدين 87% وفق الاستبيان الأخير.",
+        "project": "P167946",
+        "type": "indicator",
+        "value": 87.0,
+        "date": null
+      },
+      "verdict": {
+        "label": "not_enough_evidence",
+        "evidence": null,
+        "reason": "No record speaks to the claim (best: A2:status, 1 - P(neutral) = 0.00)."
+      }
+    },
+    {
+      "report_file": "r04.txt",
+      "claim": {
+        "claim": "بلغ إجمالي المبالغ المصروفة 5.68 مليون دولار.",
+        "project": "P176619",
+        "type": "disbursed",
+        "value": 5.68,
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34247612:disbursed_m",
+          "value": "0.5"
+        },
+        "reason": "The claim states 5.68, but reports.csv (34247612:disbursed_m) holds 0.5."
+      }
+    },
+    {
+      "report_file": "r04.txt",
+      "claim": {
+        "claim": "وصلت نسبة الصرف إلى 0.2% من إجمالي التمويل.",
+        "project": "P176619",
+        "type": "pct",
+        "value": 0.2,
+        "date": null
+      },
+      "verdict": {
+        "label": "consistent",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34247612:pct_disbursed",
+          "value": "0.2"
+        },
+        "reason": "The claim matches reports.csv (34247612:pct_disbursed): 0.2."
+      }
+    },
+    {
+      "report_file": "r04.txt",
+      "claim": {
+        "claim": "المستهدف النهائي لمؤشر «عدد المستفيدين من خدمات المياه المحسّنة» هو 1,600,000.",
+        "project": "P176619",
+        "type": "indicator",
+        "value": 1600000.0,
+        "date": null
+      },
+      "verdict": {
+        "label": "consistent",
+        "evidence": {
+          "file": "facts.csv",
+          "ref": "34247612|indicator|Beneficiaries with access to improved water services|target",
+          "value": "1,600,000.00"
+        },
+        "reason": "The claim matches facts.csv (34247612|indicator|Beneficiaries with access to improved water services|target): 1,600,000.00."
+      }
+    },
+    {
+      "report_file": "r04.txt",
+      "claim": {
+        "claim": "تاريخ إغلاق المشروع المعتمد هو 31 ديسمبر 2027.",
+        "project": "P176619",
+        "type": "closing",
+        "value": "2027-12-31",
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34247612:rev_closing",
+          "value": "2028-12-31"
+        },
+        "reason": "The claim states 2027-12-31, but reports.csv (34247612:rev_closing) holds 2028-12-31."
+      }
+    },
+    {
+      "report_file": "r04.txt",
+      "claim": {
+        "claim": "تم توقيع 12 عقدًا مع موردين محليين خلال الفترة.",
+        "project": "P176619",
+        "type": "none",
+        "value": null,
+        "date": null
+      },
+      "verdict": {
+        "label": "not_enough_evidence",
+        "evidence": null,
+        "reason": "No record speaks to the claim (best: W7:status, 1 - P(neutral) = 0.00)."
+      }
+    },
+    {
+      "report_file": "r05.txt",
+      "claim": {
+        "claim": "تقييم تقدم التنفيذ في هذه الفترة «مُرضٍ».",
+        "project": "P176619",
+        "type": "rating",
+        "value": "Satisfactory",
+        "date": null
+      },
+      "verdict": {
+        "label": "consistent",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34247612:ip_curr",
+          "value": "Satisfactory"
+        },
+        "reason": "The claim matches reports.csv (34247612:ip_curr): Satisfactory."
+      }
+    },
+    {
+      "report_file": "r05.txt",
+      "claim": {
+        "claim": "تاريخ إغلاق المشروع المعتمد هو 31 ديسمبر 2028.",
+        "project": "P176619",
+        "type": "closing",
+        "value": "2028-12-31",
+        "date": null
+      },
+      "verdict": {
+        "label": "consistent",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34247612:rev_closing",
+          "value": "2028-12-31"
+        },
+        "reason": "The claim matches reports.csv (34247612:rev_closing): 2028-12-31."
+      }
+    },
+    {
+      "report_file": "r05.txt",
+      "claim": {
+        "claim": "المستهدف النهائي لمؤشر «عدد النساء المعتمدات في مهنة السباكة» هو 798.",
+        "project": "P176619",
+        "type": "indicator",
+        "value": 798.0,
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "facts.csv",
+          "ref": "34247612|indicator|1.5 Women certified as plumbers under the project interventions|target",
+          "value": "550.00"
+        },
+        "reason": "The claim states 798.0, but facts.csv (34247612|indicator|1.5 Women certified as plumbers under the project interventions|target) holds 550.00."
+      }
+    },
+    {
+      "report_file": "r05.txt",
+      "claim": {
+        "claim": "حالة «أعمال استبدال الشبكات وتأهيلها»: اكتمل.",
+        "project": "P176619",
+        "type": "task_status",
+        "value": "Completed",
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "demo_portfolio.csv",
+          "ref": "W4:status",
+          "value": "In progress"
+        },
+        "reason": "The claim states Completed, but demo_portfolio.csv (W4:status) holds In progress."
+      }
+    },
+    {
+      "report_file": "r05.txt",
+      "claim": {
+        "claim": "انخفضت شكاوى المشتركين بنسبة 30% مقارنة بالفترة السابقة.",
+        "project": "P176619",
+        "type": "none",
+        "value": null,
+        "date": null
+      },
+      "verdict": {
+        "label": "not_enough_evidence",
+        "evidence": null,
+        "reason": "No record speaks to the claim (best: W3:planned_finish, 1 - P(neutral) = 0.00)."
+      }
+    },
+    {
+      "report_file": "r06.txt",
+      "claim": {
+        "claim": "بلغ إجمالي المبالغ المصروفة 88.30 مليون دولار.",
+        "project": "P180291",
+        "type": "disbursed",
+        "value": 88.3,
+        "date": null
+      },
+      "verdict": {
+        "label": "consistent",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34449164:disbursed_m",
+          "value": "88.3"
+        },
+        "reason": "The claim matches reports.csv (34449164:disbursed_m): 88.3."
+      }
+    },
+    {
+      "report_file": "r06.txt",
+      "claim": {
+        "claim": "وصلت نسبة الصرف إلى 40.2% من إجمالي التمويل.",
+        "project": "P180291",
+        "type": "pct",
+        "value": 40.2,
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34449164:pct_disbursed",
+          "value": "25.23"
+        },
+        "reason": "The claim states 40.2, but reports.csv (34449164:pct_disbursed) holds 25.23."
+      }
+    },
+    {
+      "report_file": "r06.txt",
+      "claim": {
+        "claim": "الجهة المسؤولة عن «تنسيق وحدة إدارة البرنامج مع الجهات المانحة» هي وزارة الاقتصاد الرقمي والريادة.",
+        "project": "P180291",
+        "type": "action_owner",
+        "value": "وزارة الاقتصاد الرقمي والريادة",
+        "date": null
+      },
+      "verdict": {
+        "label": "not_enough_evidence",
+        "evidence": null,
+        "reason": "No record speaks to the claim (best: 34449164|action_plan|The PMU will facilitate donor coordination to help mobilize adequate technical assistance and capacity building during Program implementation.|responsibility, 1 - P(neutral) = 0.00)."
+      }
+    },
+    {
+      "report_file": "r06.txt",
+      "claim": {
+        "claim": "إجراء «بناء القدرات في حماية البيانات الشخصية»: لم يحن موعده بعد.",
+        "project": "P180291",
+        "type": "action_status",
+        "value": "Not Yet Due",
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "demo_portfolio.csv",
+          "ref": "G2:status",
+          "value": "Completed"
+        },
+        "reason": "The claim states Not Yet Due, but demo_portfolio.csv (G2:status) holds Completed."
+      }
+    },
+    {
+      "report_file": "r06.txt",
+      "claim": {
+        "claim": "أُطلقت حملة توعوية وصلت إلى 200 ألف مواطن.",
+        "project": "P180291",
+        "type": "none",
+        "value": null,
+        "date": null
+      },
+      "verdict": {
+        "label": "not_enough_evidence",
+        "evidence": null,
+        "reason": "No record speaks to the claim (best: G8:status, 1 - P(neutral) = 0.00)."
+      }
+    },
+    {
+      "report_file": "r07.txt",
+      "claim": {
+        "claim": "تاريخ إغلاق المشروع المعتمد هو 30 يونيو 2028.",
+        "project": "P180291",
+        "type": "closing",
+        "value": "2028-06-30",
+        "date": null
+      },
+      "verdict": {
+        "label": "consistent",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34449164:rev_closing",
+          "value": "2028-06-30"
+        },
+        "reason": "The claim matches reports.csv (34449164:rev_closing): 2028-06-30."
+      }
+    },
+    {
+      "report_file": "r07.txt",
+      "claim": {
+        "claim": "تقييم تقدم التنفيذ في هذه الفترة «مُرضٍ جدًا».",
+        "project": "P180291",
+        "type": "rating",
+        "value": "Highly Satisfactory",
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34449164:ip_curr",
+          "value": "Satisfactory"
+        },
+        "reason": "The claim states Highly Satisfactory, but reports.csv (34449164:ip_curr) holds Satisfactory."
+      }
+    },
+    {
+      "report_file": "r07.txt",
+      "claim": {
+        "claim": "من المتوقع إنجاز «المنصة الموحدة للخدمات الحكومية الإلكترونية» في 24 سبتمبر 2025.",
+        "project": "P180291",
+        "type": "task_finish",
+        "value": "2025-09-24",
+        "date": null
+      },
+      "verdict": {
+        "label": "consistent",
+        "evidence": {
+          "file": "demo_portfolio.csv",
+          "ref": "G3:planned_finish",
+          "value": "2025-09-24"
+        },
+        "reason": "The claim matches demo_portfolio.csv (G3:planned_finish): 2025-09-24."
+      }
+    },
+    {
+      "report_file": "r07.txt",
+      "claim": {
+        "claim": "إجراء «خطة إدارة النفايات الإلكترونية وإجراءات التشغيل القياسية»: اكتمل.",
+        "project": "P180291",
+        "type": "action_status",
+        "value": "Completed",
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "facts.csv",
+          "ref": "34449164|action_plan|E-Waste Management plan and Standard Operating Procedures (SOPs)|status",
+          "value": "Not Yet Due"
+        },
+        "reason": "The claim states Completed, but facts.csv (34449164|action_plan|E-Waste Management plan and Standard Operating Procedures (SOPs)|status) holds Not Yet Due."
+      }
+    },
+    {
+      "report_file": "r07.txt",
+      "claim": {
+        "claim": "تم تعيين 15 موظفًا جديدًا في وحدة إدارة البرنامج.",
+        "project": "P180291",
+        "type": "none",
+        "value": null,
+        "date": null
+      },
+      "verdict": {
+        "label": "not_enough_evidence",
+        "evidence": null,
+        "reason": "No record speaks to the claim (best: G3:status, 1 - P(neutral) = 0.00)."
+      }
+    },
+    {
+      "report_file": "r08.txt",
+      "claim": {
+        "claim": "تقييم تقدم التنفيذ في هذه الفترة «مُرضٍ».",
+        "project": "P180291",
+        "type": "rating",
+        "value": "Satisfactory",
+        "date": null
+      },
+      "verdict": {
+        "label": "consistent",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34449164:ip_curr",
+          "value": "Satisfactory"
+        },
+        "reason": "The claim matches reports.csv (34449164:ip_curr): Satisfactory."
+      }
+    },
+    {
+      "report_file": "r08.txt",
+      "claim": {
+        "claim": "حالة «رقمنة الخدمات الحكومية ذات الأولوية»: لم يبدأ.",
+        "project": "P180291",
+        "type": "task_status",
+        "value": "Not started",
+        "date": null
+      },
+      "verdict": {
+        "label": "consistent",
+        "evidence": {
+          "file": "demo_portfolio.csv",
+          "ref": "G4:status",
+          "value": "Not started"
+        },
+        "reason": "The claim matches demo_portfolio.csv (G4:status): Not started."
+      }
+    },
+    {
+      "report_file": "r08.txt",
+      "claim": {
+        "claim": "بلغ إجمالي المبالغ المصروفة 124.20 مليون دولار.",
+        "project": "P180291",
+        "type": "disbursed",
+        "value": 124.2,
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34449164:disbursed_m",
+          "value": "88.3"
+        },
+        "reason": "The claim states 124.2, but reports.csv (34449164:disbursed_m) holds 88.3."
+      }
+    },
+    {
+      "report_file": "r08.txt",
+      "claim": {
+        "claim": "من المتوقع إنجاز «ربط الهوية الرقمية» في 22 يناير 2026.",
+        "project": "P180291",
+        "type": "task_finish",
+        "value": "2026-01-22",
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "demo_portfolio.csv",
+          "ref": "G5:planned_finish",
+          "value": "2026-05-22"
+        },
+        "reason": "The claim states 2026-01-22, but demo_portfolio.csv (G5:planned_finish) holds 2026-05-22."
+      }
+    },
+    {
+      "report_file": "r08.txt",
+      "claim": {
+        "claim": "تجاوز عدد مستخدمي المنصة 100 ألف مستخدم شهريًا.",
+        "project": "P180291",
+        "type": "indicator",
+        "value": 100000.0,
+        "date": null
+      },
+      "verdict": {
+        "label": "not_enough_evidence",
+        "evidence": null,
+        "reason": "No record speaks to the claim (best: G6:status, 1 - P(neutral) = 0.00)."
+      }
+    },
+    {
+      "report_file": "r09.txt",
+      "claim": {
+        "claim": "بلغ إجمالي المبالغ المصروفة 60.82 مليون دولار.",
+        "project": "P170669",
+        "type": "disbursed",
+        "value": 60.82,
+        "date": null
+      },
+      "verdict": {
+        "label": "consistent",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34456069:disbursed_m",
+          "value": "60.82"
+        },
+        "reason": "The claim matches reports.csv (34456069:disbursed_m): 60.82."
+      }
+    },
+    {
+      "report_file": "r09.txt",
+      "claim": {
+        "claim": "يسير المشروع وفق الجدول للإغلاق في 31 مارس 2025.",
+        "project": "P170669",
+        "type": "closing",
+        "value": "2025-03-31",
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34456069:rev_closing",
+          "value": "2027-02-28"
+        },
+        "reason": "The claim states 2025-03-31, but reports.csv (34456069:rev_closing) holds 2027-02-28. The claim gives the original closing date; the closing date was extended."
+      }
+    },
+    {
+      "report_file": "r09.txt",
+      "claim": {
+        "claim": "تقييم تقدم التنفيذ في هذه الفترة «مُرضٍ إلى حد ما».",
+        "project": "P170669",
+        "type": "rating",
+        "value": "Moderately Satisfactory",
+        "date": null
+      },
+      "verdict": {
+        "label": "consistent",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34456069:ip_curr",
+          "value": "Moderately Satisfactory"
+        },
+        "reason": "The claim matches reports.csv (34456069:ip_curr): Moderately Satisfactory."
+      }
+    },
+    {
+      "report_file": "r09.txt",
+      "claim": {
+        "claim": "وصلت نسبة الصرف إلى 45.4% من إجمالي التمويل.",
+        "project": "P170669",
+        "type": "pct",
+        "value": 45.4,
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34456069:pct_disbursed",
+          "value": "30.41"
+        },
+        "reason": "The claim states 45.4, but reports.csv (34456069:pct_disbursed) holds 30.41."
+      }
+    },
+    {
+      "report_file": "r09.txt",
+      "claim": {
+        "claim": "التحق 1,200 شاب ببرامج التدريب خلال الفترة.",
+        "project": "P170669",
+        "type": "none",
+        "value": null,
+        "date": null
+      },
+      "verdict": {
+        "label": "not_enough_evidence",
+        "evidence": null,
+        "reason": "No record speaks to the claim (best: Y4:status, 1 - P(neutral) = 0.00)."
+      }
+    },
+    {
+      "report_file": "r10.txt",
+      "claim": {
+        "claim": "وصلت نسبة الصرف إلى 30.4% من إجمالي التمويل.",
+        "project": "P170669",
+        "type": "pct",
+        "value": 30.4,
+        "date": null
+      },
+      "verdict": {
+        "label": "consistent",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34456069:pct_disbursed",
+          "value": "30.41"
+        },
+        "reason": "The claim matches reports.csv (34456069:pct_disbursed): 30.41."
+      }
+    },
+    {
+      "report_file": "r10.txt",
+      "claim": {
+        "claim": "تاريخ إغلاق المشروع المعتمد هو 28 فبراير 2027.",
+        "project": "P170669",
+        "type": "closing",
+        "value": "2027-02-28",
+        "date": null
+      },
+      "verdict": {
+        "label": "consistent",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34456069:rev_closing",
+          "value": "2027-02-28"
+        },
+        "reason": "The claim matches reports.csv (34456069:rev_closing): 2027-02-28."
+      }
+    },
+    {
+      "report_file": "r10.txt",
+      "claim": {
+        "claim": "تقييم تقدم التنفيذ في هذه الفترة «مُرضٍ».",
+        "project": "P170669",
+        "type": "rating",
+        "value": "Satisfactory",
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "reports.csv",
+          "ref": "34456069:ip_curr",
+          "value": "Moderately Satisfactory"
+        },
+        "reason": "The claim states Satisfactory, but reports.csv (34456069:ip_curr) holds Moderately Satisfactory."
+      }
+    },
+    {
+      "report_file": "r10.txt",
+      "claim": {
+        "claim": "من المتوقع إنجاز «رقمنة الخدمات الحكومية المقدمة للمواطنين» في 21 مارس 2026.",
+        "project": "P170669",
+        "type": "task_finish",
+        "value": "2026-03-21",
+        "date": null
+      },
+      "verdict": {
+        "label": "contradicting",
+        "evidence": {
+          "file": "demo_portfolio.csv",
+          "ref": "Y4:planned_finish",
+          "value": "2026-07-21"
+        },
+        "reason": "The claim states 2026-03-21, but demo_portfolio.csv (Y4:planned_finish) holds 2026-07-21."
+      }
+    },
+    {
+      "report_file": "r10.txt",
+      "claim": {
+        "claim": "زار فريق المشروع 8 محافظات لمتابعة التنفيذ.",
+        "project": "P170669",
+        "type": "none",
+        "value": null,
+        "date": null
+      },
+      "verdict": {
+        "label": "not_enough_evidence",
+        "evidence": null,
+        "reason": "No record speaks to the claim (best: Y3:planned_finish, 1 - P(neutral) = 0.00)."
+      }
+    }
+  ]
+}

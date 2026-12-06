@@ -1,0 +1,538 @@
+{
+  "label": "p1-hybrid",
+  "set": "dev_probe2",
+  "time_utc": "2026-12-06T10:15:15+00:00",
+  "repo": {
+    "commit": "e13a796",
+    "dirty": false,
+    "final_tag": null
+  },
+  "n_claims": 42,
+  "extractor": "nlp.api:extract_claims",
+  "verifier": "nlp.verify.hybrid:verify",
+  "mode": "gold",
+  "verification": {
+    "n": 42,
+    "accuracy": 0.9524,
+    "macro_f1": 0.9495,
+    "recall_contradicting": 1.0,
+    "per_label": {
+      "consistent": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9474,
+        "support": 20
+      },
+      "contradicting": {
+        "precision": 0.9375,
+        "recall": 1.0,
+        "f1": 0.9677,
+        "support": 15
+      },
+      "not_enough_evidence": {
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1": 0.9333,
+        "support": 7
+      }
+    },
+    "confusion_gold_then_predicted": {
+      "consistent -> consistent": 18,
+      "consistent -> contradicting": 1,
+      "consistent -> not_enough_evidence": 1,
+      "contradicting -> contradicting": 15,
+      "not_enough_evidence -> not_enough_evidence": 7
+    },
+    "correct_by_claim_type": {
+      "action_owner": "2/2",
+      "action_status": "3/4",
+      "closing": "3/3",
+      "closing_original": "2/2",
+      "disbursed": "3/3",
+      "indicator": "7/8",
+      "none": "3/3",
+      "pct": "3/3",
+      "rating": "6/6",
+      "task_finish": "3/3",
+      "task_status": "5/5"
+    }
+  },
+  "verification_details": [
+    {
+      "claim_id": "q01-c1",
+      "claim_type": "disbursed",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "26186959:disbursed_m",
+        "value": "116.72"
+      },
+      "reason": "The claim matches reports.csv (26186959:disbursed_m): 116.72."
+    },
+    {
+      "claim_id": "q01-c2",
+      "claim_type": "pct",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "26186959:pct_disbursed",
+        "value": "97.27"
+      },
+      "reason": "The claim states 79.27, but reports.csv (26186959:pct_disbursed) holds 97.27."
+    },
+    {
+      "claim_id": "q01-c3",
+      "claim_type": "closing",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "26186959:rev_closing",
+        "value": "2016-03-31"
+      },
+      "reason": "The claim matches reports.csv (26186959:rev_closing): 2016-03-31."
+    },
+    {
+      "claim_id": "q01-c4",
+      "claim_type": "indicator",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "26186959|indicator|Farmers trained on irrigation, water saving and drainage techniques|current",
+        "value": "10000.00"
+      },
+      "reason": "The claim matches facts.csv (26186959|indicator|Farmers trained on irrigation, water saving and drainage techniques|current): 10000.00."
+    },
+    {
+      "claim_id": "q01-c5",
+      "claim_type": "indicator",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "26186959|indicator|Area where marwa improvement is completed (feddan)|current",
+        "value": "26085.00"
+      },
+      "reason": "The claim states 28000.0, but facts.csv (26186959|indicator|Area where marwa improvement is completed (feddan)|current) holds 26085.00."
+    },
+    {
+      "claim_id": "q01-c6",
+      "claim_type": "indicator",
+      "gold": "consistent",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "26186959|indicator|Area where marwa improvement is completed (feddan)|target",
+        "value": "30000.00"
+      },
+      "reason": "The claim states 85000.0, but facts.csv (26186959|indicator|Area where marwa improvement is completed (feddan)|target) holds 30000.00."
+    },
+    {
+      "claim_id": "q01-c7",
+      "claim_type": "indicator",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "26186959|indicator|No. of established Secondary Level Water Users Associations.|current",
+        "value": "308"
+      },
+      "reason": "The claim states 380.0, but facts.csv (26186959|indicator|No. of established Secondary Level Water Users Associations.|current) holds 308."
+    },
+    {
+      "claim_id": "q01-c8",
+      "claim_type": "rating",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "26186959:pdo_curr",
+        "value": "Moderately Satisfactory"
+      },
+      "reason": "The claim matches reports.csv (26186959:pdo_curr): Moderately Satisfactory."
+    },
+    {
+      "claim_id": "q01-c9",
+      "claim_type": "rating",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "26186959:risk_curr",
+        "value": "Moderate"
+      },
+      "reason": "The claim states substantial, but reports.csv (26186959:risk_curr) holds Moderate."
+    },
+    {
+      "claim_id": "q01-c10",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record speaks to the claim (best: 26186959|indicator|The Water Productivity (production per volume of water used)|target, 1 - P(neutral) = 0.00)."
+    },
+    {
+      "claim_id": "q01-c11",
+      "claim_type": "indicator",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record speaks to the claim (best: 26186959|indicator|No. of established IWMDs.|current, 1 - P(neutral) = 0.00)."
+    },
+    {
+      "claim_id": "q02-c1",
+      "claim_type": "pct",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "24723061:pct_disbursed",
+        "value": "100.0"
+      },
+      "reason": "The claim matches reports.csv (24723061:pct_disbursed): 100.0."
+    },
+    {
+      "claim_id": "q02-c2",
+      "claim_type": "disbursed",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "24723061:disbursed_m",
+        "value": "250.0"
+      },
+      "reason": "The claim states 205.0, but reports.csv (24723061:disbursed_m) holds 250.0."
+    },
+    {
+      "claim_id": "q02-c3",
+      "claim_type": "closing",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "24723061:rev_closing",
+        "value": "2015-09-30"
+      },
+      "reason": "The claim matches reports.csv (24723061:rev_closing): 2015-09-30."
+    },
+    {
+      "claim_id": "q02-c4",
+      "claim_type": "closing_original",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "24723061:orig_closing",
+        "value": "2015-09-30"
+      },
+      "reason": "The claim states 2015-06-30, but reports.csv (24723061:orig_closing) holds 2015-09-30."
+    },
+    {
+      "claim_id": "q02-c5",
+      "claim_type": "indicator",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "24723061|indicator|Share of generic medicines in total medicines purchased by the Ministry of Health|current",
+        "value": "65.00"
+      },
+      "reason": "The claim matches facts.csv (24723061|indicator|Share of generic medicines in total medicines purchased by the Ministry of Health|current): 65.00."
+    },
+    {
+      "claim_id": "q02-c6",
+      "claim_type": "indicator",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "24723061|indicator|to obtain all required licenses to effectively start a business.|current",
+        "value": "12.00"
+      },
+      "reason": "The claim states 21.0, but facts.csv (24723061|indicator|to obtain all required licenses to effectively start a business.|current) holds 12.00."
+    },
+    {
+      "claim_id": "q02-c7",
+      "claim_type": "indicator",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "24723061|indicator|Strengthened effectiveness of the Audit Bureau|current",
+        "value": "71.90"
+      },
+      "reason": "The claim matches facts.csv (24723061|indicator|Strengthened effectiveness of the Audit Bureau|current): 71.90."
+    },
+    {
+      "claim_id": "q02-c8",
+      "claim_type": "rating",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "24723061:ip_curr",
+        "value": "Moderately Satisfactory"
+      },
+      "reason": "The claim states satisfactory, but reports.csv (24723061:ip_curr) holds Moderately Satisfactory."
+    },
+    {
+      "claim_id": "q02-c9",
+      "claim_type": "rating",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "24723061:risk_curr",
+        "value": "Moderate"
+      },
+      "reason": "The claim matches reports.csv (24723061:risk_curr): Moderate."
+    },
+    {
+      "claim_id": "q02-c10",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record speaks to the claim (best: 24723061|indicator|(average growth rate baseline 2009-2011; target av for 2012-2014)|target, 1 - P(neutral) = 0.00)."
+    },
+    {
+      "claim_id": "q02-c11",
+      "claim_type": "task_status",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record speaks to the claim (best: 24723061|indicator|Existence of a private credit bureau|target, 1 - P(neutral) = 0.00)."
+    },
+    {
+      "claim_id": "q03-c1",
+      "claim_type": "task_status",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DA2:status",
+        "value": "In progress"
+      },
+      "reason": "The claim matches dev_portfolio.csv (DA2:status): In progress."
+    },
+    {
+      "claim_id": "q03-c2",
+      "claim_type": "task_finish",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DA2:planned_finish",
+        "value": "2025-04-15"
+      },
+      "reason": "The claim matches dev_portfolio.csv (DA2:planned_finish): 2025-04-15."
+    },
+    {
+      "claim_id": "q03-c3",
+      "claim_type": "task_finish",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DA4:planned_finish",
+        "value": "2025-11-28"
+      },
+      "reason": "The claim states 2025-09-28, but dev_portfolio.csv (DA4:planned_finish) holds 2025-11-28."
+    },
+    {
+      "claim_id": "q03-c4",
+      "claim_type": "task_status",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DA1:status",
+        "value": "Completed"
+      },
+      "reason": "The claim states in progress, but dev_portfolio.csv (DA1:status) holds Completed."
+    },
+    {
+      "claim_id": "q03-c5",
+      "claim_type": "task_status",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DA6:status",
+        "value": "Not started"
+      },
+      "reason": "The claim matches dev_portfolio.csv (DA6:status): Not started."
+    },
+    {
+      "claim_id": "q03-c6",
+      "claim_type": "task_finish",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DA5:planned_finish",
+        "value": "2026-03-06"
+      },
+      "reason": "The claim states 2026-06-03, but dev_portfolio.csv (DA5:planned_finish) holds 2026-03-06."
+    },
+    {
+      "claim_id": "q03-c7",
+      "claim_type": "pct",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34456423:pct_disbursed",
+        "value": "58.32"
+      },
+      "reason": "The claim matches reports.csv (34456423:pct_disbursed): 58.32."
+    },
+    {
+      "claim_id": "q03-c8",
+      "claim_type": "disbursed",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34456423:disbursed_m",
+        "value": "437.42"
+      },
+      "reason": "The claim matches reports.csv (34456423:disbursed_m): 437.42."
+    },
+    {
+      "claim_id": "q03-c9",
+      "claim_type": "closing",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34456423:rev_closing",
+        "value": "2026-06-30"
+      },
+      "reason": "The claim states 2026-12-31, but reports.csv (34456423:rev_closing) holds 2026-06-30."
+    },
+    {
+      "claim_id": "q03-c10",
+      "claim_type": "rating",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34456423:pdo_curr",
+        "value": "Satisfactory"
+      },
+      "reason": "The claim matches reports.csv (34456423:pdo_curr): Satisfactory."
+    },
+    {
+      "claim_id": "q03-c11",
+      "claim_type": "task_status",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record speaks to the claim (best: DA2:status, 1 - P(neutral) = 0.00)."
+    },
+    {
+      "claim_id": "q03-c12",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record speaks to the claim (best: DA6:status, 1 - P(neutral) = 0.00)."
+    },
+    {
+      "claim_id": "q04-c1",
+      "claim_type": "action_status",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "34448527|action_plan|Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.|status",
+        "value": "In Progress"
+      },
+      "reason": "The claim matches facts.csv (34448527|action_plan|Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.|status): In Progress."
+    },
+    {
+      "claim_id": "q04-c2",
+      "claim_type": "action_status",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|status",
+        "value": "Delayed"
+      },
+      "reason": "The claim states completed, but facts.csv (34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|status) holds Delayed."
+    },
+    {
+      "claim_id": "q04-c3",
+      "claim_type": "action_owner",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "34448527|action_plan|Conduct Strategic Environmental and Social Assessment of National Tourism Strategy based on agreed TOR, including consultations|responsibility",
+        "value": "MoTA"
+      },
+      "reason": "The claim matches facts.csv (34448527|action_plan|Conduct Strategic Environmental and Social Assessment of National Tourism Strategy based on agreed TOR, including consultations|responsibility): MoTA."
+    },
+    {
+      "claim_id": "q04-c4",
+      "claim_type": "action_owner",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "34448527|action_plan|The PMU to submit bi-annual progress reports to Cabinet on the implementation of the Reform Matrix.|responsibility",
+        "value": "PMU"
+      },
+      "reason": "The claim states mopic, but facts.csv (34448527|action_plan|The PMU to submit bi-annual progress reports to Cabinet on the implementation of the Reform Matrix.|responsibility) holds PMU."
+    },
+    {
+      "claim_id": "q04-c5",
+      "claim_type": "action_status",
+      "gold": "consistent",
+      "predicted": "not_enough_evidence",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|responsibility",
+        "value": "MOPIC"
+      },
+      "reason": "The claim was typed action_status; the closest record, 34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|responsibility, is a action_owner record, and the sentence states no action_owner value."
+    },
+    {
+      "claim_id": "q04-c6",
+      "claim_type": "action_status",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record speaks to the claim (best: 34448527|action_plan|PPP Unit should have dedicated E&S resources|status, 1 - P(neutral) = 0.00)."
+    },
+    {
+      "claim_id": "q04-c7",
+      "claim_type": "rating",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34448527:ip_curr",
+        "value": "Moderately Satisfactory"
+      },
+      "reason": "The claim states unsatisfactory, but reports.csv (34448527:ip_curr) holds Moderately Satisfactory."
+    },
+    {
+      "claim_id": "q04-c8",
+      "claim_type": "closing_original",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34448527:orig_closing",
+        "value": "2028-06-30"
+      },
+      "reason": "The claim matches reports.csv (34448527:orig_closing): 2028-06-30."
+    }
+  ]
+}

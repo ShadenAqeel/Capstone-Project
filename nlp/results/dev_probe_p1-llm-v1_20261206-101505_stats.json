@@ -1,0 +1,12 @@
+{
+  "what": "LLM calls sent during this run, from nlp/cache/llm/ledger.jsonl (cached answers are not counted)",
+  "window_utc": [
+    "2026-12-06T10:15:05+00:00",
+    "2026-12-06T10:15:05+00:00"
+  ],
+  "models": [],
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0
+}

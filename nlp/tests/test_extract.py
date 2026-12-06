@@ -133,3 +133,80 @@ def test_examples_never_show_a_dev_only_wording():
             assert sentence not in text and sentence not in answer
         for claim in json.loads(answer)["claims"]:
             assert claim["sentence"] in text
+
+
+# ---------------------------------------------------------------- step 4b round 1: counts and the risk scale
+
+@pytest.mark.parametrize("words, value", [
+    ("٤٠ ألف أسرة", 40_000.0), ("٢٫٥ مليون مستفيد", 2_500_000.0), ("٧ مليارات لتر", 7_000_000_000.0),
+    ("ستة آلاف طالب", 6_000.0), ("ثلاثة ملايين شجرة", 3_000_000.0), ("أربعة مليارات", 4_000_000_000.0),
+    ("8 thousand households", 8_000.0), ("1.5 million people", 1_500_000.0), ("٩٠٠ كيلومتر", 900.0),
+])
+def test_an_indicator_count_with_a_scale_word_is_the_full_number(words, value):
+    assert C.parse_value("indicator", words, words) == value
+
+
+def test_amounts_stay_in_millions():
+    assert C.parse_value("disbursed", "٤٠ مليون دولار", "x") == 40.0
+    assert C.parse_value("disbursed", "ثلاثة ملايين دولار", "x") == 3.0
+
+
+@pytest.mark.parametrize("sentence, expected", [
+    ("قدّر فريق المتابعة أن مستوى الخطر منخفض.", "Low"),
+    ("تبقى درجة الخطورة متدنية.", "Low"),
+    ("يرى التقرير أن مخاطر التمويل متوسطة.", "Moderate"),
+    ("قُدّر الخطر الإجمالي بأنه معتدل.", "Moderate"),
+    ("يُعدّ خطر التأخير كبيرًا.", "Substantial"),
+    ("يبقى تقييم المخاطر جوهريًا.", "Substantial"),
+    ("مستوى المخاطر لهذا العام مرتفع.", "High"),
+    ("خطر التنفيذ عالٍ.", "High"),
+    ("Overall risk is rated Substantial.", "Substantial"),
+])
+def test_a_risk_rating_in_both_genders_gets_its_record_value(sentence, expected):
+    assert C.parse_value("rating", None, sentence) == expected
+
+
+def test_risk_words_are_read_only_when_the_sentence_speaks_of_risk():
+    assert C.parse_value("rating", None, "تحسّن تقييم التنفيذ بشكل كبير.") is None
+    assert C.parse_value("rating", None, "تقييم التنفيذ مرضٍ رغم ضغط كبير.") == "Satisfactory"
+
+
+def test_the_satisfaction_scale_wins_over_the_risk_scale():
+    assert C.parse_value("rating", None, "التنفيذ مرضٍ رغم المخاطر الكبيرة.") == "Satisfactory"
+    assert C.parse_value("rating", None, "التقدم مرضٍ بدرجة متوسطة مع وجود مخاطر.") == "Moderately Satisfactory"
+
+
+def test_the_verb_forms_of_delayed():
+    assert C.parse_value("task_status", "تأخّر", "تأخّر تسليم المعدات.") == "Delayed"
+    assert C.parse_value("action_status", "تأخرت", "تأخرت اللجنة في إصدار القرار.") == "Delayed"
+
+
+# ---------------------------------------------------------------- part 1b: status wordings from general usage
+# Invented sentences, one per form; each form is in both genders and, where Arabic has one, active and passive.
+
+@pytest.mark.parametrize("sentence, expected", [
+    ("العمل متواصل على تجهيز المختبر.", "In Progress"), ("الأعمال متواصلة في الموقع.", "In Progress"),
+    ("التدريب مستمر حتى الآن.", "In Progress"), ("المراجعة مستمرة.", "In Progress"),
+    ("ما زال التوريد جاريًا.", "In Progress"), ("لا تزال المراجعة جارية.", "In Progress"),
+    ("التصميم جارٍ تنفيذه.", "In Progress"), ("الخطة جارٍ تنفيذها.", "In Progress"),
+    ("يتواصل العمل على الدليل.", "In Progress"), ("تستمر أعمال الحفر.", "In Progress"),
+    ("استُكمل إعداد الدليل.", "Completed"), ("استكملت الوحدة الدراسة.", "Completed"),
+    ("أُنجز التقييم.", "Completed"), ("أنجزت اللجنة التقرير.", "Completed"),
+    ("تم إنجاز المسح الميداني.", "Completed"), ("تم استكمال التوريد.", "Completed"), ("تم تنفيذها بالكامل.", "Completed"),
+    ("تم الانتهاء من التركيب.", "Completed"), ("انتهى العمل على النظام.", "Completed"), ("انتهت أعمال الصيانة.", "Completed"),
+    ("فرغ الفريق من المراجعة.", "Completed"), ("فرغت الوزارة من الإجراءات.", "Completed"),
+    ("لم يُشرع في التنفيذ.", "Not started"), ("لم تشرع الوحدة في الحملة.", "Not started"),
+    ("لم ينطلق البرنامج.", "Not started"), ("لم تنطلق الحملة.", "Not started"),
+    ("لم يباشر المقاول الأعمال.", "Not started"), ("لم تباشر الشركة العمل.", "Not started"),
+    ("أُلغي العقد.", "Dropped"), ("أُلغيت الدورة.", "Dropped"), ("أُسقط البند من الخطة.", "Dropped"),
+    ("أُسقطت المرحلة الثانية.", "Dropped"), ("تم إسقاطه من الخطة.", "Dropped"),
+    ("المشروع الفرعي متعثر.", "Delayed"), ("الأعمال متعثرة.", "Delayed"), ("تعثّرت أعمال البناء.", "Delayed"),
+])
+def test_status_wordings_from_general_usage(sentence, expected):
+    assert C.parse_value("task_status", None, sentence) == expected
+    assert C.parse_value("action_status", None, sentence) == expected
+
+
+@pytest.mark.parametrize("sentence", ["لم يتم إنجاز المسح.", "يتم تنفيذ الخطة على مراحل."])
+def test_a_negated_or_present_tense_tam_is_no_completed(sentence):
+    assert C.parse_value("task_status", None, sentence) != "Completed"

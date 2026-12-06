@@ -1,0 +1,14 @@
+{
+  "what": "LLM calls sent during this run, from nlp/cache/llm/ledger.jsonl (cached answers are not counted)",
+  "window_utc": [
+    "2026-12-06T09:05:17+00:00",
+    "2026-12-06T09:06:12+00:00"
+  ],
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "calls": 20,
+  "input_tokens": 47571,
+  "output_tokens": 10274,
+  "cost_usd": 0.009895
+}

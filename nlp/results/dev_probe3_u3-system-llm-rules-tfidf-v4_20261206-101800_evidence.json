@@ -1,0 +1,15 @@
+{
+  "what": "dev_probe3_u3-system-llm-rules-tfidf-v4_20261206-101800: evidence row chosen equals the gold evidence_ref",
+  "by_type": {
+    "closing": "3/3",
+    "closing_original": "2/2",
+    "disbursed": "3/3",
+    "indicator": "0/2",
+    "pct": "2/2",
+    "rating": "4/4",
+    "task_finish": "0/2",
+    "task_status": "0/4"
+  },
+  "total": "14/22",
+  "right_label_wrong_row": []
+}

@@ -143,3 +143,120 @@ def test_a_missing_pairs_file_is_an_error(tmp_path, monkeypatch):
     monkeypatch.setattr(nli, "PAIRS_FILE", tmp_path / "absent.jsonl")
     with pytest.raises(SystemExit, match="cannot be checked"):
         nli.check_finetuned(tmp_path)
+
+
+# ---------------------------------------------------------------- step 4b round 2: status records in both tables
+
+def test_a_status_claim_is_paired_with_tasks_and_action_items():
+    scorer = FakeScorer(lambda p, h: [0.0, 1.0, 0.0])
+    ranked, _ = hybrid.status_scored(claim("x", "task_status", "Completed"), TABLES, scorer)
+    refs = {c.evidence["ref"] for c, _ in ranked}
+    assert refs == {"T1:status", "T2:status", "D2|action_plan|Publish procurement plans online|status",
+                    "D2|action_plan|Hire environmental specialist|status"}
+    assert scorer.asked == 4
+
+
+@pytest.mark.parametrize("claim_type", ["task_status", "action_status"])
+def test_the_record_found_decides_whichever_table_it_is_in(monkeypatch, claim_type):
+    def about_the_action(premise, hypothesis):      # the model says the claim is about the action-plan item
+        return [0.6, 0.1, 0.3] if "Publish procurement plans online" in premise else [0.0, 1.0, 0.0]
+    monkeypatch.setattr(nli, "finetuned_scorer", lambda: FakeScorer(about_the_action))
+    verdict = check_verdict(hybrid.verify(claim("x", claim_type, "Completed"), TABLES, tau=0.5))
+    assert verdict["label"] == "contradicting" and verdict["evidence"]["file"] == "facts.csv"   # record: In Progress
+
+    def about_the_task(premise, hypothesis):
+        return [0.6, 0.1, 0.3] if "Train implementing staff" in premise else [0.0, 1.0, 0.0]
+    monkeypatch.setattr(nli, "finetuned_scorer", lambda: FakeScorer(about_the_task))
+    verdict = check_verdict(hybrid.verify(claim("x", claim_type, "Not started"), TABLES, tau=0.5))
+    assert verdict["label"] == "consistent" and verdict["evidence"]["ref"] == "T2:status"
+
+
+def test_a_status_claim_with_no_record_in_either_table():
+    ranked, why = hybrid.status_scored(claim("x", "action_status", "Completed", project="P000002"), TABLES,
+                                       FakeScorer(lambda p, h: [1.0, 0.0, 0.0]))
+    assert ranked == [] and "no task table" in why and "no report" not in why
+    assert check_verdict(hybrid.choose_and_compare(claim("x", "action_status", "Completed"), ranked, why, 0.5))["label"] \
+        == "not_enough_evidence"
+
+
+def test_the_team_function_is_the_hybrid_and_stops_without_weights(tmp_path, monkeypatch):
+    from nlp import api
+    monkeypatch.setattr(nli, "finetuned_dir", lambda: tmp_path / "absent")
+    nli.finetuned_scorer.cache_clear()
+    with pytest.raises(SystemExit, match="not at"):
+        api.verify(claim("بلغت نسبة الصرف 61%.", "pct", 61.0))       # even a type the model is not asked about
+    nli.finetuned_scorer.cache_clear()
+    monkeypatch.setattr(nli, "finetuned_scorer", lambda: FakeScorer(lambda p, h: [0.0, 1.0, 0.0]))
+    monkeypatch.setattr(hybrid, "default_tables", lambda: TABLES)
+    assert check_verdict(api.verify(claim("بلغت نسبة الصرف 61%.", "pct", 61.0)))["label"] == "consistent"
+
+
+# ---------------------------------------------------------------- part 1c: the record decides the type
+
+def about(name, probs=(0.7, 0.1, 0.2)):
+    """A fake model that finds only premises naming `name` (an item or task) relevant."""
+    return lambda premise, hypothesis: list(probs) if name in premise else [0.0, 1.0, 0.0]
+
+
+def run(monkeypatch, fn, c, tau=0.5):
+    monkeypatch.setattr(nli, "finetuned_scorer", lambda: FakeScorer(fn))
+    return check_verdict(hybrid.verify(c, TABLES, tau=tau))
+
+
+def test_a_none_claim_about_an_indicator_is_read_as_one(monkeypatch):
+    fn = about("Schools rehabilitated\" is 12")                     # the current value, not the target
+    v = run(monkeypatch, fn, claim("أُعيد تأهيل ١٢ مدرسة حتى الآن.", "none"))
+    assert v["label"] == "consistent" and v["evidence"]["ref"] == "D2|indicator|Schools rehabilitated|current"
+    assert "typed none" in v["reason"] and "indicator record" in v["reason"]
+    assert run(monkeypatch, fn, claim("أُعيد تأهيل ١٥ مدرسة حتى الآن.", "none"))["label"] == "contradicting"
+
+
+def test_the_value_is_read_from_the_sentence_not_taken_from_the_extractor(monkeypatch):
+    fn = about("Train implementing staff\" is Not started")
+    v = run(monkeypatch, fn, claim("مهمة تدريب الكوادر المنفذة لم يشرع فيها بعد.", "indicator", 999.0))
+    assert v["label"] == "consistent" and v["evidence"]["ref"] == "T2:status"
+    v = run(monkeypatch, fn, claim("مهمة تدريب الكوادر المنفذة أُنجزت.", "action_owner", "Someone"))
+    assert v["label"] == "contradicting"
+
+
+def test_a_date_for_a_task_finish_and_an_owner_for_an_action(monkeypatch):
+    fn = about("Prepare bidding documents\" is planned")
+    assert run(monkeypatch, fn, claim("ينتهي إعداد وثائق المناقصة في 15/09/2030.", "none"))["label"] == "consistent"
+    assert run(monkeypatch, fn, claim("ينتهي إعداد وثائق المناقصة في 15/10/2030.", "none"))["label"] == "contradicting"
+    fn = about("is the responsibility of")
+    assert run(monkeypatch, fn, claim("تتولى Ministry of Finance نشر الخطط.", "none"))["label"] == "consistent"
+    # another owner, or an acronym, is no owner the code can read without guessing: never contradicting
+    assert run(monkeypatch, fn, claim("تتولى Ministry of Health نشر الخطط.", "none"))["label"] == "not_enough_evidence"
+    assert run(monkeypatch, fn, claim("تتولى PMU نشر الخطط.", "none"))["label"] == "not_enough_evidence"
+
+
+def test_nothing_read_from_the_sentence_is_not_enough_evidence(monkeypatch):
+    fn = about("is the responsibility of")
+    v = run(monkeypatch, fn, claim("تتولى الوزارة نشر الخطط.", "none"))           # no owner name the record can match
+    assert v["label"] == "not_enough_evidence" and v["evidence"]["ref"].endswith("|responsibility")
+    v = run(monkeypatch, about("Schools rehabilitated"), claim("تحسن أداء المدارس.", "none"))
+    assert v["label"] == "not_enough_evidence"
+
+
+def test_no_record_reaching_tau_stays_not_enough_evidence(monkeypatch):
+    v = run(monkeypatch, lambda p, h: [0.2, 0.7, 0.1], claim("عُقدت ورشة عمل للشركاء.", "none"))
+    assert v["label"] == "not_enough_evidence" and v["evidence"] is None and "1 - P(neutral) = 0.30" in v["reason"]
+    v = run(monkeypatch, lambda p, h: [1.0, 0.0, 0.0], claim("عُقدت ورشة عمل.", "none", project="P000003"))
+    assert v["label"] == "not_enough_evidence"                                    # the project has no records at all
+
+
+def test_the_own_kind_reaching_tau_is_used_as_before(monkeypatch):
+    def fn(premise, hypothesis):      # both the indicator and a task reach tau; the indicator is the claim's own kind
+        return [0.9, 0.05, 0.05] if "Schools rehabilitated\" is 40" in premise else \
+            [0.95, 0.0, 0.05] if "Train implementing staff" in premise else [0.0, 1.0, 0.0]
+    v = run(monkeypatch, fn, claim("المستهدف ٤٠ مدرسة.", "indicator", 40.0))
+    assert v["label"] == "consistent" and v["evidence"]["ref"] == "D2|indicator|Schools rehabilitated|target"
+    assert "typed" not in v["reason"]
+
+
+def test_types_outside_the_item_tables_never_search_them(monkeypatch):
+    def boom():
+        raise AssertionError("the model must not be called")
+    monkeypatch.setattr(nli, "finetuned_scorer", boom)
+    assert hybrid.verify(claim("بلغت نسبة الصرف 50%.", "pct", 50.0), TABLES)["label"] == "contradicting"
+    assert hybrid.verify(claim("عُقدت ورشة.", "none", project=None), TABLES)["label"] == "not_enough_evidence"

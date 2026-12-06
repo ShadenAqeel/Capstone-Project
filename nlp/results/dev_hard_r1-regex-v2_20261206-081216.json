@@ -1,0 +1,726 @@
+{
+  "label": "r1-regex-v2",
+  "set": "dev_hard",
+  "time_utc": "2026-12-06T08:12:15+00:00",
+  "repo": {
+    "commit": "742e269",
+    "dirty": false,
+    "final_tag": null
+  },
+  "n_claims": 108,
+  "extractor": "nlp.extract.regex_v1:extract",
+  "verifier": "nlp.api:verify",
+  "mode": "gold",
+  "extraction": {
+    "n_gold": 108,
+    "n_predicted": 128,
+    "matched": 108,
+    "spurious": 20,
+    "missed": 0,
+    "detection": {
+      "precision": 0.8438,
+      "recall": 1.0,
+      "f1": 0.9153
+    },
+    "field_accuracy": {
+      "type": 0.6111,
+      "value": 0.6111,
+      "project": 1.0
+    },
+    "field_end_to_end": {
+      "type": 0.6111,
+      "value": 0.6111,
+      "project": 1.0
+    },
+    "all_fields_correct": {
+      "matched": 0.6111,
+      "end_to_end": 0.6111
+    },
+    "reports": 20,
+    "predicted_not_in_text": 0
+  },
+  "extraction_details": [
+    {
+      "report_file": "reports/d01.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d01-c2",
+          "predicted": {
+            "claim": "عدد المزارعين الذين يطبقون إجراء واحدا على الأقل للتكيف مع تغير المناخ في المشاريع الفرعية حاليا هو ٢٤٢٣.",
+            "project": "P117081",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "2423"
+        },
+        {
+          "claim_id": "d01-c4",
+          "predicted": {
+            "claim": "تبلغ القيمة المستهدفة لعدد المزارعين المستفيدين من أنشطة التدريب والتوعية في المشاريع الفرعية ألفين ومئتين وأربعين.",
+            "project": "P117081",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "2240"
+        },
+        {
+          "claim_id": "d01-x1",
+          "predicted": {
+            "claim": "يبلغ الرقم الحالي لمؤشر أطوال الطرق الريفية الفرعية المعبّدة بالكيلومترات خمسة وثلاثين.",
+            "project": "P117081",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "35"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d02.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d02-c2",
+          "predicted": {
+            "claim": "يُتوقع إنهاء المشروع بتاريخ 2014/12/31 وفق الخطة الحالية.",
+            "project": "P130903",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "closing",
+          "gold_value": "2014-12-31"
+        },
+        {
+          "claim_id": "d02-c5",
+          "predicted": {
+            "claim": "قُيّم مستوى التقدم في تنفيذ المشروع بأنه مرضٍ جدًا.",
+            "project": "P130903",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "Highly Satisfactory"
+        },
+        {
+          "claim_id": "d02-x1",
+          "predicted": {
+            "claim": "ما زال الإجراء المتعلق بنشر ملخصات ربع سنوية لتدقيق المشتريات جاريًا.",
+            "project": "P130903",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_status",
+          "gold_value": "In Progress"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d03.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d03-c1",
+          "predicted": {
+            "claim": "الهدف المحدد لمؤشر النساء المستفيدات من برنامج الإعداد للعمل والتوظيف هو مئة في المئة.",
+            "project": "P145241",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "100"
+        },
+        {
+          "claim_id": "d03-c3",
+          "predicted": {
+            "claim": "يبلغ الرقم الحالي للمستفيدين الذين أنهوا التدريب على المهارات، بحسب أحدث قياس، 2605.",
+            "project": "P145241",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "2605"
+        },
+        {
+          "claim_id": "d03-c5",
+          "predicted": {
+            "claim": "صُنّف التقدم المحرز في التنفيذ خلال هذه الفترة بأنه مُرضٍ بدرجة متوسطة.",
+            "project": "P145241",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "Moderately Satisfactory"
+        },
+        {
+          "claim_id": "d03-x1",
+          "predicted": {
+            "claim": "عدد مضخات الري بالطاقة الشمسية التي جرى تركيبها حاليًا هو ١٢٠.",
+            "project": "P145241",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "120"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d04.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d04-c5",
+          "predicted": {
+            "claim": "حُدد في الأصل يوم 31 من شهر ديسمبر سنة ٢٠٠٤ موعدًا لإغلاق المشروع.",
+            "project": "P082754",
+            "type": "closing",
+            "value": "2004-12-31",
+            "date": null
+          },
+          "gold_type": "closing_original",
+          "gold_value": "2004-12-31"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d05.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d05-c5",
+          "predicted": {
+            "claim": "حُدد في الأصل يوم 2021/06/30 موعداً لإغلاق المشروع.",
+            "project": "P173912",
+            "type": "closing",
+            "value": "2021-06-30",
+            "date": null
+          },
+          "gold_type": "closing_original",
+          "gold_value": "2021-06-30"
+        },
+        {
+          "claim_id": "d05-x1",
+          "predicted": {
+            "claim": "القيمة المستهدفة لمؤشر الأسرّة المضافة في عيادات المناطق هي ثمانية عشر.",
+            "project": "P173912",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "18"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d06.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d06-c1",
+          "predicted": {
+            "claim": "قُيِّم التقدم المحرز نحو بلوغ الهدف الإنمائي للمشروع خلال هذه الفترة بأنه مُرضٍ.",
+            "project": "P173972",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "Satisfactory"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d07.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d07-c1",
+          "predicted": {
+            "claim": "يُصنَّف التقدم المحرز في تنفيذ المشروع على أنه مرضٍ.",
+            "project": "P118090",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "Satisfactory"
+        },
+        {
+          "claim_id": "d07-c2",
+          "predicted": {
+            "claim": "يبلغ الهدف المحدد لمؤشر الوثائق الحكومية الصادرة بشأن سياسات وإجراءات وتنفيذ الإدارة المتكاملة للموارد المائية ثمانية.",
+            "project": "P118090",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "8"
+        },
+        {
+          "claim_id": "d07-c3",
+          "predicted": {
+            "claim": "في ما يخص التقدم نحو بلوغ الهدف الإنمائي، فقد جاء تقييم المشروع مرضياً.",
+            "project": "P118090",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "Satisfactory"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d08.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d08-c1",
+          "predicted": {
+            "claim": "تم الانتهاء بالكامل من إعداد منظومة الرصد والمتابعة وتثبيتها.",
+            "project": "P172809",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Completed"
+        },
+        {
+          "claim_id": "d08-c2",
+          "predicted": {
+            "claim": "يتحدد السابع عشر من فبراير 2026 موعدًا مقررًا لإنهاء تدريب الكوادر المسؤولة عن التنفيذ.",
+            "project": "P172809",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_finish",
+          "gold_value": "2026-02-17"
+        },
+        {
+          "claim_id": "d08-c4",
+          "predicted": {
+            "claim": "يُنتظر أن يُستكمل منح عقد الأشغال الأساسي بتاريخ 28 نوفمبر 2025.",
+            "project": "P172809",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_finish",
+          "gold_value": "2025-11-28"
+        },
+        {
+          "claim_id": "d08-c5",
+          "predicted": {
+            "claim": "ذكر فريق المشروع أن العمل على إسناد عقد الأشغال الأساسي لم يبدأ حتى الآن.",
+            "project": "P172809",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Not started"
+        },
+        {
+          "claim_id": "d08-x1",
+          "predicted": {
+            "claim": "اكتمل العمل في نصب شاشات المعلومات داخل المواقع.",
+            "project": "P172809",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Completed"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d09.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d09-c5",
+          "predicted": {
+            "claim": "حددت اتفاقية التمويل في صيغتها الأولى تاريخ الإغلاق بـ 2018/06/30.",
+            "project": "P120161",
+            "type": "closing",
+            "value": "2018-06-30",
+            "date": null
+          },
+          "gold_type": "closing_original",
+          "gold_value": "2018-06-30"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d10.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d10-c4",
+          "predicted": {
+            "claim": "بحسب ما أبلغ به فريق المشروع، فإن العمل على تجهيز وثائق المناقصة قيد التنفيذ حالياً.",
+            "project": "P177932",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "In progress"
+        },
+        {
+          "claim_id": "d10-c5",
+          "predicted": {
+            "claim": "ذكر فريق المشروع أن تدريب العاملين على التنفيذ لم ينطلق حتى الآن.",
+            "project": "P177932",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Not started"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d11.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d11-c3",
+          "predicted": {
+            "claim": "حُدد موعد انتهاء المشروع في الأصل بتاريخ 2011/06/08.",
+            "project": "P116557",
+            "type": "closing",
+            "value": "2011-06-08",
+            "date": null
+          },
+          "gold_type": "closing_original",
+          "gold_value": "2011-06-08"
+        },
+        {
+          "claim_id": "d11-c5",
+          "predicted": {
+            "claim": "حصل التقدم المحرز في تنفيذ المشروع على تقدير مرضٍ.",
+            "project": "P116557",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "Satisfactory"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d12.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d12-c5",
+          "predicted": {
+            "claim": "يحين موعد إقفال المشروع في الخامس من أكتوبر 2013.",
+            "project": "P121209",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "closing",
+          "gold_value": "2013-10-05"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d13.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d14.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d14-c1",
+          "predicted": {
+            "claim": "يحين موعد إنجاز المسح المرجعي وفق الجدول الزمني في الثاني عشر من يناير 2025.",
+            "project": "P179665",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_finish",
+          "gold_value": "2025-01-12"
+        },
+        {
+          "claim_id": "d14-c2",
+          "predicted": {
+            "claim": "لا يزال العمل قائماً على منح عقد الأشغال الأساسي.",
+            "project": "P179665",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "In progress"
+        },
+        {
+          "claim_id": "d14-c4",
+          "predicted": {
+            "claim": "يُتوقع أن يُستكمل تدريب العاملين على التنفيذ بتاريخ ٢٨ مايو ٢٠٢٥ حسب الخطة.",
+            "project": "P179665",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_finish",
+          "gold_value": "2025-05-28"
+        },
+        {
+          "claim_id": "d14-c5",
+          "predicted": {
+            "claim": "ذكر فريق المشروع أن تدريب الكوادر المنفذة قد اكتمل.",
+            "project": "P179665",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Completed"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d15.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d15-c2",
+          "predicted": {
+            "claim": "تقع مسؤولية رفع وحدة إدارة المشروع تقارير تقدم نصف سنوية إلى مجلس الوزراء حول تنفيذ مصفوفة الإصلاحات على عاتق Reform.",
+            "project": "P175662",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_owner",
+          "gold_value": "Reform"
+        },
+        {
+          "claim_id": "d15-x1",
+          "predicted": {
+            "claim": "تم إنجاز الإجراء الخاص بإنشاء خط هاتفي ساخن لتلقي شكاوى المقاولين.",
+            "project": "P175662",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_status",
+          "gold_value": "Completed"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d16.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d16-c3",
+          "predicted": {
+            "claim": "كان الموعد الأصلي لإنهاء المشروع بموجب اتفاقية التمويل هو الثامن والعشرين من شباط/فبراير عام 2013.",
+            "project": "P090073",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "closing_original",
+          "gold_value": "2013-02-28"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d17.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d18.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d18-c1",
+          "predicted": {
+            "claim": "صُنّف التقدم المحرز باتجاه بلوغ الهدف الإنمائي للمشروع على أنه مرضٍ إلى حد ما.",
+            "project": "P128654",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "Moderately Satisfactory"
+        },
+        {
+          "claim_id": "d18-c3",
+          "predicted": {
+            "claim": "الهدف المقرر لمؤشر تجريب نظام القياس والإبلاغ والتحقق المصمم في قطاعات مختارة يساوي واحدًا.",
+            "project": "P128654",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "1"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d19.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d19-c1",
+          "predicted": {
+            "claim": "إن تنفيذ الإجراء الخاص بتخصيص موارد مكرسة للجوانب البيئية والاجتماعية في وحدة الشراكة بين القطاعين العام والخاص ما زال جارياً.",
+            "project": "P175662",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_status",
+          "gold_value": "In Progress"
+        },
+        {
+          "claim_id": "d19-c4",
+          "predicted": {
+            "claim": "تم إنجاز الإجراء الخاص بإصدار قرار من مجلس الوزراء يحدد أولويات إصلاح الترخيص الجديدة والتراخيص القطاعية المراد إلغاؤها أو تبسيطها للفترة ٢٠٢٤-٢٨ بالكامل.",
+            "project": "P175662",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_status",
+          "gold_value": "Completed"
+        },
+        {
+          "claim_id": "d19-c5",
+          "predicted": {
+            "claim": "تعود مسؤولية التحقق من خطط العمل السنوية للجهات المختلفة من قبل أمانة سر الإصلاح إلى Reform.",
+            "project": "P175662",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_owner",
+          "gold_value": "Reform"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d20.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "d20-c1",
+          "predicted": {
+            "claim": "يبلغ الهدف المحدد لمؤشر سجل مراقبة النمو مئة وأربعين بالمئة.",
+            "project": "P145699",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "140"
+        },
+        {
+          "claim_id": "d20-c5",
+          "predicted": {
+            "claim": "بلغ إجمالي ما دُفع للمشروع حتى الآن ٨٩٩.٩٥ مليون دولار أمريكي.",
+            "project": "P145699",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "disbursed",
+          "gold_value": "899.95"
+        }
+      ]
+    }
+  ]
+}

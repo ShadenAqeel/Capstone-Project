@@ -1,0 +1,17 @@
+{
+  "what": "dev_probe_s4b-system-llm-rules-tfidf-v4_20261206-074540: evidence row chosen equals the gold evidence_ref",
+  "by_type": {
+    "action_owner": "0/2",
+    "action_status": "0/2",
+    "closing": "2/2",
+    "closing_original": "2/2",
+    "disbursed": "3/3",
+    "indicator": "0/4",
+    "pct": "2/2",
+    "rating": "3/5",
+    "task_finish": "0/2",
+    "task_status": "0/2"
+  },
+  "total": "12/26",
+  "right_label_wrong_row": []
+}

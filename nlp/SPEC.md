@@ -31,7 +31,7 @@ Known about the test without reading its claims (from the README and from catego
 ## 3. Rules
 
 1. **Held-out projects.** Nothing about a project of `demo_portfolio.csv` is used to build training or development examples. Use `nlp.data.projects_in("train")` and `projects_in("val")`, never the `split` column directly.
-2. **The test stays unread.** Nobody working on Member 2's code reads `data/test_claims.csv`, `data/arabic_reports/` or `generate_demo.py` (it builds the test). Code may read them only inside `nlp.evalkit.run --set test`.
+2. **The test stays unread.** Nobody working on Member 2's code reads `data/test_claims.csv`, `data/arabic_reports/` or `generate_demo.py` (it builds the test). Code may read them only inside `nlp.evalkit.run --set test`, and (added at the freeze, in the user's plan) `nlp.scripts.export_outputs` on `data/arabic_reports` itself, which refuses to run off a clean tree on a tag `m2-final-*`.
 3. **One test run per method**, from a clean tree on a tag `m2-final-*`. Every run is counted in `nlp/results/TEST_RUNS.md`, and the report states the count. No change to code, prompts or settings after the first test run without saying so in the report.
 4. **Numbers come from files in `nlp/results/`.** No remembered or estimated numbers anywhere.
 5. **Report what the comparison shows.** If the rules baseline beats the NLI model on numeric claims, that is the result. Do not tune until the proposed method wins.

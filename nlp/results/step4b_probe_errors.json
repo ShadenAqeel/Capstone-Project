@@ -1,0 +1,1933 @@
+{
+  "what": "dev_probe: wrong verdicts of nli-finetuned and hybrid, with the fine-tuned pair scores; extraction field errors of llm-v1",
+  "tau_finetuned": 0.5,
+  "tau_about_hybrid": 0.5,
+  "wrong_verdicts": {
+    "nli-finetuned labeled": {
+      "file": "dev_probe_s4b-nli-finetuned_20261206-074606.json",
+      "count": "8/32",
+      "claims": [
+        {
+          "claim_id": "p01-c4",
+          "claim_type": "indicator",
+          "gold": "contradicting",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "26589243|indicator|B1: Share of gas supply for power generation|target",
+          "gold_value": "70.00",
+          "reason": "No record speaks to the claim (best: 26589243|indicator|B1: Share of gas supply for power generation|target, 1 - P(neutral) = 0.01).",
+          "pair_scores": [
+            {
+              "ref": "26589243|indicator|B1: Share of gas supply for power generation|target",
+              "value": "70.00",
+              "entailment": 0.0066,
+              "neutral": 0.9881,
+              "contradiction": 0.0053,
+              "about": 0.0119
+            },
+            {
+              "ref": "26589243|indicator|B2: Share of MW renewable power in the generation mix|target",
+              "value": "10.00",
+              "entailment": 0.0,
+              "neutral": 0.9998,
+              "contradiction": 0.0002,
+              "about": 0.0002
+            },
+            {
+              "ref": "26589243|indicator|B1: Share of gas supply for power generation|current",
+              "value": "85.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B2: Share of MW renewable power in the generation mix|current",
+              "value": "4.70",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B5: Water is more optimally allocated (MCM of surface water used for municipal water use).|current",
+              "value": "123000000.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B5: Water is more optimally allocated (MCM of surface water used for municipal water use).|target",
+              "value": "128000000.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|Energy Efficiency and Renewable Energy Policy.|target",
+              "value": "50.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B6: Volume of treated wastewater used for non-domestic uses|current",
+              "value": "110000000.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|A1: Cost recovery of the end user electricity tariffs|current",
+              "value": "100.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|A1: Cost recovery of the end user electricity tariffs|target",
+              "value": "100.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|A3: Operation and maintenance cost recovery level in the water sector|current",
+              "value": "96.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|A3: Operation and maintenance cost recovery level in the water sector|target",
+              "value": "100.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|Energy Efficiency and Renewable Energy Policy.|current",
+              "value": "0.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B6: Volume of treated wastewater used for non-domestic uses|target",
+              "value": "135000000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "p01-c5",
+          "claim_type": "rating",
+          "gold": "consistent",
+          "predicted": "contradicting",
+          "chosen_record": {
+            "file": "reports.csv",
+            "ref": "26589243:risk_curr",
+            "value": "Substantial"
+          },
+          "gold_record": "26589243:risk_curr",
+          "gold_value": "Substantial",
+          "reason": "The model reads reports.csv (26589243:risk_curr: Substantial) as contradicting the claim (P = 1.00).",
+          "pair_scores": [
+            {
+              "ref": "26589243:risk_curr",
+              "value": "Substantial",
+              "entailment": 0.0,
+              "neutral": 0.0001,
+              "contradiction": 0.9999,
+              "about": 0.9999
+            },
+            {
+              "ref": "26589243:ip_curr",
+              "value": "Satisfactory",
+              "entailment": 0.0,
+              "neutral": 0.9997,
+              "contradiction": 0.0002,
+              "about": 0.0003
+            },
+            {
+              "ref": "26589243:pdo_curr",
+              "value": "Satisfactory",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "p01-c6",
+          "claim_type": "rating",
+          "gold": "contradicting",
+          "predicted": "consistent",
+          "chosen_record": {
+            "file": "reports.csv",
+            "ref": "26589243:ip_curr",
+            "value": "Satisfactory"
+          },
+          "gold_record": "26589243:ip_curr",
+          "gold_value": "Satisfactory",
+          "reason": "The model reads reports.csv (26589243:ip_curr: Satisfactory) as supporting the claim (P = 0.82).",
+          "pair_scores": [
+            {
+              "ref": "26589243:ip_curr",
+              "value": "Satisfactory",
+              "entailment": 0.8233,
+              "neutral": 0.1736,
+              "contradiction": 0.0031,
+              "about": 0.8264
+            },
+            {
+              "ref": "26589243:pdo_curr",
+              "value": "Satisfactory",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243:risk_curr",
+              "value": "Substantial",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "p01-c7",
+          "claim_type": "closing",
+          "gold": "consistent",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "26589243:rev_closing",
+          "gold_value": "2016-09-30",
+          "reason": "No record speaks to the claim (best: 26589243:rev_closing, 1 - P(neutral) = 0.07).",
+          "pair_scores": [
+            {
+              "ref": "26589243:rev_closing",
+              "value": "2016-09-30",
+              "entailment": 0.0099,
+              "neutral": 0.9303,
+              "contradiction": 0.0599,
+              "about": 0.0697
+            }
+          ]
+        },
+        {
+          "claim_id": "p02-c1",
+          "claim_type": "pct",
+          "gold": "consistent",
+          "predicted": "contradicting",
+          "chosen_record": {
+            "file": "reports.csv",
+            "ref": "25654839:pct_disbursed",
+            "value": "64.78"
+          },
+          "gold_record": "25654839:pct_disbursed",
+          "gold_value": "64.78",
+          "reason": "The model reads reports.csv (25654839:pct_disbursed: 64.78) as contradicting the claim (P = 0.96).",
+          "pair_scores": [
+            {
+              "ref": "25654839:pct_disbursed",
+              "value": "64.78",
+              "entailment": 0.036,
+              "neutral": 0.0003,
+              "contradiction": 0.9637,
+              "about": 0.9997
+            }
+          ]
+        },
+        {
+          "claim_id": "p03-c1",
+          "claim_type": "action_status",
+          "gold": "consistent",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "34448527|action_plan|The PMU to submit bi-annual progress reports to Cabinet on the implementation of the Reform Matrix.|status",
+          "gold_value": "Delayed",
+          "reason": "No record speaks to the claim (best: 34448527|action_plan|The PMU to submit bi-annual progress reports to Cabinet on the implementation of the Reform Matrix.|status, 1 - P(neutral) = 0.04).",
+          "pair_scores": [
+            {
+              "ref": "34448527|action_plan|The PMU to submit bi-annual progress reports to Cabinet on the implementation of the Reform Matrix.|status",
+              "value": "Delayed",
+              "entailment": 0.0071,
+              "neutral": 0.9566,
+              "contradiction": 0.0363,
+              "about": 0.0434
+            },
+            {
+              "ref": "34448527|action_plan|Establishment of a separate budget for each implementing unit|status",
+              "value": "In Progress",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2023-2025.|status",
+              "value": "Delayed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Increase environmental inspection visits by 20% compared to the baseline of 2019, maintain it throughout the project duration.|status",
+              "value": "Delayed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2024-28.|status",
+              "value": "Delayed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|status",
+              "value": "Delayed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Conduct Strategic Environmental and Social Assessment of National Tourism Strategy based on agreed TOR, including consultations|status",
+              "value": "Dropped",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|PPP Unit should have dedicated E&S resources|status",
+              "value": "Completed",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Increase environmental inspection visits by 20% compared to the baseline of 2019|status",
+              "value": "In Progress",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.|status",
+              "value": "In Progress",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "p03-c4",
+          "claim_type": "action_owner",
+          "gold": "contradicting",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "34448527|action_plan|PPP Unit should have dedicated E&S resources|responsibility",
+          "gold_value": "PPP unit",
+          "reason": "No record speaks to the claim (best: 34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|responsibility, 1 - P(neutral) = 0.06).",
+          "pair_scores": [
+            {
+              "ref": "34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|responsibility",
+              "value": "MOPIC",
+              "entailment": 0.0001,
+              "neutral": 0.9363,
+              "contradiction": 0.0635,
+              "about": 0.0637
+            },
+            {
+              "ref": "34448527|action_plan|Increase environmental inspection visits by 20% compared to the baseline of 2019, maintain it throughout the project duration.|responsibility",
+              "value": "Ministry of Environment",
+              "entailment": 0.0003,
+              "neutral": 0.9997,
+              "contradiction": 0.0,
+              "about": 0.0003
+            },
+            {
+              "ref": "34448527|action_plan|PPP Unit should have dedicated E&S resources|responsibility",
+              "value": "PPP unit",
+              "entailment": 0.0,
+              "neutral": 0.9997,
+              "contradiction": 0.0003,
+              "about": 0.0003
+            },
+            {
+              "ref": "34448527|action_plan|Increase environmental inspection visits by 20% compared to the baseline of 2019|responsibility",
+              "value": "Ministry of Environment",
+              "entailment": 0.0003,
+              "neutral": 0.9997,
+              "contradiction": 0.0,
+              "about": 0.0003
+            },
+            {
+              "ref": "34448527|action_plan|The PMU to submit bi-annual progress reports to Cabinet on the implementation of the Reform Matrix.|responsibility",
+              "value": "PMU",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Annual Work Plans of different entities validated by the Reform Secretariat|responsibility",
+              "value": "Reform",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Establishment of a separate budget for each implementing unit|responsibility",
+              "value": "MOF and",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Annual Work Plans of different entities validated by the PMU|responsibility",
+              "value": "Reform",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.|responsibility",
+              "value": "All agencies covered by the Program",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Conduct Strategic Environmental and Social Assessment of National Tourism Strategy based on agreed TOR, including consultations|responsibility",
+              "value": "MoTA",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2023-2025.|responsibility",
+              "value": "MoITS/COM",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2024-28.|responsibility",
+              "value": "MoITS/COM",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "p03-c11",
+          "claim_type": "disbursed",
+          "gold": "contradicting",
+          "predicted": "consistent",
+          "chosen_record": {
+            "file": "reports.csv",
+            "ref": "34448527:disbursed_m",
+            "value": "500.16"
+          },
+          "gold_record": "34448527:disbursed_m",
+          "gold_value": "500.16",
+          "reason": "The model reads reports.csv (34448527:disbursed_m: 500.16) as supporting the claim (P = 1.00).",
+          "pair_scores": [
+            {
+              "ref": "34448527:disbursed_m",
+              "value": "500.16",
+              "entailment": 0.9977,
+              "neutral": 0.0002,
+              "contradiction": 0.0022,
+              "about": 0.9998
+            }
+          ]
+        }
+      ]
+    },
+    "nli-finetuned end_to_end": {
+      "file": "dev_probe_s4b-system-llm-nli-finetuned_20261206-074612.json",
+      "count": "9/32",
+      "claims": [
+        {
+          "claim_id": "p01-c4",
+          "claim_type": "indicator",
+          "gold": "contradicting",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "26589243|indicator|B1: Share of gas supply for power generation|target",
+          "gold_value": "70.00",
+          "reason": "No record speaks to the claim (best: 26589243|indicator|B1: Share of gas supply for power generation|target, 1 - P(neutral) = 0.01).",
+          "extracted": {
+            "type": "indicator",
+            "value": 75.0
+          },
+          "pair_scores": [
+            {
+              "ref": "26589243|indicator|B1: Share of gas supply for power generation|target",
+              "value": "70.00",
+              "entailment": 0.0066,
+              "neutral": 0.9881,
+              "contradiction": 0.0053,
+              "about": 0.0119
+            },
+            {
+              "ref": "26589243|indicator|B2: Share of MW renewable power in the generation mix|target",
+              "value": "10.00",
+              "entailment": 0.0,
+              "neutral": 0.9998,
+              "contradiction": 0.0002,
+              "about": 0.0002
+            },
+            {
+              "ref": "26589243|indicator|B1: Share of gas supply for power generation|current",
+              "value": "85.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B2: Share of MW renewable power in the generation mix|current",
+              "value": "4.70",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B5: Water is more optimally allocated (MCM of surface water used for municipal water use).|current",
+              "value": "123000000.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B5: Water is more optimally allocated (MCM of surface water used for municipal water use).|target",
+              "value": "128000000.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|Energy Efficiency and Renewable Energy Policy.|target",
+              "value": "50.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B6: Volume of treated wastewater used for non-domestic uses|current",
+              "value": "110000000.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|A1: Cost recovery of the end user electricity tariffs|current",
+              "value": "100.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|A1: Cost recovery of the end user electricity tariffs|target",
+              "value": "100.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|A3: Operation and maintenance cost recovery level in the water sector|current",
+              "value": "96.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|A3: Operation and maintenance cost recovery level in the water sector|target",
+              "value": "100.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|Energy Efficiency and Renewable Energy Policy.|current",
+              "value": "0.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B6: Volume of treated wastewater used for non-domestic uses|target",
+              "value": "135000000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "p01-c5",
+          "claim_type": "rating",
+          "gold": "consistent",
+          "predicted": "contradicting",
+          "chosen_record": {
+            "file": "reports.csv",
+            "ref": "26589243:risk_curr",
+            "value": "Substantial"
+          },
+          "gold_record": "26589243:risk_curr",
+          "gold_value": "Substantial",
+          "reason": "The model reads reports.csv (26589243:risk_curr: Substantial) as contradicting the claim (P = 1.00).",
+          "extracted": {
+            "type": "rating",
+            "value": null
+          },
+          "pair_scores": [
+            {
+              "ref": "26589243:risk_curr",
+              "value": "Substantial",
+              "entailment": 0.0,
+              "neutral": 0.0001,
+              "contradiction": 0.9999,
+              "about": 0.9999
+            },
+            {
+              "ref": "26589243:ip_curr",
+              "value": "Satisfactory",
+              "entailment": 0.0,
+              "neutral": 0.9997,
+              "contradiction": 0.0002,
+              "about": 0.0003
+            },
+            {
+              "ref": "26589243:pdo_curr",
+              "value": "Satisfactory",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "p01-c6",
+          "claim_type": "rating",
+          "gold": "contradicting",
+          "predicted": "consistent",
+          "chosen_record": {
+            "file": "reports.csv",
+            "ref": "26589243:ip_curr",
+            "value": "Satisfactory"
+          },
+          "gold_record": "26589243:ip_curr",
+          "gold_value": "Satisfactory",
+          "reason": "The model reads reports.csv (26589243:ip_curr: Satisfactory) as supporting the claim (P = 0.82).",
+          "extracted": {
+            "type": "rating",
+            "value": "Moderately Satisfactory"
+          },
+          "pair_scores": [
+            {
+              "ref": "26589243:ip_curr",
+              "value": "Satisfactory",
+              "entailment": 0.8233,
+              "neutral": 0.1736,
+              "contradiction": 0.0031,
+              "about": 0.8264
+            },
+            {
+              "ref": "26589243:pdo_curr",
+              "value": "Satisfactory",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243:risk_curr",
+              "value": "Substantial",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "p01-c7",
+          "claim_type": "closing",
+          "gold": "consistent",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "26589243:rev_closing",
+          "gold_value": "2016-09-30",
+          "reason": "No record speaks to the claim (best: 26589243:rev_closing, 1 - P(neutral) = 0.07).",
+          "extracted": {
+            "type": "closing",
+            "value": "2016-09-30"
+          },
+          "pair_scores": [
+            {
+              "ref": "26589243:rev_closing",
+              "value": "2016-09-30",
+              "entailment": 0.0099,
+              "neutral": 0.9303,
+              "contradiction": 0.0599,
+              "about": 0.0697
+            }
+          ]
+        },
+        {
+          "claim_id": "p02-c1",
+          "claim_type": "pct",
+          "gold": "consistent",
+          "predicted": "contradicting",
+          "chosen_record": {
+            "file": "reports.csv",
+            "ref": "25654839:pct_disbursed",
+            "value": "64.78"
+          },
+          "gold_record": "25654839:pct_disbursed",
+          "gold_value": "64.78",
+          "reason": "The model reads reports.csv (25654839:pct_disbursed: 64.78) as contradicting the claim (P = 0.96).",
+          "extracted": {
+            "type": "pct",
+            "value": 65.0
+          },
+          "pair_scores": [
+            {
+              "ref": "25654839:pct_disbursed",
+              "value": "64.78",
+              "entailment": 0.036,
+              "neutral": 0.0003,
+              "contradiction": 0.9637,
+              "about": 0.9997
+            }
+          ]
+        },
+        {
+          "claim_id": "p03-c1",
+          "claim_type": "action_status",
+          "gold": "consistent",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "34448527|action_plan|The PMU to submit bi-annual progress reports to Cabinet on the implementation of the Reform Matrix.|status",
+          "gold_value": "Delayed",
+          "reason": "The statement is not of a kind the records hold.",
+          "extracted": {
+            "type": "none",
+            "value": null
+          },
+          "pair_scores": "The statement is not of a kind the records hold."
+        },
+        {
+          "claim_id": "p03-c2",
+          "claim_type": "action_status",
+          "gold": "contradicting",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "34448527|action_plan|Conduct Strategic Environmental and Social Assessment of National Tourism Strategy based on agreed TOR, including consultations|status",
+          "gold_value": "Dropped",
+          "reason": "No record speaks to the claim (best: DB6:status, 1 - P(neutral) = 0.00).",
+          "extracted": {
+            "type": "task_status",
+            "value": "Completed"
+          },
+          "pair_scores": [
+            {
+              "ref": "DB6:status",
+              "value": "Not started",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DB2:status",
+              "value": "Completed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DB1:status",
+              "value": "Completed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DB5:status",
+              "value": "Not started",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DB4:status",
+              "value": "In progress",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DB3:status",
+              "value": "Completed",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "p03-c4",
+          "claim_type": "action_owner",
+          "gold": "contradicting",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "34448527|action_plan|PPP Unit should have dedicated E&S resources|responsibility",
+          "gold_value": "PPP unit",
+          "reason": "No record speaks to the claim (best: 34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|responsibility, 1 - P(neutral) = 0.06).",
+          "extracted": {
+            "type": "action_owner",
+            "value": "Ministry of Environment"
+          },
+          "pair_scores": [
+            {
+              "ref": "34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|responsibility",
+              "value": "MOPIC",
+              "entailment": 0.0001,
+              "neutral": 0.9363,
+              "contradiction": 0.0635,
+              "about": 0.0637
+            },
+            {
+              "ref": "34448527|action_plan|Increase environmental inspection visits by 20% compared to the baseline of 2019, maintain it throughout the project duration.|responsibility",
+              "value": "Ministry of Environment",
+              "entailment": 0.0003,
+              "neutral": 0.9997,
+              "contradiction": 0.0,
+              "about": 0.0003
+            },
+            {
+              "ref": "34448527|action_plan|PPP Unit should have dedicated E&S resources|responsibility",
+              "value": "PPP unit",
+              "entailment": 0.0,
+              "neutral": 0.9997,
+              "contradiction": 0.0003,
+              "about": 0.0003
+            },
+            {
+              "ref": "34448527|action_plan|Increase environmental inspection visits by 20% compared to the baseline of 2019|responsibility",
+              "value": "Ministry of Environment",
+              "entailment": 0.0003,
+              "neutral": 0.9997,
+              "contradiction": 0.0,
+              "about": 0.0003
+            },
+            {
+              "ref": "34448527|action_plan|The PMU to submit bi-annual progress reports to Cabinet on the implementation of the Reform Matrix.|responsibility",
+              "value": "PMU",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Annual Work Plans of different entities validated by the Reform Secretariat|responsibility",
+              "value": "Reform",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Establishment of a separate budget for each implementing unit|responsibility",
+              "value": "MOF and",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Annual Work Plans of different entities validated by the PMU|responsibility",
+              "value": "Reform",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.|responsibility",
+              "value": "All agencies covered by the Program",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Conduct Strategic Environmental and Social Assessment of National Tourism Strategy based on agreed TOR, including consultations|responsibility",
+              "value": "MoTA",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2023-2025.|responsibility",
+              "value": "MoITS/COM",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2024-28.|responsibility",
+              "value": "MoITS/COM",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "p03-c11",
+          "claim_type": "disbursed",
+          "gold": "contradicting",
+          "predicted": "consistent",
+          "chosen_record": {
+            "file": "reports.csv",
+            "ref": "34448527:disbursed_m",
+            "value": "500.16"
+          },
+          "gold_record": "34448527:disbursed_m",
+          "gold_value": "500.16",
+          "reason": "The model reads reports.csv (34448527:disbursed_m: 500.16) as supporting the claim (P = 1.00).",
+          "extracted": {
+            "type": "disbursed",
+            "value": 560.0
+          },
+          "pair_scores": [
+            {
+              "ref": "34448527:disbursed_m",
+              "value": "500.16",
+              "entailment": 0.9977,
+              "neutral": 0.0002,
+              "contradiction": 0.0022,
+              "about": 0.9998
+            }
+          ]
+        }
+      ]
+    },
+    "hybrid labeled": {
+      "file": "dev_probe_s4b-hybrid_20261206-074615.json",
+      "count": "3/32",
+      "claims": [
+        {
+          "claim_id": "p01-c4",
+          "claim_type": "indicator",
+          "gold": "contradicting",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "26589243|indicator|B1: Share of gas supply for power generation|target",
+          "gold_value": "70.00",
+          "reason": "No record speaks to the claim (best: 26589243|indicator|B1: Share of gas supply for power generation|target, 1 - P(neutral) = 0.01).",
+          "pair_scores": [
+            {
+              "ref": "26589243|indicator|B1: Share of gas supply for power generation|target",
+              "value": "70.00",
+              "entailment": 0.0066,
+              "neutral": 0.9881,
+              "contradiction": 0.0053,
+              "about": 0.0119
+            },
+            {
+              "ref": "26589243|indicator|B2: Share of MW renewable power in the generation mix|target",
+              "value": "10.00",
+              "entailment": 0.0,
+              "neutral": 0.9998,
+              "contradiction": 0.0002,
+              "about": 0.0002
+            },
+            {
+              "ref": "26589243|indicator|B1: Share of gas supply for power generation|current",
+              "value": "85.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B2: Share of MW renewable power in the generation mix|current",
+              "value": "4.70",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B5: Water is more optimally allocated (MCM of surface water used for municipal water use).|current",
+              "value": "123000000.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B5: Water is more optimally allocated (MCM of surface water used for municipal water use).|target",
+              "value": "128000000.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|Energy Efficiency and Renewable Energy Policy.|target",
+              "value": "50.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B6: Volume of treated wastewater used for non-domestic uses|current",
+              "value": "110000000.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|A1: Cost recovery of the end user electricity tariffs|current",
+              "value": "100.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|A1: Cost recovery of the end user electricity tariffs|target",
+              "value": "100.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|A3: Operation and maintenance cost recovery level in the water sector|current",
+              "value": "96.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|A3: Operation and maintenance cost recovery level in the water sector|target",
+              "value": "100.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|Energy Efficiency and Renewable Energy Policy.|current",
+              "value": "0.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B6: Volume of treated wastewater used for non-domestic uses|target",
+              "value": "135000000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "p03-c1",
+          "claim_type": "action_status",
+          "gold": "consistent",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "34448527|action_plan|The PMU to submit bi-annual progress reports to Cabinet on the implementation of the Reform Matrix.|status",
+          "gold_value": "Delayed",
+          "reason": "No record speaks to the claim (best: 34448527|action_plan|The PMU to submit bi-annual progress reports to Cabinet on the implementation of the Reform Matrix.|status, 1 - P(neutral) = 0.04).",
+          "pair_scores": [
+            {
+              "ref": "34448527|action_plan|The PMU to submit bi-annual progress reports to Cabinet on the implementation of the Reform Matrix.|status",
+              "value": "Delayed",
+              "entailment": 0.0071,
+              "neutral": 0.9566,
+              "contradiction": 0.0363,
+              "about": 0.0434
+            },
+            {
+              "ref": "34448527|action_plan|Establishment of a separate budget for each implementing unit|status",
+              "value": "In Progress",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2023-2025.|status",
+              "value": "Delayed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Increase environmental inspection visits by 20% compared to the baseline of 2019, maintain it throughout the project duration.|status",
+              "value": "Delayed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2024-28.|status",
+              "value": "Delayed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|status",
+              "value": "Delayed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Conduct Strategic Environmental and Social Assessment of National Tourism Strategy based on agreed TOR, including consultations|status",
+              "value": "Dropped",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|PPP Unit should have dedicated E&S resources|status",
+              "value": "Completed",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Increase environmental inspection visits by 20% compared to the baseline of 2019|status",
+              "value": "In Progress",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.|status",
+              "value": "In Progress",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "p03-c4",
+          "claim_type": "action_owner",
+          "gold": "contradicting",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "34448527|action_plan|PPP Unit should have dedicated E&S resources|responsibility",
+          "gold_value": "PPP unit",
+          "reason": "No record speaks to the claim (best: 34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|responsibility, 1 - P(neutral) = 0.06).",
+          "pair_scores": [
+            {
+              "ref": "34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|responsibility",
+              "value": "MOPIC",
+              "entailment": 0.0001,
+              "neutral": 0.9363,
+              "contradiction": 0.0635,
+              "about": 0.0637
+            },
+            {
+              "ref": "34448527|action_plan|Increase environmental inspection visits by 20% compared to the baseline of 2019, maintain it throughout the project duration.|responsibility",
+              "value": "Ministry of Environment",
+              "entailment": 0.0003,
+              "neutral": 0.9997,
+              "contradiction": 0.0,
+              "about": 0.0003
+            },
+            {
+              "ref": "34448527|action_plan|PPP Unit should have dedicated E&S resources|responsibility",
+              "value": "PPP unit",
+              "entailment": 0.0,
+              "neutral": 0.9997,
+              "contradiction": 0.0003,
+              "about": 0.0003
+            },
+            {
+              "ref": "34448527|action_plan|Increase environmental inspection visits by 20% compared to the baseline of 2019|responsibility",
+              "value": "Ministry of Environment",
+              "entailment": 0.0003,
+              "neutral": 0.9997,
+              "contradiction": 0.0,
+              "about": 0.0003
+            },
+            {
+              "ref": "34448527|action_plan|The PMU to submit bi-annual progress reports to Cabinet on the implementation of the Reform Matrix.|responsibility",
+              "value": "PMU",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Annual Work Plans of different entities validated by the Reform Secretariat|responsibility",
+              "value": "Reform",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Establishment of a separate budget for each implementing unit|responsibility",
+              "value": "MOF and",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Annual Work Plans of different entities validated by the PMU|responsibility",
+              "value": "Reform",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.|responsibility",
+              "value": "All agencies covered by the Program",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Conduct Strategic Environmental and Social Assessment of National Tourism Strategy based on agreed TOR, including consultations|responsibility",
+              "value": "MoTA",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2023-2025.|responsibility",
+              "value": "MoITS/COM",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2024-28.|responsibility",
+              "value": "MoITS/COM",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        }
+      ]
+    },
+    "hybrid end_to_end": {
+      "file": "dev_probe_s4b-system-llm-hybrid_20261206-074617.json",
+      "count": "7/32",
+      "claims": [
+        {
+          "claim_id": "p01-c4",
+          "claim_type": "indicator",
+          "gold": "contradicting",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "26589243|indicator|B1: Share of gas supply for power generation|target",
+          "gold_value": "70.00",
+          "reason": "No record speaks to the claim (best: 26589243|indicator|B1: Share of gas supply for power generation|target, 1 - P(neutral) = 0.01).",
+          "extracted": {
+            "type": "indicator",
+            "value": 75.0
+          },
+          "pair_scores": [
+            {
+              "ref": "26589243|indicator|B1: Share of gas supply for power generation|target",
+              "value": "70.00",
+              "entailment": 0.0066,
+              "neutral": 0.9881,
+              "contradiction": 0.0053,
+              "about": 0.0119
+            },
+            {
+              "ref": "26589243|indicator|B2: Share of MW renewable power in the generation mix|target",
+              "value": "10.00",
+              "entailment": 0.0,
+              "neutral": 0.9998,
+              "contradiction": 0.0002,
+              "about": 0.0002
+            },
+            {
+              "ref": "26589243|indicator|B1: Share of gas supply for power generation|current",
+              "value": "85.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B2: Share of MW renewable power in the generation mix|current",
+              "value": "4.70",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B5: Water is more optimally allocated (MCM of surface water used for municipal water use).|current",
+              "value": "123000000.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B5: Water is more optimally allocated (MCM of surface water used for municipal water use).|target",
+              "value": "128000000.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|Energy Efficiency and Renewable Energy Policy.|target",
+              "value": "50.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B6: Volume of treated wastewater used for non-domestic uses|current",
+              "value": "110000000.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|A1: Cost recovery of the end user electricity tariffs|current",
+              "value": "100.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|A1: Cost recovery of the end user electricity tariffs|target",
+              "value": "100.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|A3: Operation and maintenance cost recovery level in the water sector|current",
+              "value": "96.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|A3: Operation and maintenance cost recovery level in the water sector|target",
+              "value": "100.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|Energy Efficiency and Renewable Energy Policy.|current",
+              "value": "0.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B6: Volume of treated wastewater used for non-domestic uses|target",
+              "value": "135000000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "p01-c5",
+          "claim_type": "rating",
+          "gold": "consistent",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "26589243:risk_curr",
+          "gold_value": "Substantial",
+          "reason": "No value could be read from the claim.",
+          "extracted": {
+            "type": "rating",
+            "value": null
+          },
+          "pair_scores": [
+            {
+              "ref": "26589243:risk_curr",
+              "value": "Substantial",
+              "entailment": 0.0,
+              "neutral": 0.0001,
+              "contradiction": 0.9999,
+              "about": 0.9999
+            },
+            {
+              "ref": "26589243:ip_curr",
+              "value": "Satisfactory",
+              "entailment": 0.0,
+              "neutral": 0.9997,
+              "contradiction": 0.0002,
+              "about": 0.0003
+            },
+            {
+              "ref": "26589243:pdo_curr",
+              "value": "Satisfactory",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ],
+          "note": "no value read from the claim: decided without the model; pair scores not used"
+        },
+        {
+          "claim_id": "p01-c10",
+          "claim_type": "indicator",
+          "gold": "consistent",
+          "predicted": "contradicting",
+          "chosen_record": {
+            "file": "facts.csv",
+            "ref": "26589243|indicator|B6: Volume of treated wastewater used for non-domestic uses|target",
+            "value": "135000000.00"
+          },
+          "gold_record": "26589243|indicator|B6: Volume of treated wastewater used for non-domestic uses|target",
+          "gold_value": "135000000.00",
+          "reason": "The claim states 135.0, but facts.csv (26589243|indicator|B6: Volume of treated wastewater used for non-domestic uses|target) holds 135000000.00.",
+          "extracted": {
+            "type": "indicator",
+            "value": 135.0
+          },
+          "pair_scores": [
+            {
+              "ref": "26589243|indicator|B6: Volume of treated wastewater used for non-domestic uses|target",
+              "value": "135000000.00",
+              "entailment": 0.9989,
+              "neutral": 0.0009,
+              "contradiction": 0.0001,
+              "about": 0.9991
+            },
+            {
+              "ref": "26589243|indicator|B6: Volume of treated wastewater used for non-domestic uses|current",
+              "value": "110000000.00",
+              "entailment": 0.0,
+              "neutral": 0.9996,
+              "contradiction": 0.0004,
+              "about": 0.0004
+            },
+            {
+              "ref": "26589243|indicator|B5: Water is more optimally allocated (MCM of surface water used for municipal water use).|target",
+              "value": "128000000.00",
+              "entailment": 0.0001,
+              "neutral": 0.9998,
+              "contradiction": 0.0001,
+              "about": 0.0002
+            },
+            {
+              "ref": "26589243|indicator|B5: Water is more optimally allocated (MCM of surface water used for municipal water use).|current",
+              "value": "123000000.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|A1: Cost recovery of the end user electricity tariffs|current",
+              "value": "100.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|A1: Cost recovery of the end user electricity tariffs|target",
+              "value": "100.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B2: Share of MW renewable power in the generation mix|current",
+              "value": "4.70",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B2: Share of MW renewable power in the generation mix|target",
+              "value": "10.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|Energy Efficiency and Renewable Energy Policy.|target",
+              "value": "50.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|A3: Operation and maintenance cost recovery level in the water sector|current",
+              "value": "96.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|A3: Operation and maintenance cost recovery level in the water sector|target",
+              "value": "100.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|Energy Efficiency and Renewable Energy Policy.|current",
+              "value": "0.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B1: Share of gas supply for power generation|current",
+              "value": "85.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26589243|indicator|B1: Share of gas supply for power generation|target",
+              "value": "70.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "p02-c6",
+          "claim_type": "rating",
+          "gold": "contradicting",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "25654839:risk_curr",
+          "gold_value": "Moderate",
+          "reason": "No value could be read from the claim.",
+          "extracted": {
+            "type": "rating",
+            "value": null
+          },
+          "pair_scores": [
+            {
+              "ref": "25654839:risk_curr",
+              "value": "Moderate",
+              "entailment": 0.0,
+              "neutral": 0.0002,
+              "contradiction": 0.9998,
+              "about": 0.9998
+            },
+            {
+              "ref": "25654839:ip_curr",
+              "value": "Moderately Unsatisfactory",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "25654839:pdo_curr",
+              "value": "Moderately Unsatisfactory",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ],
+          "note": "no value read from the claim: decided without the model; pair scores not used"
+        },
+        {
+          "claim_id": "p03-c1",
+          "claim_type": "action_status",
+          "gold": "consistent",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "34448527|action_plan|The PMU to submit bi-annual progress reports to Cabinet on the implementation of the Reform Matrix.|status",
+          "gold_value": "Delayed",
+          "reason": "The statement is not of a kind the records hold.",
+          "extracted": {
+            "type": "none",
+            "value": null
+          },
+          "pair_scores": "The statement is not of a kind the records hold.",
+          "note": "decided by the rules alone; pair scores not used"
+        },
+        {
+          "claim_id": "p03-c2",
+          "claim_type": "action_status",
+          "gold": "contradicting",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "34448527|action_plan|Conduct Strategic Environmental and Social Assessment of National Tourism Strategy based on agreed TOR, including consultations|status",
+          "gold_value": "Dropped",
+          "reason": "No record speaks to the claim (best: DB6:status, 1 - P(neutral) = 0.00).",
+          "extracted": {
+            "type": "task_status",
+            "value": "Completed"
+          },
+          "pair_scores": [
+            {
+              "ref": "DB6:status",
+              "value": "Not started",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DB2:status",
+              "value": "Completed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DB1:status",
+              "value": "Completed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DB5:status",
+              "value": "Not started",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DB4:status",
+              "value": "In progress",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DB3:status",
+              "value": "Completed",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "p03-c4",
+          "claim_type": "action_owner",
+          "gold": "contradicting",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "34448527|action_plan|PPP Unit should have dedicated E&S resources|responsibility",
+          "gold_value": "PPP unit",
+          "reason": "No record speaks to the claim (best: 34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|responsibility, 1 - P(neutral) = 0.06).",
+          "extracted": {
+            "type": "action_owner",
+            "value": "Ministry of Environment"
+          },
+          "pair_scores": [
+            {
+              "ref": "34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|responsibility",
+              "value": "MOPIC",
+              "entailment": 0.0001,
+              "neutral": 0.9363,
+              "contradiction": 0.0635,
+              "about": 0.0637
+            },
+            {
+              "ref": "34448527|action_plan|Increase environmental inspection visits by 20% compared to the baseline of 2019, maintain it throughout the project duration.|responsibility",
+              "value": "Ministry of Environment",
+              "entailment": 0.0003,
+              "neutral": 0.9997,
+              "contradiction": 0.0,
+              "about": 0.0003
+            },
+            {
+              "ref": "34448527|action_plan|PPP Unit should have dedicated E&S resources|responsibility",
+              "value": "PPP unit",
+              "entailment": 0.0,
+              "neutral": 0.9997,
+              "contradiction": 0.0003,
+              "about": 0.0003
+            },
+            {
+              "ref": "34448527|action_plan|Increase environmental inspection visits by 20% compared to the baseline of 2019|responsibility",
+              "value": "Ministry of Environment",
+              "entailment": 0.0003,
+              "neutral": 0.9997,
+              "contradiction": 0.0,
+              "about": 0.0003
+            },
+            {
+              "ref": "34448527|action_plan|The PMU to submit bi-annual progress reports to Cabinet on the implementation of the Reform Matrix.|responsibility",
+              "value": "PMU",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Annual Work Plans of different entities validated by the Reform Secretariat|responsibility",
+              "value": "Reform",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Establishment of a separate budget for each implementing unit|responsibility",
+              "value": "MOF and",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Annual Work Plans of different entities validated by the PMU|responsibility",
+              "value": "Reform",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.|responsibility",
+              "value": "All agencies covered by the Program",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Conduct Strategic Environmental and Social Assessment of National Tourism Strategy based on agreed TOR, including consultations|responsibility",
+              "value": "MoTA",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2023-2025.|responsibility",
+              "value": "MoITS/COM",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2024-28.|responsibility",
+              "value": "MoITS/COM",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "llm_v1_field_errors": {
+    "file": "dev_probe_s4b-llm-v1_20261206-074537.json",
+    "count": "6/32",
+    "errors": [
+      {
+        "claim_id": "p01-c10",
+        "predicted": {
+          "claim": "يستهدف البرنامج رفع كمية المياه العادمة المعالجة المستخدمة لغير الأغراض المنزلية إلى ١٣٥ مليون متر مكعب.",
+          "project": "P154299",
+          "type": "indicator",
+          "value": 135.0,
+          "date": null
+        },
+        "gold_type": "indicator",
+        "gold_value": "135000000",
+        "claim_text": "يستهدف البرنامج رفع كمية المياه العادمة المعالجة المستخدمة لغير الأغراض المنزلية إلى ١٣٥ مليون متر مكعب."
+      },
+      {
+        "claim_id": "p01-c5",
+        "predicted": {
+          "claim": "ما زالت المخاطر الكلية للعملية مصنفة عند مستوى «كبيرة».",
+          "project": "P154299",
+          "type": "rating",
+          "value": null,
+          "date": null
+        },
+        "gold_type": "rating",
+        "gold_value": "Substantial",
+        "claim_text": "ما زالت المخاطر الكلية للعملية مصنفة عند مستوى «كبيرة»."
+      },
+      {
+        "claim_id": "p01-c8",
+        "predicted": {
+          "claim": "بلغ عدد العدادات الذكية المركّبة لدى المشتركين ١٢ ألف عداد.",
+          "project": "P154299",
+          "type": "indicator",
+          "value": 12.0,
+          "date": null
+        },
+        "gold_type": "indicator",
+        "gold_value": "12000",
+        "claim_text": "بلغ عدد العدادات الذكية المركّبة لدى المشتركين ١٢ ألف عداد."
+      },
+      {
+        "claim_id": "p02-c6",
+        "predicted": {
+          "claim": "صُنّفت المخاطر الإجمالية للمشروع بأنها مرتفعة.",
+          "project": "P119805",
+          "type": "rating",
+          "value": null,
+          "date": null
+        },
+        "gold_type": "rating",
+        "gold_value": "High",
+        "claim_text": "صُنّفت المخاطر الإجمالية للمشروع بأنها مرتفعة."
+      },
+      {
+        "claim_id": "p03-c1",
+        "predicted": {
+          "claim": "تأخرت وحدة إدارة البرنامج في رفع تقاريرها نصف السنوية إلى مجلس الوزراء عن تنفيذ مصفوفة الإصلاح.",
+          "project": "P175662",
+          "type": "none",
+          "value": null,
+          "date": null
+        },
+        "gold_type": "action_status",
+        "gold_value": "Delayed",
+        "claim_text": "تأخرت وحدة إدارة البرنامج في رفع تقاريرها نصف السنوية إلى مجلس الوزراء عن تنفيذ مصفوفة الإصلاح."
+      },
+      {
+        "claim_id": "p03-c2",
+        "predicted": {
+          "claim": "أُنجز التقييم البيئي والاجتماعي الاستراتيجي للاستراتيجية الوطنية للسياحة.",
+          "project": "P175662",
+          "type": "task_status",
+          "value": "Completed",
+          "date": null
+        },
+        "gold_type": "action_status",
+        "gold_value": "Completed",
+        "claim_text": "أُنجز التقييم البيئي والاجتماعي الاستراتيجي للاستراتيجية الوطنية للسياحة."
+      }
+    ]
+  },
+  "provenance": "Written by nlp/scripts/step4b_probe.py on 2026-12-06 with the method code of commit 2088a98 (the script itself was uncommitted then and committed in 7345836; every verdict was decided again from the pair scores and matched its result file). The notes on value-less hybrid end-to-end claims were added after the step 4b review (2 claims); nothing else was changed."
+}

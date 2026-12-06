@@ -1,0 +1,228 @@
+{
+  "what": "step 4b: verifiers on dev_probe3, labeled claims and end to end (extractor llm-v1); extraction alone for llm-v1 and regex-v2",
+  "verifiers": {
+    "rules-tfidf-v4 (baseline)": {
+      "labeled": {
+        "file": "dev_probe3_u3-rules-tfidf-v4_20261206-101758.json",
+        "commit": "bf7aafc",
+        "dirty": false,
+        "n": 29,
+        "accuracy": 0.7241,
+        "macro_f1": 0.7328,
+        "recall_contradicting": 0.6667,
+        "by_type": {
+          "closing": "3/3",
+          "closing_original": "2/2",
+          "disbursed": "3/3",
+          "indicator": "2/4",
+          "none": "3/3",
+          "pct": "2/2",
+          "rating": "5/5",
+          "task_finish": "0/2",
+          "task_status": "1/5"
+        }
+      },
+      "end_to_end": {
+        "file": "dev_probe3_u3-system-llm-rules-tfidf-v4_20261206-101800.json",
+        "commit": "bf7aafc",
+        "dirty": false,
+        "n": 29,
+        "accuracy": 0.7241,
+        "macro_f1": 0.7328,
+        "recall_contradicting": 0.6667,
+        "by_type": {
+          "closing": "3/3",
+          "closing_original": "2/2",
+          "disbursed": "3/3",
+          "indicator": "2/4",
+          "none": "3/3",
+          "pct": "2/2",
+          "rating": "5/5",
+          "task_finish": "0/2",
+          "task_status": "1/5"
+        }
+      }
+    },
+    "nli-zero-shot": {
+      "labeled": {
+        "file": "dev_probe3_u3-nli-zero-shot_20261206-101808.json",
+        "commit": "bf7aafc",
+        "dirty": false,
+        "n": 29,
+        "accuracy": 0.7586,
+        "macro_f1": 0.7609,
+        "recall_contradicting": 0.7778,
+        "by_type": {
+          "closing": "3/3",
+          "closing_original": "2/2",
+          "disbursed": "3/3",
+          "indicator": "2/4",
+          "none": "3/3",
+          "pct": "1/2",
+          "rating": "4/5",
+          "task_finish": "1/2",
+          "task_status": "3/5"
+        }
+      },
+      "end_to_end": {
+        "file": "dev_probe3_u3-system-llm-nli-zero-shot_20261206-101815.json",
+        "commit": "bf7aafc",
+        "dirty": false,
+        "n": 29,
+        "accuracy": 0.7586,
+        "macro_f1": 0.7609,
+        "recall_contradicting": 0.7778,
+        "by_type": {
+          "closing": "3/3",
+          "closing_original": "2/2",
+          "disbursed": "3/3",
+          "indicator": "2/4",
+          "none": "3/3",
+          "pct": "1/2",
+          "rating": "4/5",
+          "task_finish": "1/2",
+          "task_status": "3/5"
+        }
+      }
+    },
+    "nli-finetuned": {
+      "labeled": {
+        "file": "dev_probe3_u3-nli-finetuned_20261206-101823.json",
+        "commit": "bf7aafc",
+        "dirty": false,
+        "n": 29,
+        "accuracy": 0.931,
+        "macro_f1": 0.925,
+        "recall_contradicting": 0.8889,
+        "by_type": {
+          "closing": "3/3",
+          "closing_original": "2/2",
+          "disbursed": "3/3",
+          "indicator": "4/4",
+          "none": "3/3",
+          "pct": "1/2",
+          "rating": "5/5",
+          "task_finish": "2/2",
+          "task_status": "4/5"
+        }
+      },
+      "end_to_end": {
+        "file": "dev_probe3_u3-system-llm-nli-finetuned_20261206-101829.json",
+        "commit": "bf7aafc",
+        "dirty": false,
+        "n": 29,
+        "accuracy": 0.8621,
+        "macro_f1": 0.8489,
+        "recall_contradicting": 0.7778,
+        "by_type": {
+          "closing": "3/3",
+          "closing_original": "2/2",
+          "disbursed": "3/3",
+          "indicator": "2/4",
+          "none": "3/3",
+          "pct": "1/2",
+          "rating": "5/5",
+          "task_finish": "2/2",
+          "task_status": "4/5"
+        }
+      }
+    },
+    "hybrid": {
+      "labeled": {
+        "file": "dev_probe3_u3-hybrid_20261206-101836.json",
+        "commit": "bf7aafc",
+        "dirty": false,
+        "n": 29,
+        "accuracy": 0.9655,
+        "macro_f1": 0.9568,
+        "recall_contradicting": 1.0,
+        "by_type": {
+          "closing": "3/3",
+          "closing_original": "2/2",
+          "disbursed": "3/3",
+          "indicator": "4/4",
+          "none": "3/3",
+          "pct": "2/2",
+          "rating": "5/5",
+          "task_finish": "2/2",
+          "task_status": "4/5"
+        }
+      },
+      "end_to_end": {
+        "file": "dev_probe3_u3-system-llm-hybrid_20261206-101838.json",
+        "commit": "bf7aafc",
+        "dirty": false,
+        "n": 29,
+        "accuracy": 0.931,
+        "macro_f1": 0.9153,
+        "recall_contradicting": 0.8889,
+        "by_type": {
+          "closing": "3/3",
+          "closing_original": "2/2",
+          "disbursed": "3/3",
+          "indicator": "4/4",
+          "none": "3/3",
+          "pct": "2/2",
+          "rating": "5/5",
+          "task_finish": "2/2",
+          "task_status": "3/5"
+        }
+      }
+    }
+  },
+  "extraction": {
+    "llm-v1": {
+      "file": "dev_probe3_u3-llm-v1_20261206-101757.json",
+      "commit": "bf7aafc",
+      "dirty": false,
+      "n_gold": 29,
+      "n_predicted": 29,
+      "matched": 29,
+      "spurious": 0,
+      "missed": 0,
+      "detection": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "field_accuracy": {
+        "type": 0.8276,
+        "value": 0.7931,
+        "project": 1.0
+      },
+      "all_fields_correct": {
+        "matched": 0.7931,
+        "end_to_end": 0.7931
+      }
+    },
+    "regex-v2": {
+      "file": "dev_probe3_u3-regex-v2_20261206-101757.json",
+      "commit": "bf7aafc",
+      "dirty": false,
+      "n_gold": 29,
+      "n_predicted": 32,
+      "matched": 29,
+      "spurious": 3,
+      "missed": 0,
+      "detection": {
+        "precision": 0.9062,
+        "recall": 1.0,
+        "f1": 0.9508
+      },
+      "field_accuracy": {
+        "type": 0.3103,
+        "value": 0.3103,
+        "project": 1.0
+      },
+      "all_fields_correct": {
+        "matched": 0.3103,
+        "end_to_end": 0.3103
+      }
+    }
+  },
+  "repo": {
+    "commit": "bf7aafc",
+    "dirty": false,
+    "final_tag": null
+  }
+}

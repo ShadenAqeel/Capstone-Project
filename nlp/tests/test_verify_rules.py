@@ -140,3 +140,35 @@ def test_an_item_not_in_the_records_gives_not_enough_evidence(sentence, claim_ty
 def test_without_quotes_the_item_name_must_appear_whole():
     v = check("The action Hire environmental specialist is in progress.", "action_status", "In Progress")
     assert v["label"] == "contradicting" and v["evidence"]["ref"] == "D2|action_plan|Hire environmental specialist|status"
+
+
+# ---------------------------------------------------------------- step 4b: a count written with a scale word
+
+@pytest.mark.parametrize("sentence, value, record, agrees", [
+    ("بلغ عدد المتدربين ١٢ ألف متدرب.", 12_000.0, "12,345.00", True),        # written to the thousand
+    ("بلغ عدد المتدربين ١٢ ألف متدرب.", 12_000.0, "12,600.00", False),
+    ("يستفيد ٢٫٥ مليون شخص.", 2_500_000.0, "2,512,345.00", True),            # written to the hundred thousand
+    ("يستفيد ٢٫٥ مليون شخص.", 2_500_000.0, "2,580,000.00", False),
+    ("بلغ العدد 12345 متدربًا.", 12_345.0, "12,345.40", True),                # digits alone: as before
+])
+def test_a_count_with_a_scale_word_is_compared_at_its_written_precision(sentence, value, record, agrees):
+    from nlp.verify.rules import number_agrees
+    assert number_agrees({"claim": sentence, "type": "indicator", "value": value}, record) is agrees
+
+
+# ---------------------------------------------------------------- part 1a: plural scale words, and counts in words
+
+@pytest.mark.parametrize("sentence, value, record, agrees", [
+    ("بلغ عدد الأسر المستفيدة ٣ آلاف أسرة.", 3_000.0, "3,240.00", True),          # plural after digits: thousands
+    ("بلغ عدد الأسر المستفيدة ٣ آلاف أسرة.", 3_000.0, "3,600.00", False),
+    ("وصل عدد المستفيدين إلى عشرين ألفًا.", 20_000.0, "20,310.00", True),         # words ending in a scale word
+    ("وصل عدد المستفيدين إلى عشرين ألفًا.", 20_000.0, "21,000.00", False),
+    ("بلغ العدد ثلاثة آلاف وخمسمائة.", 3_500.0, "3,540.00", False),                # ends in hundreds: to the unit
+])
+def test_plural_and_word_counts_are_compared_at_their_written_precision(sentence, value, record, agrees):
+    from nlp.verify.rules import number_agrees
+    assert number_agrees({"claim": sentence, "type": "indicator", "value": value}, record) is agrees
+
+
+def test_an_amount_with_a_plural_scale_word():
+    assert check("بلغ الصرف ١٧ مليونًا دولار.", "disbursed", 17.0)["label"] == "consistent"   # 17 against 17.35

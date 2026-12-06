@@ -1,0 +1,37 @@
+{
+  "what": "dev_hard_p1-llm-v1_20261206-101451 by part (A: d01-d10, B: d11-d20)",
+  "excluded": [],
+  "A": {
+    "claims": 55,
+    "extraction_type_and_value_correct": "53/55",
+    "extraction_by_type": {
+      "action_status": "1/1",
+      "closing": "5/5",
+      "closing_original": "5/5",
+      "disbursed": "5/5",
+      "indicator": "11/11",
+      "none": "9/9",
+      "pct": "5/5",
+      "rating": "4/5",
+      "task_finish": "4/4",
+      "task_status": "4/5"
+    }
+  },
+  "B": {
+    "claims": 53,
+    "extraction_type_and_value_correct": "51/53",
+    "extraction_by_type": {
+      "action_owner": "4/4",
+      "action_status": "5/5",
+      "closing": "5/5",
+      "closing_original": "5/5",
+      "disbursed": "5/5",
+      "indicator": "4/4",
+      "none": "10/10",
+      "pct": "5/5",
+      "rating": "5/5",
+      "task_finish": "2/2",
+      "task_status": "1/3"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "what": "dev_hard_fz-system-llm-nli-zero-shot_20261206-102014 by part (A: d01-d10, B: d11-d20)",
+  "excluded": [],
+  "A": {
+    "claims": 55,
+    "extraction_type_and_value_correct": "53/55",
+    "extraction_by_type": {
+      "action_status": "1/1",
+      "closing": "5/5",
+      "closing_original": "5/5",
+      "disbursed": "5/5",
+      "indicator": "11/11",
+      "none": "9/9",
+      "pct": "5/5",
+      "rating": "4/5",
+      "task_finish": "4/4",
+      "task_status": "4/5"
+    },
+    "verification": {
+      "n": 55,
+      "accuracy": 0.6364,
+      "macro_f1": 0.6338,
+      "recall_contradicting": 0.8
+    },
+    "verification_by_type": {
+      "action_status": "1/1",
+      "closing": "4/5",
+      "closing_original": "4/5",
+      "disbursed": "3/5",
+      "indicator": "3/11",
+      "none": "9/9",
+      "pct": "5/5",
+      "rating": "3/5",
+      "task_finish": "2/4",
+      "task_status": "1/5"
+    }
+  },
+  "B": {
+    "claims": 53,
+    "extraction_type_and_value_correct": "51/53",
+    "extraction_by_type": {
+      "action_owner": "4/4",
+      "action_status": "5/5",
+      "closing": "5/5",
+      "closing_original": "5/5",
+      "disbursed": "5/5",
+      "indicator": "4/4",
+      "none": "10/10",
+      "pct": "5/5",
+      "rating": "5/5",
+      "task_finish": "2/2",
+      "task_status": "1/3"
+    },
+    "verification": {
+      "n": 53,
+      "accuracy": 0.7736,
+      "macro_f1": 0.7718,
+      "recall_contradicting": 0.85
+    },
+    "verification_by_type": {
+      "action_owner": "4/4",
+      "action_status": "4/5",
+      "closing": "4/5",
+      "closing_original": "3/5",
+      "disbursed": "3/5",
+      "indicator": "4/4",
+      "none": "10/10",
+      "pct": "5/5",
+      "rating": "0/5",
+      "task_finish": "1/2",
+      "task_status": "3/3"
+    }
+  }
+}

@@ -1,0 +1,503 @@
+{
+  "label": "fz-system-llm-hybrid",
+  "set": "dev_probe3",
+  "time_utc": "2026-12-06T10:21:09+00:00",
+  "repo": {
+    "commit": "77c997a",
+    "dirty": false,
+    "final_tag": null
+  },
+  "n_claims": 29,
+  "extractor": "nlp.extract.llm_v1:extract",
+  "verifier": "nlp.verify.hybrid:verify",
+  "mode": "predicted",
+  "extraction": {
+    "n_gold": 29,
+    "n_predicted": 29,
+    "matched": 29,
+    "spurious": 0,
+    "missed": 0,
+    "detection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "field_accuracy": {
+      "type": 0.8276,
+      "value": 0.7931,
+      "project": 1.0
+    },
+    "field_end_to_end": {
+      "type": 0.8276,
+      "value": 0.7931,
+      "project": 1.0
+    },
+    "all_fields_correct": {
+      "matched": 0.7931,
+      "end_to_end": 0.7931
+    },
+    "reports": 3,
+    "predicted_not_in_text": 0
+  },
+  "extraction_details": [
+    {
+      "report_file": "reports/s01.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "s01-c5",
+          "predicted": {
+            "claim": "ثمانون بالمئة من مشاريع البلديات حققت النتائج المرجوة منها.",
+            "project": "P070958",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "80"
+        },
+        {
+          "claim_id": "s01-c6",
+          "predicted": {
+            "claim": "عقدت الوزارة وبنك تنمية المدن والقرى خمس ورش عمل لموظفي البلديات حول المالية البلدية.",
+            "project": "P070958",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "5"
+        },
+        {
+          "claim_id": "s01-c10",
+          "predicted": {
+            "claim": "حصلت ٤٥ بلدية على منح لتطوير الأسواق الشعبية.",
+            "project": "P070958",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "45"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/s02.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "s02-c3",
+          "predicted": {
+            "claim": "تمت ترسية عقد الأشغال الرئيسي على المقاول الفائز.",
+            "project": "P177932",
+            "type": "task_status",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Completed"
+        },
+        {
+          "claim_id": "s02-c11",
+          "predicted": {
+            "claim": "ما زالت المشاورات مع هيئة الموانئ مستمرة.",
+            "project": "P177932",
+            "type": "task_status",
+            "value": "In Progress",
+            "date": null
+          },
+          "gold_type": "none",
+          "gold_value": ""
+        }
+      ]
+    },
+    {
+      "report_file": "reports/s03.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "s03-c6",
+          "predicted": {
+            "claim": "استفادت ١١ ألف أسرة من الربط بشبكة الماء الصالح للشرب.",
+            "project": "P102527",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "11000"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "n": 29,
+    "accuracy": 0.931,
+    "macro_f1": 0.9153,
+    "recall_contradicting": 0.8889,
+    "per_label": {
+      "consistent": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 13
+      },
+      "contradicting": {
+        "precision": 0.8889,
+        "recall": 0.8889,
+        "f1": 0.8889,
+        "support": 9
+      },
+      "not_enough_evidence": {
+        "precision": 0.8571,
+        "recall": 0.8571,
+        "f1": 0.8571,
+        "support": 7
+      }
+    },
+    "confusion_gold_then_predicted": {
+      "consistent -> consistent": 13,
+      "contradicting -> contradicting": 8,
+      "contradicting -> not_enough_evidence": 1,
+      "not_enough_evidence -> contradicting": 1,
+      "not_enough_evidence -> not_enough_evidence": 6
+    },
+    "correct_by_claim_type": {
+      "closing": "3/3",
+      "closing_original": "2/2",
+      "disbursed": "3/3",
+      "indicator": "4/4",
+      "none": "3/3",
+      "pct": "2/2",
+      "rating": "5/5",
+      "task_finish": "2/2",
+      "task_status": "3/5"
+    }
+  },
+  "verification_details": [
+    {
+      "claim_id": "s01-c1",
+      "claim_type": "disbursed",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "23124581:disbursed_m",
+        "value": "17.8"
+      },
+      "reason": "The claim matches reports.csv (23124581:disbursed_m): 17.8."
+    },
+    {
+      "claim_id": "s01-c2",
+      "claim_type": "pct",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "23124581:pct_disbursed",
+        "value": "89.0"
+      },
+      "reason": "The claim states 98.0, but reports.csv (23124581:pct_disbursed) holds 89.0."
+    },
+    {
+      "claim_id": "s01-c3",
+      "claim_type": "closing",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "23124581:rev_closing",
+        "value": "2014-12-31"
+      },
+      "reason": "The claim matches reports.csv (23124581:rev_closing): 2014-12-31."
+    },
+    {
+      "claim_id": "s01-c4",
+      "claim_type": "closing_original",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "23124581:orig_closing",
+        "value": "2011-12-31"
+      },
+      "reason": "The claim matches reports.csv (23124581:orig_closing): 2011-12-31."
+    },
+    {
+      "claim_id": "s01-c5",
+      "claim_type": "indicator",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "23124581|indicator|Percentage of municipal projects that achieve their inteded result target|current",
+        "value": "80.00"
+      },
+      "reason": "The claim was typed none; the closest record, 23124581|indicator|Percentage of municipal projects that achieve their inteded result target|current, is a indicator record: the sentence states 80.0, as facts.csv holds (80.00)."
+    },
+    {
+      "claim_id": "s01-c6",
+      "claim_type": "indicator",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "23124581|indicator|Number of workshops for municipal staff held by MOMA/CVDB to promote municipal finance|current",
+        "value": "3.00"
+      },
+      "reason": "The claim was typed none; the closest record, 23124581|indicator|Number of workshops for municipal staff held by MOMA/CVDB to promote municipal finance|current, is a indicator record: the sentence states 5.0, but facts.csv holds 3.00."
+    },
+    {
+      "claim_id": "s01-c7",
+      "claim_type": "rating",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "23124581:pdo_curr",
+        "value": "Moderately Satisfactory"
+      },
+      "reason": "The claim states Satisfactory, but reports.csv (23124581:pdo_curr) holds Moderately Satisfactory."
+    },
+    {
+      "claim_id": "s01-c8",
+      "claim_type": "rating",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "23124581:risk_curr",
+        "value": "Moderate"
+      },
+      "reason": "The claim matches reports.csv (23124581:risk_curr): Moderate."
+    },
+    {
+      "claim_id": "s01-c9",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record speaks to the claim (best: 23124581|indicator|Percentage of municipal projects that achieve their inteded result target|target, 1 - P(neutral) = 0.00)."
+    },
+    {
+      "claim_id": "s01-c10",
+      "claim_type": "indicator",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record speaks to the claim (best: 23124581|indicator|MOMA adopts new urban planning standards|target, 1 - P(neutral) = 0.00)."
+    },
+    {
+      "claim_id": "s02-c1",
+      "claim_type": "task_status",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DC3:status",
+        "value": "In progress"
+      },
+      "reason": "The claim matches dev_portfolio.csv (DC3:status): In progress."
+    },
+    {
+      "claim_id": "s02-c2",
+      "claim_type": "task_finish",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DC3:planned_finish",
+        "value": "2025-03-05"
+      },
+      "reason": "The claim states 2025-03-15, but dev_portfolio.csv (DC3:planned_finish) holds 2025-03-05."
+    },
+    {
+      "claim_id": "s02-c3",
+      "claim_type": "task_status",
+      "gold": "contradicting",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No value could be read from the claim."
+    },
+    {
+      "claim_id": "s02-c4",
+      "claim_type": "task_status",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DC2:status",
+        "value": "Completed"
+      },
+      "reason": "The claim matches dev_portfolio.csv (DC2:status): Completed."
+    },
+    {
+      "claim_id": "s02-c5",
+      "claim_type": "task_finish",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DC6:planned_finish",
+        "value": "2025-12-29"
+      },
+      "reason": "The claim matches dev_portfolio.csv (DC6:planned_finish): 2025-12-29."
+    },
+    {
+      "claim_id": "s02-c6",
+      "claim_type": "task_status",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DC5:status",
+        "value": "Not started"
+      },
+      "reason": "The claim matches dev_portfolio.csv (DC5:status): Not started."
+    },
+    {
+      "claim_id": "s02-c7",
+      "claim_type": "pct",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34452483:pct_disbursed",
+        "value": "0.25"
+      },
+      "reason": "The claim matches reports.csv (34452483:pct_disbursed): 0.25."
+    },
+    {
+      "claim_id": "s02-c8",
+      "claim_type": "disbursed",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34452483:disbursed_m",
+        "value": "1.0"
+      },
+      "reason": "The claim states 10.0, but reports.csv (34452483:disbursed_m) holds 1.0."
+    },
+    {
+      "claim_id": "s02-c9",
+      "claim_type": "closing",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34452483:rev_closing",
+        "value": "2029-09-28"
+      },
+      "reason": "The claim matches reports.csv (34452483:rev_closing): 2029-09-28."
+    },
+    {
+      "claim_id": "s02-c10",
+      "claim_type": "rating",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34452483:ip_curr",
+        "value": "Moderately Satisfactory"
+      },
+      "reason": "The claim states Moderately Unsatisfactory, but reports.csv (34452483:ip_curr) holds Moderately Satisfactory."
+    },
+    {
+      "claim_id": "s02-c11",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record speaks to the claim (best: DC6:status, 1 - P(neutral) = 0.00)."
+    },
+    {
+      "claim_id": "s02-c12",
+      "claim_type": "task_status",
+      "gold": "not_enough_evidence",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DC3:status",
+        "value": "In progress"
+      },
+      "reason": "The claim states Completed, but dev_portfolio.csv (DC3:status) holds In progress."
+    },
+    {
+      "claim_id": "s03-c1",
+      "claim_type": "disbursed",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "15623516:disbursed_m",
+        "value": "2.1"
+      },
+      "reason": "The claim matches reports.csv (15623516:disbursed_m): 2.1."
+    },
+    {
+      "claim_id": "s03-c2",
+      "claim_type": "closing",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "15623516:rev_closing",
+        "value": "2011-12-31"
+      },
+      "reason": "The claim states 2011-08-31, but reports.csv (15623516:rev_closing) holds 2011-12-31."
+    },
+    {
+      "claim_id": "s03-c3",
+      "claim_type": "closing_original",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "15623516:orig_closing",
+        "value": "2007-01-29"
+      },
+      "reason": "The claim states 2008-01-29, but reports.csv (15623516:orig_closing) holds 2007-01-29."
+    },
+    {
+      "claim_id": "s03-c4",
+      "claim_type": "rating",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "15623516:ip_curr",
+        "value": "Satisfactory"
+      },
+      "reason": "The claim matches reports.csv (15623516:ip_curr): Satisfactory."
+    },
+    {
+      "claim_id": "s03-c5",
+      "claim_type": "rating",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record speaks to the claim (best: 15623516:ip_curr, 1 - P(neutral) = 0.00)."
+    },
+    {
+      "claim_id": "s03-c6",
+      "claim_type": "indicator",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "s03-c7",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    }
+  ]
+}

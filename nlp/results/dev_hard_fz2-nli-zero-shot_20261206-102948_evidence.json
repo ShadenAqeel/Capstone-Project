@@ -1,0 +1,53 @@
+{
+  "what": "dev_hard_fz2-nli-zero-shot_20261206-102948: evidence row chosen equals the gold evidence_ref",
+  "by_type": {
+    "action_owner": "4/4",
+    "action_status": "2/4",
+    "closing": "8/10",
+    "closing_original": "7/10",
+    "disbursed": "8/10",
+    "indicator": "5/10",
+    "pct": "10/10",
+    "rating": "8/10",
+    "task_finish": "0/5",
+    "task_status": "3/6"
+  },
+  "total": "55/79",
+  "right_label_wrong_row": [
+    {
+      "claim_id": "d03-c5",
+      "gold_ref": "27250899:ip_curr",
+      "used_ref": "27250899:pdo_curr"
+    },
+    {
+      "claim_id": "d08-c2",
+      "gold_ref": "DA5:planned_finish",
+      "used_ref": "DA2:planned_finish"
+    },
+    {
+      "claim_id": "d10-c1",
+      "gold_ref": "DC2:planned_finish",
+      "used_ref": "DC5:planned_finish"
+    },
+    {
+      "claim_id": "d14-c4",
+      "gold_ref": "DD5:planned_finish",
+      "used_ref": "DD3:planned_finish"
+    },
+    {
+      "claim_id": "d15-c3",
+      "gold_ref": "34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|status",
+      "used_ref": "34448527|action_plan|Conduct Strategic Environmental and Social Assessment of National Tourism Strategy based on agreed TOR, including consultations|status"
+    },
+    {
+      "claim_id": "d18-c3",
+      "gold_ref": "30518091|indicator|Designed       MRV system piloted in selected sectors|target",
+      "used_ref": "30518091|indicator|Capacity-building      program for MRV system users in sectors and government implemented|current"
+    },
+    {
+      "claim_id": "d19-c1",
+      "gold_ref": "34448527|action_plan|PPP Unit should have dedicated E&S resources|status",
+      "used_ref": "34448527|action_plan|Conduct Strategic Environmental and Social Assessment of National Tourism Strategy based on agreed TOR, including consultations|status"
+    }
+  ]
+}

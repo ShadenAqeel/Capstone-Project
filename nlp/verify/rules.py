@@ -11,11 +11,13 @@ tables as an optional parameter.
    use the words of exactly one rating kind, an indicator claim those of the target or the current value
    (nlp/config/verification.yaml).
 2. Compare. A number is consistent when it equals the record rounded to the precision the claim writes
-   (45 against 45.27 is consistent, 60 is not). Dates must be equal. Ratings, statuses and owners are compared
+   (45 against 45.27 is consistent, 60 is not; "12 ألف" is written to the thousand, so 12345 is consistent with it).
+   Dates must be equal. Ratings, statuses and owners are compared
    in the record's English form, Arabic wordings mapped through nlp/config/terms.yaml.
 3. No record of that kind for that project, no project, no readable value, or a claim of type none:
    not_enough_evidence. Missing evidence is never contradicting.
 """
+import math
 from collections import defaultdict
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
@@ -29,7 +31,7 @@ from nlp import data
 from nlp.extract.common import QUOTED, find_term, search_form, without_quotes
 from nlp.schema import CLAIM_TYPES
 from nlp.settings import config_path, load_yaml, settings
-from nlp.textnorm import numbers_written
+from nlp.textnorm import counts_written, numbers_written
 
 REPORT_FIELDS = {"disbursed": "disbursed_m", "pct": "pct_disbursed", "closing": "rev_closing",
                  "closing_original": "orig_closing"}
@@ -124,8 +126,12 @@ def match_item(sentence: str, names: list[list[str]]) -> int | None:
 # ---------------------------------------------------------------- comparing
 
 def written_decimals(claim: dict) -> int:
-    """How many decimals the claim writes for its value: from the sentence when the number is there, else from the value."""
+    """How many decimals the claim writes for its value: from the sentence when the number is there, else from the value.
+    A count with a scale word is written to that scale: "12 الف" gives -3 (thousands), "2.5 مليون" gives -5."""
     value = float(claim["value"])
+    for text, scale in counts_written(without_quotes(claim["claim"])):
+        if round(float(text) * scale, 6) == value:
+            return (len(text.split(".")[1]) if "." in text else 0) - round(math.log10(scale))
     for text in numbers_written(without_quotes(claim["claim"])):
         if float(text) == value:
             return len(text.split(".")[1]) if "." in text else 0

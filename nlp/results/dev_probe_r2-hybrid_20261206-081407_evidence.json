@@ -1,0 +1,17 @@
+{
+  "what": "dev_probe_r2-hybrid_20261206-081407: evidence row chosen equals the gold evidence_ref",
+  "by_type": {
+    "action_owner": "1/2",
+    "action_status": "1/2",
+    "closing": "2/2",
+    "closing_original": "2/2",
+    "disbursed": "3/3",
+    "indicator": "3/4",
+    "pct": "2/2",
+    "rating": "5/5",
+    "task_finish": "2/2",
+    "task_status": "2/2"
+  },
+  "total": "23/26",
+  "right_label_wrong_row": []
+}

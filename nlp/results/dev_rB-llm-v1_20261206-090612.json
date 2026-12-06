@@ -1,0 +1,164 @@
+{
+  "label": "rB-llm-v1",
+  "set": "dev",
+  "time_utc": "2026-12-06T09:05:17+00:00",
+  "repo": {
+    "commit": "b68f6f1",
+    "dirty": false,
+    "final_tag": null
+  },
+  "n_claims": 100,
+  "extractor": "nlp.extract.llm_v1:extract",
+  "verifier": "nlp.api:verify",
+  "mode": "gold",
+  "extraction": {
+    "n_gold": 100,
+    "n_predicted": 100,
+    "matched": 100,
+    "spurious": 0,
+    "missed": 0,
+    "detection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "field_accuracy": {
+      "type": 1.0,
+      "value": 1.0,
+      "project": 1.0
+    },
+    "field_end_to_end": {
+      "type": 1.0,
+      "value": 1.0,
+      "project": 1.0
+    },
+    "all_fields_correct": {
+      "matched": 1.0,
+      "end_to_end": 1.0
+    },
+    "reports": 20,
+    "predicted_not_in_text": 0
+  },
+  "extraction_details": [
+    {
+      "report_file": "reports/d01.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d02.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d03.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d04.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d05.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d06.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d07.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d08.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d09.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d10.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d11.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d12.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d13.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d14.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d15.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d16.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d17.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d18.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d19.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d20.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    }
+  ]
+}

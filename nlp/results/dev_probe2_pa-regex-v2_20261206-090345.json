@@ -1,0 +1,404 @@
+{
+  "label": "pa-regex-v2",
+  "set": "dev_probe2",
+  "time_utc": "2026-12-06T09:03:45+00:00",
+  "repo": {
+    "commit": "8cad5e9",
+    "dirty": false,
+    "final_tag": null
+  },
+  "n_claims": 42,
+  "extractor": "nlp.extract.regex_v1:extract",
+  "verifier": "nlp.api:verify",
+  "mode": "gold",
+  "extraction": {
+    "n_gold": 42,
+    "n_predicted": 46,
+    "matched": 42,
+    "spurious": 4,
+    "missed": 0,
+    "detection": {
+      "precision": 0.913,
+      "recall": 1.0,
+      "f1": 0.9545
+    },
+    "field_accuracy": {
+      "type": 0.3571,
+      "value": 0.3571,
+      "project": 1.0
+    },
+    "field_end_to_end": {
+      "type": 0.3571,
+      "value": 0.3571,
+      "project": 1.0
+    },
+    "all_fields_correct": {
+      "matched": 0.3571,
+      "end_to_end": 0.3571
+    },
+    "reports": 4,
+    "predicted_not_in_text": 0
+  },
+  "extraction_details": [
+    {
+      "report_file": "reports/q01.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "q01-c3",
+          "predicted": {
+            "claim": "أُغلق المشروع في الحادي والثلاثين من مارس ٢٠١٦ بعد تمديده عامين.",
+            "project": "P073977",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "closing",
+          "gold_value": "2016-03-31"
+        },
+        {
+          "claim_id": "q01-c4",
+          "predicted": {
+            "claim": "تلقّى عشرة آلاف مزارع تدريبًا على أساليب الري وترشيد المياه والصرف.",
+            "project": "P073977",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "10000"
+        },
+        {
+          "claim_id": "q01-c5",
+          "predicted": {
+            "claim": "اكتمل تطوير المراوي في مساحة ٢٨ ألف فدان.",
+            "project": "P073977",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "28000"
+        },
+        {
+          "claim_id": "q01-c6",
+          "predicted": {
+            "claim": "المستهدف أن يصل تطوير المساقي إلى ٨٥ ألف فدان.",
+            "project": "P073977",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "85000"
+        },
+        {
+          "claim_id": "q01-c7",
+          "predicted": {
+            "claim": "أُنشئت حتى الآن ٣٨٠ رابطة لمستخدمي المياه على المستوى الثانوي.",
+            "project": "P073977",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "380"
+        },
+        {
+          "claim_id": "q01-c11",
+          "predicted": {
+            "claim": "وُزّعت ٥٠٠ مضخة تعمل بالطاقة الشمسية على الجمعيات.",
+            "project": "P073977",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "500"
+        },
+        {
+          "claim_id": "q01-c8",
+          "predicted": {
+            "claim": "تقدُّم المشروع نحو هدفه الإنمائي مُرضٍ إلى حد ما.",
+            "project": "P073977",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "Moderately Satisfactory"
+        },
+        {
+          "claim_id": "q01-c9",
+          "predicted": {
+            "claim": "تُعدّ المخاطر الكلية على المشروع كبيرة.",
+            "project": "P073977",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "Substantial"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/q02.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "q02-c2",
+          "predicted": {
+            "claim": "بلغت السحوبات ٢٠٥ ملايين دولار.",
+            "project": "P125483",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "disbursed",
+          "gold_value": "205"
+        },
+        {
+          "claim_id": "q02-c5",
+          "predicted": {
+            "claim": "تشكّل الأدوية الجنيسة حاليًا ٦٥٪ من مشتريات وزارة الصحة من الأدوية.",
+            "project": "P125483",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "65"
+        },
+        {
+          "claim_id": "q02-c6",
+          "predicted": {
+            "claim": "يحتاج المستثمر اليوم إلى ٢١ يومًا للحصول على التراخيص اللازمة لبدء نشاطه التجاري.",
+            "project": "P125483",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "21"
+        },
+        {
+          "claim_id": "q02-c9",
+          "predicted": {
+            "claim": "مستوى المخاطر الإجمالي متوسط.",
+            "project": "P125483",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "Moderate"
+        },
+        {
+          "claim_id": "q02-c11",
+          "predicted": {
+            "claim": "اكتمل إعداد وثائق العطاء الخاصة بنظام الأرشفة.",
+            "project": "P125483",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Completed"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/q03.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "q03-c9",
+          "predicted": {
+            "claim": "ينتهي المشروع في ٣١ دجنبر ٢٠٢٦.",
+            "project": "P172809",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "closing",
+          "gold_value": "2026-12-31"
+        },
+        {
+          "claim_id": "q03-c10",
+          "predicted": {
+            "claim": "التقدم نحو الهدف الإنمائي للمشروع مُرضٍ.",
+            "project": "P172809",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "Satisfactory"
+        },
+        {
+          "claim_id": "q03-c1",
+          "predicted": {
+            "claim": "عملية انتقاء مكتب الاستشارات الذي سيشرف على الأشغال لم تنتهِ بعد وهي متواصلة.",
+            "project": "P172809",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "In progress"
+        },
+        {
+          "claim_id": "q03-c2",
+          "predicted": {
+            "claim": "ويُرتقب أن يُحسم اختيار الاستشاري المشرف في ١٥ أبريل ٢٠٢٥.",
+            "project": "P172809",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_finish",
+          "gold_value": "2025-04-15"
+        },
+        {
+          "claim_id": "q03-c4",
+          "predicted": {
+            "claim": "ما زال إعداد ملفات طلب العروض قيد الإنجاز.",
+            "project": "P172809",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "In progress"
+        },
+        {
+          "claim_id": "q03-c3",
+          "predicted": {
+            "claim": "حُدد يوم ٢٨ شتنبر ٢٠٢٥ موعدًا لإسناد صفقة الأشغال الرئيسية.",
+            "project": "P172809",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_finish",
+          "gold_value": "2025-09-28"
+        },
+        {
+          "claim_id": "q03-c5",
+          "predicted": {
+            "claim": "لم يُشرع بعدُ في تركيب منظومة التتبع.",
+            "project": "P172809",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Not started"
+        },
+        {
+          "claim_id": "q03-c6",
+          "predicted": {
+            "claim": "تنتهي الدورات التكوينية لفائدة الأطر المنفذة يوم ٣ يونيو ٢٠٢٦.",
+            "project": "P172809",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_finish",
+          "gold_value": "2026-06-03"
+        },
+        {
+          "claim_id": "q03-c11",
+          "predicted": {
+            "claim": "اكتملت حملة التواصل مع الأسر المستفيدة.",
+            "project": "P172809",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Completed"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/q04.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "q04-c1",
+          "predicted": {
+            "claim": "نشر سجلات شكاوى المشتريات عبر منصة الشراء الإلكتروني لا يزال قيد التنفيذ.",
+            "project": "P175662",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_status",
+          "gold_value": "In Progress"
+        },
+        {
+          "claim_id": "q04-c2",
+          "predicted": {
+            "claim": "استكملت وحدة إدارة البرنامج تعيين مدير متفرغ ومختصين بيئي واجتماعي ومختص متابعة وتقييم.",
+            "project": "P175662",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_status",
+          "gold_value": "Completed"
+        },
+        {
+          "claim_id": "q04-c5",
+          "predicted": {
+            "claim": "أصبح لدى وحدة الشراكة بين القطاعين العام والخاص كادر مخصص للشؤون البيئية والاجتماعية.",
+            "project": "P175662",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_status",
+          "gold_value": "Completed"
+        },
+        {
+          "claim_id": "q04-c3",
+          "predicted": {
+            "claim": "إعداد التقييم البيئي والاجتماعي الاستراتيجي لاستراتيجية السياحة من مسؤولية MoTA.",
+            "project": "P175662",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_owner",
+          "gold_value": "MoTA"
+        },
+        {
+          "claim_id": "q04-c4",
+          "predicted": {
+            "claim": "رفع التقارير نصف السنوية عن مصفوفة الإصلاح إلى مجلس الوزراء مهمة موكلة إلى MOPIC.",
+            "project": "P175662",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_owner",
+          "gold_value": "MOPIC"
+        }
+      ]
+    }
+  ]
+}

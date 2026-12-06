@@ -1,0 +1,1109 @@
+{
+  "what": "development tables at the freeze: labels fz2-*",
+  "sets": {
+    "dev_hard": {
+      "extraction": {
+        "llm-v1": {
+          "file": "dev_hard_fz2-llm-v1_20261206-102943.json",
+          "commit": "bbc6398",
+          "dirty": false,
+          "precision": 1.0,
+          "recall": 1.0,
+          "matched": "108/108",
+          "predicted": 108,
+          "type": "107/108",
+          "value": "104/108",
+          "all_fields": 0.963,
+          "part_b_type_and_value": "51/53"
+        },
+        "regex-v2": {
+          "file": "dev_hard_fz2-regex-v2_20261206-102944.json",
+          "commit": "bbc6398",
+          "dirty": false,
+          "precision": 0.8438,
+          "recall": 1.0,
+          "matched": "108/108",
+          "predicted": 128,
+          "type": "70/108",
+          "value": "70/108",
+          "all_fields": 0.6481,
+          "part_b_type_and_value": "39/53"
+        }
+      },
+      "verification": {
+        "rules-tfidf (baseline)": {
+          "labeled": {
+            "file": "dev_hard_fz2-rules-tfidf-v4_20261206-102945.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "76/108",
+            "accuracy": 0.7037,
+            "macro_f1": 0.7121,
+            "recall_contradicting": 0.6,
+            "by_type": {
+              "action_owner": "0/4",
+              "action_status": "2/6",
+              "closing": "10/10",
+              "closing_original": "10/10",
+              "disbursed": "10/10",
+              "indicator": "5/15",
+              "none": "19/19",
+              "pct": "10/10",
+              "rating": "6/10",
+              "task_finish": "1/6",
+              "task_status": "3/8"
+            },
+            "part_b": {
+              "n": 53,
+              "accuracy": 0.6981,
+              "macro_f1": 0.7055,
+              "recall_contradicting": 0.65,
+              "by_type": {
+                "action_owner": "0/4",
+                "action_status": "1/5",
+                "closing": "5/5",
+                "closing_original": "5/5",
+                "disbursed": "5/5",
+                "indicator": "1/4",
+                "none": "10/10",
+                "pct": "5/5",
+                "rating": "3/5",
+                "task_finish": "0/2",
+                "task_status": "2/3"
+              }
+            }
+          },
+          "end_to_end_llm_v1": {
+            "file": "dev_hard_fz2-system-llm-rules-tfidf-v4_20261206-102947.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "75/108",
+            "accuracy": 0.6944,
+            "macro_f1": 0.7032,
+            "recall_contradicting": 0.575,
+            "by_type": {
+              "action_owner": "0/4",
+              "action_status": "2/6",
+              "closing": "10/10",
+              "closing_original": "10/10",
+              "disbursed": "10/10",
+              "indicator": "5/15",
+              "none": "19/19",
+              "pct": "10/10",
+              "rating": "5/10",
+              "task_finish": "1/6",
+              "task_status": "3/8"
+            },
+            "part_b": {
+              "n": 53,
+              "accuracy": 0.6981,
+              "macro_f1": 0.7055,
+              "recall_contradicting": 0.65,
+              "by_type": {
+                "action_owner": "0/4",
+                "action_status": "1/5",
+                "closing": "5/5",
+                "closing_original": "5/5",
+                "disbursed": "5/5",
+                "indicator": "1/4",
+                "none": "10/10",
+                "pct": "5/5",
+                "rating": "3/5",
+                "task_finish": "0/2",
+                "task_status": "2/3"
+              }
+            }
+          },
+          "end_to_end_regex_v2": {
+            "file": "dev_hard_fz2-system-regex-rules-tfidf-v4_20261206-102959.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "66/108",
+            "accuracy": 0.6111,
+            "macro_f1": 0.6162,
+            "recall_contradicting": 0.5,
+            "by_type": {
+              "action_owner": "0/4",
+              "action_status": "2/6",
+              "closing": "8/10",
+              "closing_original": "8/10",
+              "disbursed": "9/10",
+              "indicator": "5/15",
+              "none": "19/19",
+              "pct": "10/10",
+              "rating": "2/10",
+              "task_finish": "1/6",
+              "task_status": "2/8"
+            },
+            "part_b": {
+              "n": 53,
+              "accuracy": 0.5849,
+              "macro_f1": 0.5899,
+              "recall_contradicting": 0.5,
+              "by_type": {
+                "action_owner": "0/4",
+                "action_status": "1/5",
+                "closing": "4/5",
+                "closing_original": "3/5",
+                "disbursed": "4/5",
+                "indicator": "1/4",
+                "none": "10/10",
+                "pct": "5/5",
+                "rating": "2/5",
+                "task_finish": "0/2",
+                "task_status": "1/3"
+              }
+            }
+          }
+        },
+        "nli-zero-shot": {
+          "labeled": {
+            "file": "dev_hard_fz2-nli-zero-shot_20261206-102948.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "76/108",
+            "accuracy": 0.7037,
+            "macro_f1": 0.7021,
+            "recall_contradicting": 0.825,
+            "by_type": {
+              "action_owner": "4/4",
+              "action_status": "5/6",
+              "closing": "8/10",
+              "closing_original": "7/10",
+              "disbursed": "6/10",
+              "indicator": "7/15",
+              "none": "19/19",
+              "pct": "10/10",
+              "rating": "3/10",
+              "task_finish": "3/6",
+              "task_status": "4/8"
+            },
+            "part_b": {
+              "n": 53,
+              "accuracy": 0.7736,
+              "macro_f1": 0.7718,
+              "recall_contradicting": 0.85,
+              "by_type": {
+                "action_owner": "4/4",
+                "action_status": "4/5",
+                "closing": "4/5",
+                "closing_original": "3/5",
+                "disbursed": "3/5",
+                "indicator": "4/4",
+                "none": "10/10",
+                "pct": "5/5",
+                "rating": "0/5",
+                "task_finish": "1/2",
+                "task_status": "3/3"
+              }
+            }
+          },
+          "end_to_end_llm_v1": {
+            "file": "dev_hard_fz2-system-llm-nli-zero-shot_20261206-102950.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "76/108",
+            "accuracy": 0.7037,
+            "macro_f1": 0.7021,
+            "recall_contradicting": 0.825,
+            "by_type": {
+              "action_owner": "4/4",
+              "action_status": "5/6",
+              "closing": "8/10",
+              "closing_original": "7/10",
+              "disbursed": "6/10",
+              "indicator": "7/15",
+              "none": "19/19",
+              "pct": "10/10",
+              "rating": "3/10",
+              "task_finish": "3/6",
+              "task_status": "4/8"
+            },
+            "part_b": {
+              "n": 53,
+              "accuracy": 0.7736,
+              "macro_f1": 0.7718,
+              "recall_contradicting": 0.85,
+              "by_type": {
+                "action_owner": "4/4",
+                "action_status": "4/5",
+                "closing": "4/5",
+                "closing_original": "3/5",
+                "disbursed": "3/5",
+                "indicator": "4/4",
+                "none": "10/10",
+                "pct": "5/5",
+                "rating": "0/5",
+                "task_finish": "1/2",
+                "task_status": "3/3"
+              }
+            }
+          }
+        },
+        "nli-finetuned": {
+          "labeled": {
+            "file": "dev_hard_fz2-nli-finetuned_20261206-102952.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "104/108",
+            "accuracy": 0.963,
+            "macro_f1": 0.9646,
+            "recall_contradicting": 0.925,
+            "by_type": {
+              "action_owner": "4/4",
+              "action_status": "6/6",
+              "closing": "10/10",
+              "closing_original": "10/10",
+              "disbursed": "10/10",
+              "indicator": "12/15",
+              "none": "19/19",
+              "pct": "10/10",
+              "rating": "10/10",
+              "task_finish": "5/6",
+              "task_status": "8/8"
+            },
+            "part_b": {
+              "n": 53,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "recall_contradicting": 1.0,
+              "by_type": {
+                "action_owner": "4/4",
+                "action_status": "5/5",
+                "closing": "5/5",
+                "closing_original": "5/5",
+                "disbursed": "5/5",
+                "indicator": "4/4",
+                "none": "10/10",
+                "pct": "5/5",
+                "rating": "5/5",
+                "task_finish": "2/2",
+                "task_status": "3/3"
+              }
+            }
+          },
+          "end_to_end_llm_v1": {
+            "file": "dev_hard_fz2-system-llm-nli-finetuned_20261206-102954.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "104/108",
+            "accuracy": 0.963,
+            "macro_f1": 0.9646,
+            "recall_contradicting": 0.925,
+            "by_type": {
+              "action_owner": "4/4",
+              "action_status": "6/6",
+              "closing": "10/10",
+              "closing_original": "10/10",
+              "disbursed": "10/10",
+              "indicator": "12/15",
+              "none": "19/19",
+              "pct": "10/10",
+              "rating": "10/10",
+              "task_finish": "5/6",
+              "task_status": "8/8"
+            },
+            "part_b": {
+              "n": 53,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "recall_contradicting": 1.0,
+              "by_type": {
+                "action_owner": "4/4",
+                "action_status": "5/5",
+                "closing": "5/5",
+                "closing_original": "5/5",
+                "disbursed": "5/5",
+                "indicator": "4/4",
+                "none": "10/10",
+                "pct": "5/5",
+                "rating": "5/5",
+                "task_finish": "2/2",
+                "task_status": "3/3"
+              }
+            }
+          }
+        },
+        "hybrid (delivered)": {
+          "labeled": {
+            "file": "dev_hard_fz2-hybrid_20261206-102956.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "106/108",
+            "accuracy": 0.9815,
+            "macro_f1": 0.9817,
+            "recall_contradicting": 0.975,
+            "by_type": {
+              "action_owner": "4/4",
+              "action_status": "6/6",
+              "closing": "10/10",
+              "closing_original": "10/10",
+              "disbursed": "10/10",
+              "indicator": "14/15",
+              "none": "19/19",
+              "pct": "10/10",
+              "rating": "10/10",
+              "task_finish": "5/6",
+              "task_status": "8/8"
+            },
+            "part_b": {
+              "n": 53,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "recall_contradicting": 1.0,
+              "by_type": {
+                "action_owner": "4/4",
+                "action_status": "5/5",
+                "closing": "5/5",
+                "closing_original": "5/5",
+                "disbursed": "5/5",
+                "indicator": "4/4",
+                "none": "10/10",
+                "pct": "5/5",
+                "rating": "5/5",
+                "task_finish": "2/2",
+                "task_status": "3/3"
+              }
+            }
+          },
+          "end_to_end_llm_v1": {
+            "file": "dev_hard_fz2-system-llm-hybrid_20261206-102958.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "103/108",
+            "accuracy": 0.9537,
+            "macro_f1": 0.9526,
+            "recall_contradicting": 0.925,
+            "by_type": {
+              "action_owner": "4/4",
+              "action_status": "6/6",
+              "closing": "10/10",
+              "closing_original": "10/10",
+              "disbursed": "10/10",
+              "indicator": "14/15",
+              "none": "19/19",
+              "pct": "10/10",
+              "rating": "9/10",
+              "task_finish": "5/6",
+              "task_status": "6/8"
+            },
+            "part_b": {
+              "n": 53,
+              "accuracy": 0.9811,
+              "macro_f1": 0.9791,
+              "recall_contradicting": 1.0,
+              "by_type": {
+                "action_owner": "4/4",
+                "action_status": "5/5",
+                "closing": "5/5",
+                "closing_original": "5/5",
+                "disbursed": "5/5",
+                "indicator": "4/4",
+                "none": "10/10",
+                "pct": "5/5",
+                "rating": "5/5",
+                "task_finish": "2/2",
+                "task_status": "2/3"
+              }
+            }
+          }
+        }
+      }
+    },
+    "dev_probe": {
+      "extraction": {
+        "llm-v1": {
+          "file": "dev_probe_fz2-llm-v1_20261206-103000.json",
+          "commit": "bbc6398",
+          "dirty": false,
+          "precision": 1.0,
+          "recall": 1.0,
+          "matched": "32/32",
+          "predicted": 32,
+          "type": "30/32",
+          "value": "30/32",
+          "all_fields": 0.9375
+        },
+        "regex-v2": {
+          "file": "dev_probe_fz2-regex-v2_20261206-103000.json",
+          "commit": "bbc6398",
+          "dirty": false,
+          "precision": 0.9143,
+          "recall": 1.0,
+          "matched": "32/32",
+          "predicted": 35,
+          "type": "12/32",
+          "value": "12/32",
+          "all_fields": 0.375
+        }
+      },
+      "verification": {
+        "rules-tfidf (baseline)": {
+          "labeled": {
+            "file": "dev_probe_fz2-rules-tfidf-v4_20261206-103001.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "20/32",
+            "accuracy": 0.625,
+            "macro_f1": 0.6313,
+            "recall_contradicting": 0.5,
+            "by_type": {
+              "action_owner": "0/2",
+              "action_status": "1/3",
+              "closing": "2/2",
+              "closing_original": "2/2",
+              "disbursed": "3/3",
+              "indicator": "2/6",
+              "none": "2/2",
+              "pct": "2/2",
+              "rating": "5/5",
+              "task_finish": "0/2",
+              "task_status": "1/3"
+            }
+          },
+          "end_to_end_llm_v1": {
+            "file": "dev_probe_fz2-system-llm-rules-tfidf-v4_20261206-103003.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "20/32",
+            "accuracy": 0.625,
+            "macro_f1": 0.6313,
+            "recall_contradicting": 0.5,
+            "by_type": {
+              "action_owner": "0/2",
+              "action_status": "1/3",
+              "closing": "2/2",
+              "closing_original": "2/2",
+              "disbursed": "3/3",
+              "indicator": "2/6",
+              "none": "2/2",
+              "pct": "2/2",
+              "rating": "5/5",
+              "task_finish": "0/2",
+              "task_status": "1/3"
+            }
+          },
+          "end_to_end_regex_v2": {
+            "file": "dev_probe_fz2-system-regex-rules-tfidf-v4_20261206-103015.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "16/32",
+            "accuracy": 0.5,
+            "macro_f1": 0.5095,
+            "recall_contradicting": 0.3333,
+            "by_type": {
+              "action_owner": "0/2",
+              "action_status": "1/3",
+              "closing": "2/2",
+              "closing_original": "1/2",
+              "disbursed": "2/3",
+              "indicator": "2/6",
+              "none": "2/2",
+              "pct": "2/2",
+              "rating": "2/5",
+              "task_finish": "1/2",
+              "task_status": "1/3"
+            }
+          }
+        },
+        "nli-zero-shot": {
+          "labeled": {
+            "file": "dev_probe_fz2-nli-zero-shot_20261206-103004.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "19/32",
+            "accuracy": 0.5938,
+            "macro_f1": 0.5963,
+            "recall_contradicting": 0.6667,
+            "by_type": {
+              "action_owner": "1/2",
+              "action_status": "2/3",
+              "closing": "1/2",
+              "closing_original": "1/2",
+              "disbursed": "2/3",
+              "indicator": "4/6",
+              "none": "2/2",
+              "pct": "2/2",
+              "rating": "2/5",
+              "task_finish": "1/2",
+              "task_status": "1/3"
+            }
+          },
+          "end_to_end_llm_v1": {
+            "file": "dev_probe_fz2-system-llm-nli-zero-shot_20261206-103006.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "18/32",
+            "accuracy": 0.5625,
+            "macro_f1": 0.5623,
+            "recall_contradicting": 0.5833,
+            "by_type": {
+              "action_owner": "1/2",
+              "action_status": "1/3",
+              "closing": "1/2",
+              "closing_original": "1/2",
+              "disbursed": "2/3",
+              "indicator": "4/6",
+              "none": "2/2",
+              "pct": "2/2",
+              "rating": "2/5",
+              "task_finish": "1/2",
+              "task_status": "1/3"
+            }
+          }
+        },
+        "nli-finetuned": {
+          "labeled": {
+            "file": "dev_probe_fz2-nli-finetuned_20261206-103008.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "24/32",
+            "accuracy": 0.75,
+            "macro_f1": 0.7488,
+            "recall_contradicting": 0.6667,
+            "by_type": {
+              "action_owner": "1/2",
+              "action_status": "2/3",
+              "closing": "1/2",
+              "closing_original": "2/2",
+              "disbursed": "2/3",
+              "indicator": "5/6",
+              "none": "2/2",
+              "pct": "1/2",
+              "rating": "3/5",
+              "task_finish": "2/2",
+              "task_status": "3/3"
+            }
+          },
+          "end_to_end_llm_v1": {
+            "file": "dev_probe_fz2-system-llm-nli-finetuned_20261206-103010.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "23/32",
+            "accuracy": 0.7188,
+            "macro_f1": 0.7139,
+            "recall_contradicting": 0.5833,
+            "by_type": {
+              "action_owner": "1/2",
+              "action_status": "1/3",
+              "closing": "1/2",
+              "closing_original": "2/2",
+              "disbursed": "2/3",
+              "indicator": "5/6",
+              "none": "2/2",
+              "pct": "1/2",
+              "rating": "3/5",
+              "task_finish": "2/2",
+              "task_status": "3/3"
+            }
+          }
+        },
+        "hybrid (delivered)": {
+          "labeled": {
+            "file": "dev_probe_fz2-hybrid_20261206-103012.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "29/32",
+            "accuracy": 0.9062,
+            "macro_f1": 0.8907,
+            "recall_contradicting": 0.8333,
+            "by_type": {
+              "action_owner": "1/2",
+              "action_status": "2/3",
+              "closing": "2/2",
+              "closing_original": "2/2",
+              "disbursed": "3/3",
+              "indicator": "5/6",
+              "none": "2/2",
+              "pct": "2/2",
+              "rating": "5/5",
+              "task_finish": "2/2",
+              "task_status": "3/3"
+            }
+          },
+          "end_to_end_llm_v1": {
+            "file": "dev_probe_fz2-system-llm-hybrid_20261206-103014.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "29/32",
+            "accuracy": 0.9062,
+            "macro_f1": 0.8907,
+            "recall_contradicting": 0.8333,
+            "by_type": {
+              "action_owner": "1/2",
+              "action_status": "2/3",
+              "closing": "2/2",
+              "closing_original": "2/2",
+              "disbursed": "3/3",
+              "indicator": "5/6",
+              "none": "2/2",
+              "pct": "2/2",
+              "rating": "5/5",
+              "task_finish": "2/2",
+              "task_status": "3/3"
+            }
+          }
+        }
+      }
+    },
+    "dev_probe2": {
+      "extraction": {
+        "llm-v1": {
+          "file": "dev_probe2_fz2-llm-v1_20261206-103016.json",
+          "commit": "bbc6398",
+          "dirty": false,
+          "precision": 1.0,
+          "recall": 1.0,
+          "matched": "42/42",
+          "predicted": 42,
+          "type": "34/42",
+          "value": "34/42",
+          "all_fields": 0.8095
+        },
+        "regex-v2": {
+          "file": "dev_probe2_fz2-regex-v2_20261206-103016.json",
+          "commit": "bbc6398",
+          "dirty": false,
+          "precision": 0.913,
+          "recall": 1.0,
+          "matched": "42/42",
+          "predicted": 46,
+          "type": "15/42",
+          "value": "15/42",
+          "all_fields": 0.3571
+        }
+      },
+      "verification": {
+        "rules-tfidf (baseline)": {
+          "labeled": {
+            "file": "dev_probe2_fz2-rules-tfidf-v4_20261206-103017.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "24/42",
+            "accuracy": 0.5714,
+            "macro_f1": 0.5802,
+            "recall_contradicting": 0.4667,
+            "by_type": {
+              "action_owner": "0/2",
+              "action_status": "1/4",
+              "closing": "3/3",
+              "closing_original": "2/2",
+              "disbursed": "3/3",
+              "indicator": "1/8",
+              "none": "3/3",
+              "pct": "3/3",
+              "rating": "5/6",
+              "task_finish": "1/3",
+              "task_status": "2/5"
+            }
+          },
+          "end_to_end_llm_v1": {
+            "file": "dev_probe2_fz2-system-llm-rules-tfidf-v4_20261206-103019.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "24/42",
+            "accuracy": 0.5714,
+            "macro_f1": 0.5802,
+            "recall_contradicting": 0.4667,
+            "by_type": {
+              "action_owner": "0/2",
+              "action_status": "1/4",
+              "closing": "3/3",
+              "closing_original": "2/2",
+              "disbursed": "3/3",
+              "indicator": "1/8",
+              "none": "3/3",
+              "pct": "3/3",
+              "rating": "5/6",
+              "task_finish": "1/3",
+              "task_status": "2/5"
+            }
+          },
+          "end_to_end_regex_v2": {
+            "file": "dev_probe2_fz2-system-regex-rules-tfidf-v4_20261206-103032.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "17/42",
+            "accuracy": 0.4048,
+            "macro_f1": 0.4139,
+            "recall_contradicting": 0.2667,
+            "by_type": {
+              "action_owner": "0/2",
+              "action_status": "1/4",
+              "closing": "1/3",
+              "closing_original": "2/2",
+              "disbursed": "2/3",
+              "indicator": "1/8",
+              "none": "3/3",
+              "pct": "3/3",
+              "rating": "2/6",
+              "task_finish": "0/3",
+              "task_status": "2/5"
+            }
+          }
+        },
+        "nli-zero-shot": {
+          "labeled": {
+            "file": "dev_probe2_fz2-nli-zero-shot_20261206-103020.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "25/42",
+            "accuracy": 0.5952,
+            "macro_f1": 0.5752,
+            "recall_contradicting": 0.7333,
+            "by_type": {
+              "action_owner": "2/2",
+              "action_status": "2/4",
+              "closing": "1/3",
+              "closing_original": "2/2",
+              "disbursed": "1/3",
+              "indicator": "4/8",
+              "none": "3/3",
+              "pct": "2/3",
+              "rating": "4/6",
+              "task_finish": "3/3",
+              "task_status": "1/5"
+            }
+          },
+          "end_to_end_llm_v1": {
+            "file": "dev_probe2_fz2-system-llm-nli-zero-shot_20261206-103022.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "23/42",
+            "accuracy": 0.5476,
+            "macro_f1": 0.546,
+            "recall_contradicting": 0.5333,
+            "by_type": {
+              "action_owner": "2/2",
+              "action_status": "2/4",
+              "closing": "1/3",
+              "closing_original": "2/2",
+              "disbursed": "1/3",
+              "indicator": "2/8",
+              "none": "3/3",
+              "pct": "2/3",
+              "rating": "4/6",
+              "task_finish": "3/3",
+              "task_status": "1/5"
+            }
+          }
+        },
+        "nli-finetuned": {
+          "labeled": {
+            "file": "dev_probe2_fz2-nli-finetuned_20261206-103024.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "34/42",
+            "accuracy": 0.8095,
+            "macro_f1": 0.8279,
+            "recall_contradicting": 0.6667,
+            "by_type": {
+              "action_owner": "2/2",
+              "action_status": "3/4",
+              "closing": "2/3",
+              "closing_original": "2/2",
+              "disbursed": "2/3",
+              "indicator": "5/8",
+              "none": "3/3",
+              "pct": "2/3",
+              "rating": "6/6",
+              "task_finish": "2/3",
+              "task_status": "5/5"
+            }
+          },
+          "end_to_end_llm_v1": {
+            "file": "dev_probe2_fz2-system-llm-nli-finetuned_20261206-103026.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "31/42",
+            "accuracy": 0.7381,
+            "macro_f1": 0.7273,
+            "recall_contradicting": 0.6,
+            "by_type": {
+              "action_owner": "2/2",
+              "action_status": "2/4",
+              "closing": "2/3",
+              "closing_original": "2/2",
+              "disbursed": "2/3",
+              "indicator": "4/8",
+              "none": "3/3",
+              "pct": "2/3",
+              "rating": "6/6",
+              "task_finish": "2/3",
+              "task_status": "4/5"
+            }
+          }
+        },
+        "hybrid (delivered)": {
+          "labeled": {
+            "file": "dev_probe2_fz2-hybrid_20261206-103028.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "40/42",
+            "accuracy": 0.9524,
+            "macro_f1": 0.9495,
+            "recall_contradicting": 1.0,
+            "by_type": {
+              "action_owner": "2/2",
+              "action_status": "3/4",
+              "closing": "3/3",
+              "closing_original": "2/2",
+              "disbursed": "3/3",
+              "indicator": "7/8",
+              "none": "3/3",
+              "pct": "3/3",
+              "rating": "6/6",
+              "task_finish": "3/3",
+              "task_status": "5/5"
+            }
+          },
+          "end_to_end_llm_v1": {
+            "file": "dev_probe2_fz2-system-llm-hybrid_20261206-103030.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "40/42",
+            "accuracy": 0.9524,
+            "macro_f1": 0.9495,
+            "recall_contradicting": 1.0,
+            "by_type": {
+              "action_owner": "2/2",
+              "action_status": "3/4",
+              "closing": "3/3",
+              "closing_original": "2/2",
+              "disbursed": "3/3",
+              "indicator": "7/8",
+              "none": "3/3",
+              "pct": "3/3",
+              "rating": "6/6",
+              "task_finish": "3/3",
+              "task_status": "5/5"
+            }
+          }
+        }
+      }
+    },
+    "dev_probe3": {
+      "extraction": {
+        "llm-v1": {
+          "file": "dev_probe3_fz2-llm-v1_20261206-103032.json",
+          "commit": "bbc6398",
+          "dirty": false,
+          "precision": 1.0,
+          "recall": 1.0,
+          "matched": "29/29",
+          "predicted": 29,
+          "type": "24/29",
+          "value": "23/29",
+          "all_fields": 0.7931
+        },
+        "regex-v2": {
+          "file": "dev_probe3_fz2-regex-v2_20261206-103032.json",
+          "commit": "bbc6398",
+          "dirty": false,
+          "precision": 0.9062,
+          "recall": 1.0,
+          "matched": "29/29",
+          "predicted": 32,
+          "type": "9/29",
+          "value": "9/29",
+          "all_fields": 0.3103
+        }
+      },
+      "verification": {
+        "rules-tfidf (baseline)": {
+          "labeled": {
+            "file": "dev_probe3_fz2-rules-tfidf-v4_20261206-103033.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "21/29",
+            "accuracy": 0.7241,
+            "macro_f1": 0.7328,
+            "recall_contradicting": 0.6667,
+            "by_type": {
+              "closing": "3/3",
+              "closing_original": "2/2",
+              "disbursed": "3/3",
+              "indicator": "2/4",
+              "none": "3/3",
+              "pct": "2/2",
+              "rating": "5/5",
+              "task_finish": "0/2",
+              "task_status": "1/5"
+            }
+          },
+          "end_to_end_llm_v1": {
+            "file": "dev_probe3_fz2-system-llm-rules-tfidf-v4_20261206-103035.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "21/29",
+            "accuracy": 0.7241,
+            "macro_f1": 0.7328,
+            "recall_contradicting": 0.6667,
+            "by_type": {
+              "closing": "3/3",
+              "closing_original": "2/2",
+              "disbursed": "3/3",
+              "indicator": "2/4",
+              "none": "3/3",
+              "pct": "2/2",
+              "rating": "5/5",
+              "task_finish": "0/2",
+              "task_status": "1/5"
+            }
+          },
+          "end_to_end_regex_v2": {
+            "file": "dev_probe3_fz2-system-regex-rules-tfidf-v4_20261206-103048.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "14/29",
+            "accuracy": 0.4828,
+            "macro_f1": 0.4673,
+            "recall_contradicting": 0.2222,
+            "by_type": {
+              "closing": "1/3",
+              "closing_original": "2/2",
+              "disbursed": "3/3",
+              "indicator": "2/4",
+              "none": "3/3",
+              "pct": "1/2",
+              "rating": "1/5",
+              "task_finish": "0/2",
+              "task_status": "1/5"
+            }
+          }
+        },
+        "nli-zero-shot": {
+          "labeled": {
+            "file": "dev_probe3_fz2-nli-zero-shot_20261206-103036.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "22/29",
+            "accuracy": 0.7586,
+            "macro_f1": 0.7609,
+            "recall_contradicting": 0.7778,
+            "by_type": {
+              "closing": "3/3",
+              "closing_original": "2/2",
+              "disbursed": "3/3",
+              "indicator": "2/4",
+              "none": "3/3",
+              "pct": "1/2",
+              "rating": "4/5",
+              "task_finish": "1/2",
+              "task_status": "3/5"
+            }
+          },
+          "end_to_end_llm_v1": {
+            "file": "dev_probe3_fz2-system-llm-nli-zero-shot_20261206-103038.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "22/29",
+            "accuracy": 0.7586,
+            "macro_f1": 0.7609,
+            "recall_contradicting": 0.7778,
+            "by_type": {
+              "closing": "3/3",
+              "closing_original": "2/2",
+              "disbursed": "3/3",
+              "indicator": "2/4",
+              "none": "3/3",
+              "pct": "1/2",
+              "rating": "4/5",
+              "task_finish": "1/2",
+              "task_status": "3/5"
+            }
+          }
+        },
+        "nli-finetuned": {
+          "labeled": {
+            "file": "dev_probe3_fz2-nli-finetuned_20261206-103040.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "27/29",
+            "accuracy": 0.931,
+            "macro_f1": 0.925,
+            "recall_contradicting": 0.8889,
+            "by_type": {
+              "closing": "3/3",
+              "closing_original": "2/2",
+              "disbursed": "3/3",
+              "indicator": "4/4",
+              "none": "3/3",
+              "pct": "1/2",
+              "rating": "5/5",
+              "task_finish": "2/2",
+              "task_status": "4/5"
+            }
+          },
+          "end_to_end_llm_v1": {
+            "file": "dev_probe3_fz2-system-llm-nli-finetuned_20261206-103042.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "25/29",
+            "accuracy": 0.8621,
+            "macro_f1": 0.8489,
+            "recall_contradicting": 0.7778,
+            "by_type": {
+              "closing": "3/3",
+              "closing_original": "2/2",
+              "disbursed": "3/3",
+              "indicator": "2/4",
+              "none": "3/3",
+              "pct": "1/2",
+              "rating": "5/5",
+              "task_finish": "2/2",
+              "task_status": "4/5"
+            }
+          }
+        },
+        "hybrid (delivered)": {
+          "labeled": {
+            "file": "dev_probe3_fz2-hybrid_20261206-103044.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "28/29",
+            "accuracy": 0.9655,
+            "macro_f1": 0.9568,
+            "recall_contradicting": 1.0,
+            "by_type": {
+              "closing": "3/3",
+              "closing_original": "2/2",
+              "disbursed": "3/3",
+              "indicator": "4/4",
+              "none": "3/3",
+              "pct": "2/2",
+              "rating": "5/5",
+              "task_finish": "2/2",
+              "task_status": "4/5"
+            }
+          },
+          "end_to_end_llm_v1": {
+            "file": "dev_probe3_fz2-system-llm-hybrid_20261206-103046.json",
+            "commit": "bbc6398",
+            "dirty": false,
+            "correct": "27/29",
+            "accuracy": 0.931,
+            "macro_f1": 0.9153,
+            "recall_contradicting": 0.8889,
+            "by_type": {
+              "closing": "3/3",
+              "closing_original": "2/2",
+              "disbursed": "3/3",
+              "indicator": "4/4",
+              "none": "3/3",
+              "pct": "2/2",
+              "rating": "5/5",
+              "task_finish": "2/2",
+              "task_status": "3/5"
+            }
+          }
+        }
+      }
+    }
+  },
+  "repo": {
+    "commit": "3ebcf71",
+    "dirty": false,
+    "final_tag": null
+  }
+}

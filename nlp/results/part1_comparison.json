@@ -1,0 +1,608 @@
+{
+  "what": "before and after: hybrid labeled, llm-v1 + hybrid end to end, llm-v1 extraction; dev_hard is part B only",
+  "after_prefix": "p1",
+  "sets": {
+    "dev": {
+      "labeled": {
+        "changed_verdicts": [],
+        "before": {
+          "file": "dev_r3-hybrid_20261206-082105.json",
+          "commit": "ab89051",
+          "dirty": false,
+          "n": 100,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall_contradicting": 1.0,
+          "correct": "100/100",
+          "by_type": {
+            "action_owner": "4/4",
+            "action_status": "4/4",
+            "closing": "10/10",
+            "closing_original": "10/10",
+            "disbursed": "10/10",
+            "indicator": "10/10",
+            "none": "20/20",
+            "pct": "10/10",
+            "rating": "10/10",
+            "task_finish": "6/6",
+            "task_status": "6/6"
+          },
+          "gold_none_not_nee": "0/20",
+          "gold_none_not_nee_ids": []
+        },
+        "after": {
+          "file": "dev_p1-hybrid_20261206-101448.json",
+          "commit": "e13a796",
+          "dirty": false,
+          "n": 100,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall_contradicting": 1.0,
+          "correct": "100/100",
+          "by_type": {
+            "action_owner": "4/4",
+            "action_status": "4/4",
+            "closing": "10/10",
+            "closing_original": "10/10",
+            "disbursed": "10/10",
+            "indicator": "10/10",
+            "none": "20/20",
+            "pct": "10/10",
+            "rating": "10/10",
+            "task_finish": "6/6",
+            "task_status": "6/6"
+          },
+          "gold_none_not_nee": "0/20",
+          "gold_none_not_nee_ids": []
+        }
+      },
+      "end_to_end": {
+        "changed_verdicts": [],
+        "before": {
+          "file": "dev_rC-system-llm-hybrid_20261206-095458.json",
+          "commit": "126471e",
+          "dirty": false,
+          "n": 100,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall_contradicting": 1.0,
+          "correct": "100/100",
+          "by_type": {
+            "action_owner": "4/4",
+            "action_status": "4/4",
+            "closing": "10/10",
+            "closing_original": "10/10",
+            "disbursed": "10/10",
+            "indicator": "10/10",
+            "none": "20/20",
+            "pct": "10/10",
+            "rating": "10/10",
+            "task_finish": "6/6",
+            "task_status": "6/6"
+          },
+          "gold_none_not_nee": "0/20",
+          "gold_none_not_nee_ids": []
+        },
+        "after": {
+          "file": "dev_p1-system-llm-hybrid_20261206-101451.json",
+          "commit": "e13a796",
+          "dirty": false,
+          "n": 100,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall_contradicting": 1.0,
+          "correct": "100/100",
+          "by_type": {
+            "action_owner": "4/4",
+            "action_status": "4/4",
+            "closing": "10/10",
+            "closing_original": "10/10",
+            "disbursed": "10/10",
+            "indicator": "10/10",
+            "none": "20/20",
+            "pct": "10/10",
+            "rating": "10/10",
+            "task_finish": "6/6",
+            "task_status": "6/6"
+          },
+          "gold_none_not_nee": "0/20",
+          "gold_none_not_nee_ids": []
+        }
+      },
+      "llm_v1_extraction": {
+        "before": {
+          "file": "dev_rC-llm-v1_20261206-095456.json",
+          "commit": "126471e",
+          "dirty": false,
+          "detection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "type": "100/100",
+          "value": "100/100",
+          "all_fields": "100/100"
+        },
+        "after": {
+          "file": "dev_p1-llm-v1_20261206-101438.json",
+          "commit": "e13a796",
+          "dirty": false,
+          "detection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "type": "100/100",
+          "value": "100/100",
+          "all_fields": "100/100"
+        }
+      }
+    },
+    "dev_hard": {
+      "labeled": {
+        "changed_verdicts": [],
+        "before": {
+          "file": "dev_hard_r3-hybrid_20261206-082109.json",
+          "commit": "ab89051",
+          "dirty": false,
+          "n": 53,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall_contradicting": 1.0,
+          "correct": "53/53",
+          "by_type": {
+            "action_owner": "4/4",
+            "action_status": "5/5",
+            "closing": "5/5",
+            "closing_original": "5/5",
+            "disbursed": "5/5",
+            "indicator": "4/4",
+            "none": "10/10",
+            "pct": "5/5",
+            "rating": "5/5",
+            "task_finish": "2/2",
+            "task_status": "3/3"
+          },
+          "gold_none_not_nee": "0/10",
+          "gold_none_not_nee_ids": []
+        },
+        "after": {
+          "file": "dev_hard_p1-hybrid_20261206-101503.json",
+          "commit": "e13a796",
+          "dirty": false,
+          "n": 53,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall_contradicting": 1.0,
+          "correct": "53/53",
+          "by_type": {
+            "action_owner": "4/4",
+            "action_status": "5/5",
+            "closing": "5/5",
+            "closing_original": "5/5",
+            "disbursed": "5/5",
+            "indicator": "4/4",
+            "none": "10/10",
+            "pct": "5/5",
+            "rating": "5/5",
+            "task_finish": "2/2",
+            "task_status": "3/3"
+          },
+          "gold_none_not_nee": "0/10",
+          "gold_none_not_nee_ids": []
+        }
+      },
+      "end_to_end": {
+        "changed_verdicts": [
+          {
+            "claim_id": "d19-c1",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "before": "not_enough_evidence",
+            "after": "contradicting"
+          },
+          {
+            "claim_id": "d19-c4",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "before": "not_enough_evidence",
+            "after": "contradicting"
+          }
+        ],
+        "before": {
+          "file": "dev_hard_rC-system-llm-hybrid_20261206-095500.json",
+          "commit": "126471e",
+          "dirty": false,
+          "n": 53,
+          "accuracy": 0.9434,
+          "macro_f1": 0.9394,
+          "recall_contradicting": 0.9,
+          "correct": "50/53",
+          "by_type": {
+            "action_owner": "4/4",
+            "action_status": "3/5",
+            "closing": "5/5",
+            "closing_original": "5/5",
+            "disbursed": "5/5",
+            "indicator": "4/4",
+            "none": "10/10",
+            "pct": "5/5",
+            "rating": "5/5",
+            "task_finish": "2/2",
+            "task_status": "2/3"
+          },
+          "gold_none_not_nee": "0/10",
+          "gold_none_not_nee_ids": []
+        },
+        "after": {
+          "file": "dev_hard_p1-system-llm-hybrid_20261206-101505.json",
+          "commit": "e13a796",
+          "dirty": false,
+          "n": 53,
+          "accuracy": 0.9811,
+          "macro_f1": 0.9791,
+          "recall_contradicting": 1.0,
+          "correct": "52/53",
+          "by_type": {
+            "action_owner": "4/4",
+            "action_status": "5/5",
+            "closing": "5/5",
+            "closing_original": "5/5",
+            "disbursed": "5/5",
+            "indicator": "4/4",
+            "none": "10/10",
+            "pct": "5/5",
+            "rating": "5/5",
+            "task_finish": "2/2",
+            "task_status": "2/3"
+          },
+          "gold_none_not_nee": "0/10",
+          "gold_none_not_nee_ids": []
+        }
+      },
+      "llm_v1_extraction": {
+        "before": {
+          "file": "dev_hard_rC-llm-v1_20261206-095458.json",
+          "commit": "126471e",
+          "dirty": false,
+          "part": "B",
+          "type_and_value_correct": "48/53"
+        },
+        "after": {
+          "file": "dev_hard_p1-llm-v1_20261206-101451.json",
+          "commit": "e13a796",
+          "dirty": false,
+          "part": "B",
+          "type_and_value_correct": "51/53"
+        }
+      }
+    },
+    "dev_probe": {
+      "labeled": {
+        "changed_verdicts": [],
+        "before": {
+          "file": "dev_probe_r3-hybrid_20261206-082113.json",
+          "commit": "ab89051",
+          "dirty": false,
+          "n": 32,
+          "accuracy": 0.9062,
+          "macro_f1": 0.8907,
+          "recall_contradicting": 0.8333,
+          "correct": "29/32",
+          "by_type": {
+            "action_owner": "1/2",
+            "action_status": "2/3",
+            "closing": "2/2",
+            "closing_original": "2/2",
+            "disbursed": "3/3",
+            "indicator": "5/6",
+            "none": "2/2",
+            "pct": "2/2",
+            "rating": "5/5",
+            "task_finish": "2/2",
+            "task_status": "3/3"
+          },
+          "gold_none_not_nee": "0/2",
+          "gold_none_not_nee_ids": []
+        },
+        "after": {
+          "file": "dev_probe_p1-hybrid_20261206-101513.json",
+          "commit": "e13a796",
+          "dirty": false,
+          "n": 32,
+          "accuracy": 0.9062,
+          "macro_f1": 0.8907,
+          "recall_contradicting": 0.8333,
+          "correct": "29/32",
+          "by_type": {
+            "action_owner": "1/2",
+            "action_status": "2/3",
+            "closing": "2/2",
+            "closing_original": "2/2",
+            "disbursed": "3/3",
+            "indicator": "5/6",
+            "none": "2/2",
+            "pct": "2/2",
+            "rating": "5/5",
+            "task_finish": "2/2",
+            "task_status": "3/3"
+          },
+          "gold_none_not_nee": "0/2",
+          "gold_none_not_nee_ids": []
+        }
+      },
+      "end_to_end": {
+        "changed_verdicts": [],
+        "before": {
+          "file": "dev_probe_rC-system-llm-hybrid_20261206-095502.json",
+          "commit": "126471e",
+          "dirty": false,
+          "n": 32,
+          "accuracy": 0.9062,
+          "macro_f1": 0.8907,
+          "recall_contradicting": 0.8333,
+          "correct": "29/32",
+          "by_type": {
+            "action_owner": "1/2",
+            "action_status": "2/3",
+            "closing": "2/2",
+            "closing_original": "2/2",
+            "disbursed": "3/3",
+            "indicator": "5/6",
+            "none": "2/2",
+            "pct": "2/2",
+            "rating": "5/5",
+            "task_finish": "2/2",
+            "task_status": "3/3"
+          },
+          "gold_none_not_nee": "0/2",
+          "gold_none_not_nee_ids": []
+        },
+        "after": {
+          "file": "dev_probe_p1-system-llm-hybrid_20261206-101515.json",
+          "commit": "e13a796",
+          "dirty": false,
+          "n": 32,
+          "accuracy": 0.9062,
+          "macro_f1": 0.8907,
+          "recall_contradicting": 0.8333,
+          "correct": "29/32",
+          "by_type": {
+            "action_owner": "1/2",
+            "action_status": "2/3",
+            "closing": "2/2",
+            "closing_original": "2/2",
+            "disbursed": "3/3",
+            "indicator": "5/6",
+            "none": "2/2",
+            "pct": "2/2",
+            "rating": "5/5",
+            "task_finish": "2/2",
+            "task_status": "3/3"
+          },
+          "gold_none_not_nee": "0/2",
+          "gold_none_not_nee_ids": []
+        }
+      },
+      "llm_v1_extraction": {
+        "before": {
+          "file": "dev_probe_rC-llm-v1_20261206-095500.json",
+          "commit": "126471e",
+          "dirty": false,
+          "detection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "type": "30/32",
+          "value": "30/32",
+          "all_fields": "30/32"
+        },
+        "after": {
+          "file": "dev_probe_p1-llm-v1_20261206-101505.json",
+          "commit": "e13a796",
+          "dirty": false,
+          "detection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "type": "30/32",
+          "value": "30/32",
+          "all_fields": "30/32"
+        }
+      }
+    },
+    "dev_probe2": {
+      "labeled": {
+        "changed_verdicts": [],
+        "before": {
+          "file": "dev_probe2_pa-hybrid_20261206-090424.json",
+          "commit": "8cad5e9",
+          "dirty": false,
+          "n": 42,
+          "accuracy": 0.9524,
+          "macro_f1": 0.9495,
+          "recall_contradicting": 1.0,
+          "correct": "40/42",
+          "by_type": {
+            "action_owner": "2/2",
+            "action_status": "3/4",
+            "closing": "3/3",
+            "closing_original": "2/2",
+            "disbursed": "3/3",
+            "indicator": "7/8",
+            "none": "3/3",
+            "pct": "3/3",
+            "rating": "6/6",
+            "task_finish": "3/3",
+            "task_status": "5/5"
+          },
+          "gold_none_not_nee": "0/3",
+          "gold_none_not_nee_ids": []
+        },
+        "after": {
+          "file": "dev_probe2_p1-hybrid_20261206-101523.json",
+          "commit": "e13a796",
+          "dirty": false,
+          "n": 42,
+          "accuracy": 0.9524,
+          "macro_f1": 0.9495,
+          "recall_contradicting": 1.0,
+          "correct": "40/42",
+          "by_type": {
+            "action_owner": "2/2",
+            "action_status": "3/4",
+            "closing": "3/3",
+            "closing_original": "2/2",
+            "disbursed": "3/3",
+            "indicator": "7/8",
+            "none": "3/3",
+            "pct": "3/3",
+            "rating": "6/6",
+            "task_finish": "3/3",
+            "task_status": "5/5"
+          },
+          "gold_none_not_nee": "0/3",
+          "gold_none_not_nee_ids": []
+        }
+      },
+      "end_to_end": {
+        "changed_verdicts": [
+          {
+            "claim_id": "q01-c4",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "before": "not_enough_evidence",
+            "after": "consistent"
+          },
+          {
+            "claim_id": "q01-c5",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "before": "not_enough_evidence",
+            "after": "contradicting"
+          },
+          {
+            "claim_id": "q01-c7",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "before": "not_enough_evidence",
+            "after": "contradicting"
+          },
+          {
+            "claim_id": "q02-c2",
+            "claim_type": "disbursed",
+            "gold": "contradicting",
+            "before": "not_enough_evidence",
+            "after": "contradicting"
+          },
+          {
+            "claim_id": "q03-c1",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "before": "not_enough_evidence",
+            "after": "consistent"
+          },
+          {
+            "claim_id": "q03-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "before": "not_enough_evidence",
+            "after": "consistent"
+          },
+          {
+            "claim_id": "q04-c2",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "before": "not_enough_evidence",
+            "after": "contradicting"
+          }
+        ],
+        "before": {
+          "file": "dev_probe2_rC-system-llm-hybrid_20261206-095504.json",
+          "commit": "126471e",
+          "dirty": false,
+          "n": 42,
+          "accuracy": 0.7857,
+          "macro_f1": 0.7694,
+          "recall_contradicting": 0.7333,
+          "correct": "33/42",
+          "by_type": {
+            "action_owner": "2/2",
+            "action_status": "2/4",
+            "closing": "3/3",
+            "closing_original": "2/2",
+            "disbursed": "2/3",
+            "indicator": "4/8",
+            "none": "3/3",
+            "pct": "3/3",
+            "rating": "6/6",
+            "task_finish": "3/3",
+            "task_status": "3/5"
+          },
+          "gold_none_not_nee": "0/3",
+          "gold_none_not_nee_ids": []
+        },
+        "after": {
+          "file": "dev_probe2_p1-system-llm-hybrid_20261206-101530.json",
+          "commit": "e13a796",
+          "dirty": false,
+          "n": 42,
+          "accuracy": 0.9524,
+          "macro_f1": 0.9495,
+          "recall_contradicting": 1.0,
+          "correct": "40/42",
+          "by_type": {
+            "action_owner": "2/2",
+            "action_status": "3/4",
+            "closing": "3/3",
+            "closing_original": "2/2",
+            "disbursed": "3/3",
+            "indicator": "7/8",
+            "none": "3/3",
+            "pct": "3/3",
+            "rating": "6/6",
+            "task_finish": "3/3",
+            "task_status": "5/5"
+          },
+          "gold_none_not_nee": "0/3",
+          "gold_none_not_nee_ids": []
+        }
+      },
+      "llm_v1_extraction": {
+        "before": {
+          "file": "dev_probe2_rC-llm-v1_20261206-095502.json",
+          "commit": "126471e",
+          "dirty": false,
+          "detection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "type": "34/42",
+          "value": "32/42",
+          "all_fields": "32/42"
+        },
+        "after": {
+          "file": "dev_probe2_p1-llm-v1_20261206-101515.json",
+          "commit": "e13a796",
+          "dirty": false,
+          "detection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "type": "34/42",
+          "value": "34/42",
+          "all_fields": "34/42"
+        }
+      }
+    }
+  },
+  "repo": {
+    "commit": "bbc6398",
+    "dirty": false,
+    "final_tag": null
+  }
+}

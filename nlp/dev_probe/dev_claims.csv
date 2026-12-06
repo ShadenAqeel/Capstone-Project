@@ -1,0 +1,33 @@
+claim_id,report_file,project_id,claim_text_ar,claim_type,claimed_value,label,true_value,evidence_file,evidence_ref,error_type,checked_by,template_id,value_text,part
+p01-c1,reports/p01.txt,P154299,صُرف كامل مبلغ القرض، أي ٢٥٠ مليون دولار، دفعة واحدة بعد استيفاء شروط النفاذ.,disbursed,250,consistent,250.0,reports.csv,26589243:disbursed_m,,,,,P
+p01-c2,reports/p01.txt,P154299,وصلت حصة الطاقة المتجددة في مزيج التوليد حاليًا إلى ٧٫٤ بالمئة.,indicator,7.4,contradicting,4.70,facts.csv,26589243|indicator|B2: Share of MW renewable power in the generation mix|current,swapped_digits,,,,P
+p01-c3,reports/p01.txt,P154299,أما استرداد كلفة التشغيل والصيانة في قطاع المياه فقد ارتفع إلى ستة وتسعين بالمئة حسب آخر قياس.,indicator,96,consistent,96.00,facts.csv,26589243|indicator|A3: Operation and maintenance cost recovery level in the water sector|current,,,,,P
+p01-c4,reports/p01.txt,P154299,الهدف الموضوع لحصة الغاز من وقود توليد الكهرباء هو خمسة وسبعون في المئة.,indicator,75,contradicting,70.00,facts.csv,26589243|indicator|B1: Share of gas supply for power generation|target,wrong_target,,,,P
+p01-c5,reports/p01.txt,P154299,ما زالت المخاطر الكلية للعملية مصنفة عند مستوى «كبيرة».,rating,Substantial,consistent,Substantial,reports.csv,26589243:risk_curr,,,,,P
+p01-c6,reports/p01.txt,P154299,قيّم فريق البنك سير التنفيذ بأنه مرضٍ إلى حد ما.,rating,Moderately Satisfactory,contradicting,Satisfactory,reports.csv,26589243:ip_curr,understated_rating,,,,P
+p01-c7,reports/p01.txt,P154299,ومن المقرر أن يُغلق القرض في ٣٠ أيلول ٢٠١٦.,closing,2016-09-30,consistent,2016-09-30,reports.csv,26589243:rev_closing,,,,,P
+p01-c8,reports/p01.txt,P154299,بلغ عدد العدادات الذكية المركّبة لدى المشتركين ١٢ ألف عداد.,indicator,12000,not_enough_evidence,,,,item_not_in_records,,,,P
+p01-c9,reports/p01.txt,P154299,عقدت اللجنة الوزارية اجتماعها الدوري لمتابعة مصفوفة الإصلاحات.,none,,not_enough_evidence,,,,,,,,P
+p01-c10,reports/p01.txt,P154299,يستهدف البرنامج رفع كمية المياه العادمة المعالجة المستخدمة لغير الأغراض المنزلية إلى ١٣٥ مليون متر مكعب.,indicator,135000000,consistent,135000000.00,facts.csv,26589243|indicator|B6: Volume of treated wastewater used for non-domestic uses|target,,,,,P
+p01-c11,reports/p01.txt,P154299,وكان تاريخ الإغلاق الأصلي عند الموافقة هو ٣١ آذار ٢٠١٦.,closing_original,2016-03-31,contradicting,2016-09-30,reports.csv,26589243:orig_closing,wrong_date,,,,P
+p02-c1,reports/p02.txt,P119805,بلغت نسبة الصرف نحو ٦٥٪ من قيمة التمويل.,pct,65,consistent,64.78,reports.csv,25654839:pct_disbursed,,,,,P
+p02-c2,reports/p02.txt,P119805,وصل مجموع المسحوبات من حساب المشروع إلى ٦٫٣٨ مليون دولار.,disbursed,6.38,contradicting,5.83,reports.csv,25654839:disbursed_m,swapped_digits,,,,P
+p02-c3,reports/p02.txt,P119805,كان يُفترض أن ينتهي المشروع أصلًا في الحادي والثلاثين من ديسمبر ٢٠١٣.,closing_original,2013-12-31,consistent,2013-12-31,reports.csv,25654839:orig_closing,,,,,P
+p02-c4,reports/p02.txt,P119805,وبعد التمديد صار موعد الإغلاق ٣٠ يونيو ٢٠١٦.,closing,2016-06-30,contradicting,2015-12-31,reports.csv,25654839:rev_closing,wrong_date,,,,P
+p02-c5,reports/p02.txt,P119805,لا يزال تقييم التقدم نحو تحقيق الهدف الإنمائي «غير مرضٍ إلى حد ما».,rating,Moderately Unsatisfactory,consistent,Moderately Unsatisfactory,reports.csv,25654839:pdo_curr,,,,,P
+p02-c6,reports/p02.txt,P119805,صُنّفت المخاطر الإجمالية للمشروع بأنها مرتفعة.,rating,High,contradicting,Moderate,reports.csv,25654839:risk_curr,overstated_risk,,,,P
+p02-c7,reports/p02.txt,P119805,وأداء التنفيذ كذلك دون المستوى، وتقييمه غير مرضٍ إلى حد ما.,rating,Moderately Unsatisfactory,consistent,Moderately Unsatisfactory,reports.csv,25654839:ip_curr,,,,,P
+p02-c8,reports/p02.txt,P119805,ارتفع عدد القرى الموصولة بشبكة الصرف الصحي إلى ٤٠ قرية.,indicator,40,not_enough_evidence,,,,item_not_in_records,,,,P
+p02-c9,reports/p02.txt,P119805,أوصت البعثة بتكثيف الزيارات الميدانية خلال الأشهر المقبلة.,none,,not_enough_evidence,,,,,,,,P
+p02-c10,reports/p02.txt,P119805,اكتمل الإجراء المتعلق بتعيين مختص بيئي في وحدة التنفيذ.,action_status,Completed,not_enough_evidence,,,,no_action_plan,,,,P
+p03-c1,reports/p03.txt,P175662,تأخرت وحدة إدارة البرنامج في رفع تقاريرها نصف السنوية إلى مجلس الوزراء عن تنفيذ مصفوفة الإصلاح.,action_status,Delayed,consistent,Delayed,facts.csv,34448527|action_plan|The PMU to submit bi-annual progress reports to Cabinet on the implementation of the Reform Matrix.|status,,,,,P
+p03-c2,reports/p03.txt,P175662,أُنجز التقييم البيئي والاجتماعي الاستراتيجي للاستراتيجية الوطنية للسياحة.,action_status,Completed,contradicting,Dropped,facts.csv,"34448527|action_plan|Conduct Strategic Environmental and Social Assessment of National Tourism Strategy based on agreed TOR, including consultations|status",premature_completion,,,,P
+p03-c3,reports/p03.txt,P175662,مسؤولية الإبقاء على مدير برنامج متفرغ ومختصين في الشؤون البيئية والاجتماعية حتى إغلاق البرنامج تقع على MOPIC.,action_owner,MOPIC,consistent,MOPIC,facts.csv,"34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|responsibility",,,,,P
+p03-c4,reports/p03.txt,P175662,الجهة المكلفة بتخصيص كوادر بيئية واجتماعية لوحدة الشراكة بين القطاعين العام والخاص هي Ministry of Environment.,action_owner,Ministry of Environment,contradicting,PPP unit,facts.csv,34448527|action_plan|PPP Unit should have dedicated E&S resources|responsibility,wrong_owner,,,,P
+p03-c5,reports/p03.txt,P175662,إجراءات ترسية عقد الأشغال الرئيسي ما زالت جارية.,task_status,In progress,consistent,In progress,dev_portfolio.csv,DB4:status,,,,,P
+p03-c6,reports/p03.txt,P175662,يُتوقع الانتهاء من تدريب طواقم التنفيذ في ٤ حزيران ٢٠٢٥.,task_finish,2025-06-04,contradicting,2025-04-06,dev_portfolio.csv,DB5:planned_finish,swapped_day_month,,,,P
+p03-c7,reports/p03.txt,P175662,أما نظام الرصد فمقرر أن يكتمل تركيبه يوم ٢٥ آب ٢٠٢٥.,task_finish,2025-08-25,consistent,2025-08-25,dev_portfolio.csv,DB6:planned_finish,,,,,P
+p03-c8,reports/p03.txt,P175662,لم يبدأ العمل بعد على المسح الأساسي.,task_status,Not started,contradicting,Completed,dev_portfolio.csv,DB3:status,understated_status,,,,P
+p03-c9,reports/p03.txt,P175662,صُرف حتى تاريخه ٥٥٫٥٧٪ من تمويل البرنامج.,pct,55.57,consistent,55.57,reports.csv,34448527:pct_disbursed,,,,,P
+p03-c10,reports/p03.txt,P175662,اكتملت أعمال تأهيل مبنى الأرشيف الحكومي.,task_status,Completed,not_enough_evidence,,,,item_not_in_records,,,,P
+p03-c11,reports/p03.txt,P175662,بلغ إجمالي المنصرف خمسمئة وستين مليون دولار.,disbursed,560,contradicting,500.16,reports.csv,34448527:disbursed_m,inflated_amount,,,,P

@@ -1,0 +1,26 @@
+{
+  "what": "dev_probe3_u3-nli-zero-shot_20261206-101808: evidence row chosen equals the gold evidence_ref",
+  "by_type": {
+    "closing": "3/3",
+    "closing_original": "2/2",
+    "disbursed": "3/3",
+    "indicator": "0/2",
+    "pct": "2/2",
+    "rating": "2/4",
+    "task_finish": "1/2",
+    "task_status": "3/4"
+  },
+  "total": "16/22",
+  "right_label_wrong_row": [
+    {
+      "claim_id": "s01-c7",
+      "gold_ref": "23124581:pdo_curr",
+      "used_ref": "23124581:ip_curr"
+    },
+    {
+      "claim_id": "s02-c3",
+      "gold_ref": "DC4:status",
+      "used_ref": "DC5:status"
+    }
+  ]
+}

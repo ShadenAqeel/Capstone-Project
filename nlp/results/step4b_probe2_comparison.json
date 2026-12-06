@@ -1,0 +1,244 @@
+{
+  "what": "step 4b: verifiers on dev_probe2, labeled claims and end to end (extractor llm-v1); extraction alone for llm-v1 and regex-v2",
+  "verifiers": {
+    "rules-tfidf-v4 (baseline)": {
+      "labeled": {
+        "file": "dev_probe2_pa-rules-tfidf-v4_20261206-090347.json",
+        "commit": "8cad5e9",
+        "dirty": false,
+        "n": 42,
+        "accuracy": 0.5714,
+        "macro_f1": 0.5802,
+        "recall_contradicting": 0.4667,
+        "by_type": {
+          "action_owner": "0/2",
+          "action_status": "1/4",
+          "closing": "3/3",
+          "closing_original": "2/2",
+          "disbursed": "3/3",
+          "indicator": "1/8",
+          "none": "3/3",
+          "pct": "3/3",
+          "rating": "5/6",
+          "task_finish": "1/3",
+          "task_status": "2/5"
+        }
+      },
+      "end_to_end": {
+        "file": "dev_probe2_pa-system-llm-rules-tfidf-v4_20261206-090348.json",
+        "commit": "8cad5e9",
+        "dirty": false,
+        "n": 42,
+        "accuracy": 0.5476,
+        "macro_f1": 0.5541,
+        "recall_contradicting": 0.4,
+        "by_type": {
+          "action_owner": "0/2",
+          "action_status": "1/4",
+          "closing": "3/3",
+          "closing_original": "2/2",
+          "disbursed": "2/3",
+          "indicator": "1/8",
+          "none": "3/3",
+          "pct": "3/3",
+          "rating": "5/6",
+          "task_finish": "1/3",
+          "task_status": "2/5"
+        }
+      }
+    },
+    "nli-zero-shot": {
+      "labeled": {
+        "file": "dev_probe2_pa-nli-zero-shot_20261206-090401.json",
+        "commit": "8cad5e9",
+        "dirty": false,
+        "n": 42,
+        "accuracy": 0.5952,
+        "macro_f1": 0.5752,
+        "recall_contradicting": 0.7333,
+        "by_type": {
+          "action_owner": "2/2",
+          "action_status": "2/4",
+          "closing": "1/3",
+          "closing_original": "2/2",
+          "disbursed": "1/3",
+          "indicator": "4/8",
+          "none": "3/3",
+          "pct": "2/3",
+          "rating": "4/6",
+          "task_finish": "3/3",
+          "task_status": "1/5"
+        }
+      },
+      "end_to_end": {
+        "file": "dev_probe2_pa-system-llm-nli-zero-shot_20261206-090403.json",
+        "commit": "8cad5e9",
+        "dirty": false,
+        "n": 42,
+        "accuracy": 0.5476,
+        "macro_f1": 0.546,
+        "recall_contradicting": 0.5333,
+        "by_type": {
+          "action_owner": "2/2",
+          "action_status": "2/4",
+          "closing": "1/3",
+          "closing_original": "2/2",
+          "disbursed": "1/3",
+          "indicator": "2/8",
+          "none": "3/3",
+          "pct": "2/3",
+          "rating": "4/6",
+          "task_finish": "3/3",
+          "task_status": "1/5"
+        }
+      }
+    },
+    "nli-finetuned": {
+      "labeled": {
+        "file": "dev_probe2_pa-nli-finetuned_20261206-090415.json",
+        "commit": "8cad5e9",
+        "dirty": false,
+        "n": 42,
+        "accuracy": 0.8095,
+        "macro_f1": 0.8279,
+        "recall_contradicting": 0.6667,
+        "by_type": {
+          "action_owner": "2/2",
+          "action_status": "3/4",
+          "closing": "2/3",
+          "closing_original": "2/2",
+          "disbursed": "2/3",
+          "indicator": "5/8",
+          "none": "3/3",
+          "pct": "2/3",
+          "rating": "6/6",
+          "task_finish": "2/3",
+          "task_status": "5/5"
+        }
+      },
+      "end_to_end": {
+        "file": "dev_probe2_pa-system-llm-nli-finetuned_20261206-090417.json",
+        "commit": "8cad5e9",
+        "dirty": false,
+        "n": 42,
+        "accuracy": 0.7381,
+        "macro_f1": 0.7273,
+        "recall_contradicting": 0.6,
+        "by_type": {
+          "action_owner": "2/2",
+          "action_status": "2/4",
+          "closing": "2/3",
+          "closing_original": "2/2",
+          "disbursed": "2/3",
+          "indicator": "4/8",
+          "none": "3/3",
+          "pct": "2/3",
+          "rating": "6/6",
+          "task_finish": "2/3",
+          "task_status": "4/5"
+        }
+      }
+    },
+    "hybrid": {
+      "labeled": {
+        "file": "dev_probe2_pa-hybrid_20261206-090424.json",
+        "commit": "8cad5e9",
+        "dirty": false,
+        "n": 42,
+        "accuracy": 0.9524,
+        "macro_f1": 0.9495,
+        "recall_contradicting": 1.0,
+        "by_type": {
+          "action_owner": "2/2",
+          "action_status": "3/4",
+          "closing": "3/3",
+          "closing_original": "2/2",
+          "disbursed": "3/3",
+          "indicator": "7/8",
+          "none": "3/3",
+          "pct": "3/3",
+          "rating": "6/6",
+          "task_finish": "3/3",
+          "task_status": "5/5"
+        }
+      },
+      "end_to_end": {
+        "file": "dev_probe2_pa-system-llm-hybrid_20261206-090426.json",
+        "commit": "8cad5e9",
+        "dirty": false,
+        "n": 42,
+        "accuracy": 0.7857,
+        "macro_f1": 0.7694,
+        "recall_contradicting": 0.7333,
+        "by_type": {
+          "action_owner": "2/2",
+          "action_status": "2/4",
+          "closing": "3/3",
+          "closing_original": "2/2",
+          "disbursed": "2/3",
+          "indicator": "4/8",
+          "none": "3/3",
+          "pct": "3/3",
+          "rating": "6/6",
+          "task_finish": "3/3",
+          "task_status": "3/5"
+        }
+      }
+    }
+  },
+  "extraction": {
+    "llm-v1": {
+      "file": "dev_probe2_pa-llm-v1_20261206-090345.json",
+      "commit": "8cad5e9",
+      "dirty": false,
+      "n_gold": 42,
+      "n_predicted": 42,
+      "matched": 42,
+      "spurious": 0,
+      "missed": 0,
+      "detection": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "field_accuracy": {
+        "type": 0.8095,
+        "value": 0.7619,
+        "project": 1.0
+      },
+      "all_fields_correct": {
+        "matched": 0.7619,
+        "end_to_end": 0.7619
+      }
+    },
+    "regex-v2": {
+      "file": "dev_probe2_pa-regex-v2_20261206-090345.json",
+      "commit": "8cad5e9",
+      "dirty": false,
+      "n_gold": 42,
+      "n_predicted": 46,
+      "matched": 42,
+      "spurious": 4,
+      "missed": 0,
+      "detection": {
+        "precision": 0.913,
+        "recall": 1.0,
+        "f1": 0.9545
+      },
+      "field_accuracy": {
+        "type": 0.3571,
+        "value": 0.3571,
+        "project": 1.0
+      },
+      "all_fields_correct": {
+        "matched": 0.3571,
+        "end_to_end": 0.3571
+      }
+    }
+  },
+  "repo": {
+    "commit": "74928b6",
+    "dirty": false,
+    "final_tag": null
+  }
+}

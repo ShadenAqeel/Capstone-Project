@@ -4,7 +4,15 @@ from datetime import date
 
 import pytest
 
-from nlp.textnorm import numbers_written, parse_amount, parse_date, parse_percent, with_number_words
+from nlp.textnorm import (
+    counts_written,
+    numbers_written,
+    parse_amount,
+    parse_count,
+    parse_date,
+    parse_percent,
+    with_number_words,
+)
 
 
 def number(text: str) -> float | None:
@@ -139,3 +147,62 @@ def test_the_second_word_of_an_ordinal_is_no_ten():
 def test_digits_win_over_words_in_the_same_text():
     assert numbers_written("نفذ إجراء واحد على الأقل وبلغ العدد 2310") == ["2310"]
     assert numbers_written("ستة وسبعون بالمئة أي 76.0 في المئة") == ["76.0"]
+
+
+# ---------------------------------------------------------------- step 4b round 1: forms the pairs build dropped
+
+@pytest.mark.parametrize("words, value", [
+    ("واحدًا وعشرين", 21), ("خمسًا وثلاثين", 35), ("ثلاثًا وأربعين", 43), ("تسعًا وتسعين", 99),
+    ("ستًّا وخمسين", 56), ("ثمانيًا وستين", 68), ("عشرًا", 10), ("سبعًا", 7),
+])
+def test_number_words_with_tanween_or_accusative_endings(words, value):
+    assert number(words) == value
+
+
+def test_a_leading_unit_word_starting_with_waw_is_no_conjunction():
+    assert with_number_words("واحدًا وعشرين") == "21"
+    assert with_number_words("وثلاثة") == "و3"
+
+
+@pytest.mark.parametrize("words, written", [
+    ("ثلاثة فاصلة واحد اثنان", "3.12"), ("سبعة فاصلة أربعة ستة ثمانية", "7.468"), ("صفر فاصلة تسعة واحد", "0.91"),
+    ("خمسة فاصلة صفر ثلاثة سبعة", "5.037"),
+    ("خمسة فاصلة أربعة وعشرون", "5.24"),        # with و it is one number, as before
+])
+def test_decimals_read_digit_by_digit(words, written):
+    assert numbers_written(words) == [written]
+
+
+def test_billions_in_words():
+    assert number("ثلاثة مليارات") == 3_000_000_000
+    assert number("ملياران") == 2_000_000_000
+    assert numbers_written("مليارات الدولارات") == []
+
+
+@pytest.mark.parametrize("text, value", [
+    ("٤٠ ألف", 40_000.0), ("3.5 مليون", 3_500_000.0), ("٧ مليارات", 7_000_000_000.0), ("عشرون ألفًا", 20_000.0),
+    ("2 million", 2_000_000.0), ("٣٢٠", 320.0), ("لا رقم هنا", None),
+])
+def test_counts_are_full_numbers(text, value):
+    assert parse_count(text) == value
+
+
+# ---------------------------------------------------------------- part 1a: plural and accusative scale words
+
+@pytest.mark.parametrize("text, value", [
+    ("صُرف ٣ ملايين دولار", 3.0), ("4.5 ملايين يورو", 4.5), ("2 مليارات دولار", 2000.0),
+    ("١٢ مليونًا من الدولار", None),                     # no currency word right after: no amount, as before
+    ("١٢ مليونًا دولار", 12.0), ("١٥ ألفًا دولار", 0.015), ("٦ آلاف دينار", 0.006), ("14 مليارًا دولار", 14000.0),
+    ("مليونا دولار", None),                              # a dual alone stays unread after no number (round 1 rule)
+])
+def test_amounts_with_plural_or_accusative_scale_words_after_digits(text, value):
+    assert parse_amount(text) == value
+
+
+@pytest.mark.parametrize("text, written", [
+    ("عشرون ألفًا", [("20", 1000.0)]), ("ثلاثة ملايين", [("3", 1_000_000.0)]), ("اثنا عشر مليونًا", [("12", 1_000_000.0)]),
+    ("خمسة مليارات", [("5", 1_000_000_000.0)]), ("ثلاثة آلاف وخمسمائة", []), ("مليونان", []), ("ألف", []),
+    ("٧ آلاف", [("7", 1000.0)]),
+])
+def test_counts_in_words_keep_the_precision_of_their_scale_word(text, written):
+    assert counts_written(text) == written

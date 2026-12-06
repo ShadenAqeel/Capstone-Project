@@ -185,6 +185,14 @@ One line per scored run, newest at the bottom. Numbers are copied from the resul
 - The prompt line's example verbs («تأخر», «أُنجز», «ما زال جاريًا», «لم يبدأ») are close to dev_probe wordings (p03-c1, p03-c2, p03-c5, p03-c8): dev_probe cannot check that line.
 - The round B prompt line was reverted (commit 23b257c, the user's decision: it changed no verdict and made dev_probe2 extraction worse); the Delayed verb forms in terms.yaml stay. The rC rows, from commit 126471e, equal the scores before round B on all four sets, claim by claim.
 
+## Part 1c design: the record decides the type (written before the code)
+
+1. Only the hybrid changes, and only for a claim with a project typed none, task_finish, task_status, action_status, action_owner or indicator; disbursed, pct, closing, closing_original and rating go to the rules as before.
+2. The claim's own kind is tried first, as today (for a status claim, the status records of both tables). If its best record reaches tau_about_hybrid, nothing new happens: that record and the extractor's value decide, as before. A none claim has no own kind and goes straight to step 3.
+3. Otherwise the fine-tuned model scores the claim sentence against every record of the project's other item tables (indicator rows current and target, tasks finish and status, action-plan status and owner), with the same premises as before. Below tau everywhere: not_enough_evidence, as today.
+4. If one reaches tau, the best record's kind and field decide what is compared: the value is read again from the sentence by the shared extraction parsers for that kind (a number for an indicator, a date for a task finish, a status word through terms.yaml, a Latin owner name outside quotes), never the extractor's value; nothing read gives not_enough_evidence, never contradicting.
+5. tau, the model, the weights and the comparison rules are unchanged; the reason names the type the claim was given and the kind of record that decided. Reported per set: gold none claims that get a verdict other than not_enough_evidence (a stop rule).
+
 ## Metric changes
 
 | Date | Change | Reason | Results re-run |

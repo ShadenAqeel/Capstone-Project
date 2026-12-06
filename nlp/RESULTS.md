@@ -45,8 +45,8 @@ development tables and error causes did. Nothing was changed after the test.
 A value counts only when the type is right too (`nlp/evalkit/metrics.py`). Both found every labeled sentence and
 nothing else (no spurious claim). regex-v2 runs as `nlp.extract.regex_v1:extract`, the file's `extractor` field (the
 name regex-v2 is the module after the step 2 review, `settings.yaml`). The errors are listed in ERROR_ANALYSIS.md: 9 of
-regex-v2's 10 are a checkable sentence typed none; llm-v1's 6 are two owners read in Arabic where the label holds the
-records' acronym, two none claims typed indicator, one task status typed action_status and r09_c2.
+regex-v2's 10 are a checkable sentence typed none; llm-v1's 6 are two owners read as Arabic names where the label holds
+an acronym, two none claims typed indicator, one task status typed action_status and r09_c2.
 
 ### Verification, labeled claims (test)
 
@@ -122,20 +122,21 @@ of the end-to-end confusion above.
   sentences are Arabic. The tenth is r09_c2.
 - **The fine-tuned model alone ties the hybrid on labeled test claims (47/50 each)**, with macro-F1 0.9355 against
   0.9418 and the same recall of contradicting (18/20). On the hand-written probes it was far behind on labeled claims
-  (24/32 against 29/32 on dev_probe, 34/42 against 40/42 on dev_probe2, tables below), mostly by misreading
-  numbers and dates against the right record (ERROR_ANALYSIS.md). Part of that gap is the hybrid's own later changes,
+  (24/32 against 29/32 on dev_probe, 34/42 against 40/42 on dev_probe2, tables below); 10 of its 16 labeled errors
+  there are the right record judged wrongly, 8 of them numbers or dates (ERROR_ANALYSIS.md). Part of that gap is the hybrid's own later changes,
   made after those two sets' errors were read; on unseen dev_probe3 the gap is one claim labeled (27/29 against
   28/29) and two end to end (25/29 against 27/29). On the test the fine-tuned model is right on every disbursed, pct,
-  closing and task_finish claim. The two methods err on different claims (ERROR_ANALYSIS.md). With 50 claims the
-  test cannot separate them.
+  closing and task_finish claim. The two methods err on different claims, and one of the hybrid's 47 right verdicts
+  (r01_c4) comes from a portfolio task where the test names an action-plan row (ERROR_ANALYSIS.md). With 50 claims
+  the test cannot separate them.
 - **nli-zero-shot is below the rules baseline: 35/50 against 40/50.** It is the only verifier that errs on
-  amounts and ratings (disbursed 1/5, rating 2/7), and it gives 8 gold consistent claims a contradicting verdict. On development it
+  disbursed amounts and ratings (disbursed 1/5, rating 2/7), and it gives 8 gold consistent claims a contradicting verdict. On development it
   was level with or near the baseline (76/108 each on dev_hard; 22/29 against 21/29 on dev_probe3).
 - **No verifier errs on a none claim (10/10 each, labeled and end to end).** The risk of part 1c (a none claim
   attached to a neighbouring record) did not occur: llm-v1 typed two of them indicator, and the hybrid still answered
   not_enough_evidence for both.
 - **closing_original (1 claim, r09_c2)** is wrong for every verifier on labeled claims and right for both pipelines
-  end to end. Its sentence states the date the project is scheduled to close; both extractors typed it closing, and
+  end to end. Its sentence says the project is on schedule to close on a date; both extractors typed it closing, and
   the comparison with the revised closing date gives the gold label. See ERROR_ANALYSIS.md.
 - **Wrong contradicting verdicts**, the costly kind for a PMO reader: the delivered system gives 2 (r02_c3, r06_c4),
   the baseline pipeline none. The baseline pipeline pays for this with 16 not_enough_evidence verdicts on claims that

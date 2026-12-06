@@ -14,15 +14,16 @@ dates, financing and disbursement), `facts.csv` (indicator, action-plan, disburs
 taken from the reports) and `demo_portfolio.csv` (the task table of the four demo projects). The final test is 10
 Arabic status reports with 50 labeled claims, 20 consistent, 20 contradicting and 10 with no evidence
 (`test_final-hybrid_20261206-104431.json`, support per label); its claims are about the four projects of
-`demo_portfolio.csv` (the project IDs in `test_final-llm-v1_20261206-104357.json`).
+`demo_portfolio.csv` (the project IDs in `nlp/outputs/final_outputs.json`).
 
 Most of those four projects sit in the `train` part of Member 1's split. So the split column alone does not keep the
 test out of training. The rule applied throughout is stronger: nothing about a project of `demo_portfolio.csv` is
 used to build a training or development example. Code takes projects only from `nlp.data.projects_in("train")` and
 `projects_in("val")`, which leave those projects out, and a unit test checks it. The test files themselves
-(`data/test_claims.csv`, `data/arabic_reports/` and the generator that builds them) were never opened during
-development; only the scoring command and the export of the final outputs read them, and both refuse to run except on
-a clean tree at a tag `m2-final-*`.
+(`data/test_claims.csv`, `data/arabic_reports/` and the generator that builds them) were not read during
+development. The scoring command and the export of the final outputs read them, and both refuse to run except on a
+clean tree at a tag `m2-final-*`; the only other reader is a unit test that reads the project-ID column of the test
+file, to check that every test project is held out (`nlp/tests/test_data_rules.py`).
 
 Development used the val projects: 28 projects with 162 reports (`step1_val_inventory.json`). Training pairs for the
 NLI model used the train projects, 132 of them (`step4_pairs_summary.json`).
@@ -63,7 +64,7 @@ claims, matched to the labeled sentences, then verified).
   Arabic wording to the record's English value through `nlp/config/terms.yaml`. No matching record, or a `none` claim:
   `not_enough_evidence`.
 - **nli-zero-shot.** A published multilingual NLI checkpoint (`MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7`,
-  MIT licence, pinned revision; `step4_train_report.json`) used as it is: the claim sentence is paired with every
+  MIT licence per `settings.yaml`, pinned revision in `step4_train_report.json`) used as it is: the claim sentence is paired with every
   candidate record written as a sentence; the record with the highest 1 - P(neutral) is the one the claim is about if
   it reaches a threshold tau, and the model's entailment or contradiction gives the label.
 - **nli-finetuned.** The same checkpoint fine-tuned for 3 epochs on claim–record pairs from train projects only:
@@ -79,8 +80,9 @@ claims, matched to the labeled sentences, then verified).
   alone often cannot say which table an activity belongs to. When a claim's own kind has no record above tau, the
   project's other item records are tried and the best one decides what is compared, with the value read again from
   the sentence; an owner is then accepted only when the sentence names it. tau = 0.5 was chosen on part A of
-  dev_hard; every value from 0.3 to 0.9 gave the same scores there (`step4_threshold_hybrid.json`), so the threshold
-  did not tune the results.
+  dev_hard; every value from 0.3 to 0.9 gave the same scores there (`step4_threshold_hybrid.json`). That grid was
+  measured on the step 4 hybrid, before the two-table search for status claims and the fallback to other item
+  records were added; the threshold was not chosen again for the delivered version.
 
 The baselines were not tuned to close a gap, and the delivered methods were not tuned until they won.
 
@@ -161,8 +163,8 @@ Development, end to end, for comparison (`freeze_dev_tables.json`; first sight f
 19/20 against 11/20. On the report fields (disbursed, pct, closing, closing_original, rating) both are right on every
 claim. The difference is the item claims: on action statuses, indicators and task claims the baseline pipeline is
 right on 0 of 14 and the delivered system on 13 of 14. The baseline loses them in two ways: regex-v2 types 9 checkable
-sentences `none`, and the rules find no record for 7 more, because the Arabic item names do not match the English
-record names (`test_error_causes.json`). The same ordering held on every development set, unseen dev_probe3
+sentences `none`, and the rules find no record for 7 more, with no record found (`test_error_causes.json`); the item names
+in the test sentences are Arabic and the record names English (`test_error_listing.json`). The same ordering held on every development set, unseen dev_probe3
 included (27/29 against 14/29).
 
 **On labeled claims the hybrid is ahead of the rules baseline, 47/50 against 40/50.** The baseline's errors are
@@ -171,15 +173,16 @@ missed evidence, not invented evidence: its contradicting precision is 1.0 and 9
 
 **The fine-tuned model alone ties the hybrid on labeled test claims, 47/50 each** (macro-F1 0.9355 against 0.9418,
 recall of contradicting 18/20 each). On the hand-written probes it was well behind on labeled claims: 24/32 against
-29/32 on dev_probe and 34/42 against 40/42 on dev_probe2 (`freeze_dev_tables.json`), mostly by misreading numbers and
-dates against the right record. Part of that gap comes from changes to the hybrid made after those two probes were
+29/32 on dev_probe and 34/42 against 40/42 on dev_probe2 (`freeze_dev_tables.json`), 10 of its 16 labeled errors there being the
+right record judged wrongly, 8 of them numbers or dates (`freeze_error_causes.json`, ERROR_ANALYSIS.md). Part of that gap comes from changes to the hybrid made after those two probes were
 read; on unseen dev_probe3 the gap was one claim labeled (27/29 against 28/29). On the test the fine-tuned model is right
-on every disbursed, pct, closing and task_finish claim, and the two methods err on different claims. With 50 claims the test
-cannot separate them. The hybrid stays the delivered verifier because it was chosen before the test, and its
+on every disbursed, pct, closing and task_finish claim, and the two methods err on different claims. One of the hybrid's 47 right verdicts
+(r01_c4) comes from a portfolio task where the test names an action-plan row. With 50 claims the test cannot separate
+them. The hybrid stays the delivered verifier because it was chosen before the test, and its
 comparison step does not depend on the model reading numbers.
 
 **The zero-shot model is below the rules baseline: 35/50 against 40/50.** It is the only verifier that misjudges
-amounts and ratings (disbursed 1/5, rating 2/7) and it calls 8 consistent claims contradicting. Fine-tuning on
+disbursed amounts and ratings (disbursed 1/5, rating 2/7) and it calls 8 consistent claims contradicting. Fine-tuning on
 claim–record pairs from train projects is what makes the NLI model useful here.
 
 **Extraction: llm-v1 46/50 types and 44/50 values against 40/50 and 40/50 for regex-v2.** Both found every labeled
@@ -190,19 +193,23 @@ sentence with no spurious claim.
 The delivered system errs on 3 of 50 claims end to end, and the hybrid on 3 of 50 labeled claims
 (`test_error_causes.json`, `test_error_listing.json`):
 
-- **An owner written in Arabic against an acronym in the records** (r02_c3, r06_c3). The test sentences name the
-  responsible body by its Arabic name; the records hold acronyms. llm-v1 copies the name as written and no table maps
-  it to the acronym, so r02_c3 is compared as text and comes out contradicting although it is consistent. For r06_c3
-  the model scored the right action-plan row as unrelated (1 - P(neutral) = 0.00), below tau, so the verdict is
-  `not_enough_evidence`, on labeled input as well. The training pairs write owners in Latin letters only.
+- **Owners written as Arabic names where the records hold acronyms** (r02_c3, r06_c3). llm-v1 copies the name as
+  written and no table maps it to the acronym, so r02_c3, a right owner, is compared as text and comes out
+  contradicting. r06_c3 is a wrong owner (the sentence names another ministry than the record's MOPIC); the model
+  scored the right action-plan row as unrelated (1 - P(neutral) = 0.00), below tau, so the verdict is
+  `not_enough_evidence`, on labeled input as well, and the contradiction is missed. The training pairs write owners in
+  Latin letters only, which is our reading of why.
 - **A status claim matched to a portfolio task instead of the action-plan row** (r06_c4). Status claims are searched
   in both tables because a sentence often does not say which one it belongs to; here a task of the same project
-  scored higher, and a consistent claim came out contradicting. This is a cost of searching both tables.
-- **A type in the test that the sentence does not support** (r09_c2, labeled only). The sentence says the project is
-  on schedule to close on a date; the test types it `closing_original` and labels it contradicting because the
-  closing was extended. A verifier that takes the given type compares with the original date, which matches, so
-  every verifier is wrong on labeled input. Both extractors typed it `closing`, and both pipelines are right end to
-  end.
+  scored higher, and a consistent claim came out contradicting. This is a cost of searching both tables. The same
+  search gave r01_c4 its right label from a portfolio task where the test names an action-plan row, so one of the
+  right verdicts rests on a record the test does not name.
+- **A claim whose given type leads to the original date** (r09_c2, labeled only). The sentence says the project is
+  on schedule to close on a date; the test types it `closing_original` and labels it contradicting, describing it as
+  an outdated date (the closing was extended). A verifier that takes the given type compares with the original date,
+  which matches, so every verifier is wrong on labeled input. Both extractors typed it `closing`, and both pipelines
+  are right end to end. Our reading is that the sentence presents the date as the current one; this is an
+  interpretation, not a finding that the test is wrong.
 
 No error of the delivered system is a misread number or date, and none involves a `none` claim: all 10 come out
 `not_enough_evidence` for every verifier, including two that llm-v1 typed as indicators. The fine-tuned model alone
@@ -221,7 +228,8 @@ the claim is about implementation progress (5 ratings). llm-v1's six field error
   (dev_probe3).
 - **Seen development sets.** The hybrid was changed after reading the errors of dev_probe and dev_probe2, so its
   scores there are higher than unseen text would give. dev_hard was rewritten the same way as the training pairs.
-- **Owners.** Owners written in another language or form than the records are not mapped. A PMO reader should treat
+- **Owners.** Owners written in another language or form than the records are not mapped, and on the test this
+  produced a wrong contradicting verdict (r02_c3), which no development set had shown. A PMO reader should treat
   an owner verdict with care until a mapping table exists.
 - **Wrong contradicting verdicts.** When the model picks a record that is about something else and it passes tau, a
   claim can come out contradicting (r06_c4 on the test; two such cases on development). Every verdict names the

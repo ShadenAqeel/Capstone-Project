@@ -39,21 +39,30 @@ No claim was missed by either extractor, so the "extraction: missed" column is l
 | Claim | Type | Gold, predicted | Wrong in | Cause |
 |---|---|---|---|---|
 | r02_c3 | action_owner | consistent, contradicting | end to end only | the owner is written in Arabic, the record holds an acronym. llm-v1 read the value as the Arabic name of the organisation; the hybrid chose the row the test names (responsibility ACC) and the rules compared the two as text. Nothing in `nlp/config/` maps an organisation's Arabic name to its acronym (terms.yaml maps ratings and statuses only). On labeled input the claim carries the value ACC from the test file and the hybrid is right |
-| r06_c3 | action_owner | contradicting, not_enough_evidence | labeled and end to end | the owner is written in Arabic (a ministry's full name), the record holds an acronym (MOPIC). The best candidate was the row the test names (the PMU's donor coordination, responsibility), but the model scored it 1 - P(neutral) = 0.00, below tau, so no record was used. The training pairs write owners in Latin letters only (`nlp/verify/pairs.py`), so the model never saw an Arabic owner name against an acronym. End to end the fixed-order count gives "extraction: value" (llm-v1 read the Arabic name), but the verdict and its reason are the same as on labeled input |
+| r06_c3 | action_owner | contradicting, not_enough_evidence | labeled and end to end | a real wrong owner (test error type "wrong owner"): the sentence names, in Arabic, a ministry whose acronym is MODEE (the labeled value), while the record holds MOPIC. The best candidate was the row the test names (the PMU's donor coordination, responsibility), but the model scored it 1 - P(neutral) = 0.00, below tau, so no record was used and the contradiction was missed. The training pairs write owners in Latin letters only (`nlp/verify/pairs.py`), so the model never saw an owner written as an Arabic name against an acronym; that the 0.00 comes from this is our reading, not something the files show. End to end the fixed-order count gives "extraction: value" (llm-v1 read the Arabic name), but the verdict and its reason are the same as on labeled input |
 | r06_c4 | action_status | consistent, contradicting | labeled and end to end | wrong record: the claim is about an action-plan row (status Not Yet Due); the hybrid chose a portfolio task of the same project (demo_portfolio.csv G2, status Completed). Since step 4b a status claim is paired with the status records of both tables, because a sentence alone often cannot say which table an activity is in. This error is a cost of that choice, and it is a wrong contradicting |
-| r09_c2 | closing_original | contradicting, consistent | labeled only | the sentence says the project is on schedule to close on 31 March 2025, which states the current closing date. The test types it closing_original and gives as evidence "orig_closing vs rev_closing" (closing extended to 2027-02-28). A verifier that takes the given type compares with the original closing date, which is 2025-03-31, and answers consistent; the fixed-order count gives "right record, wrong label". End to end, llm-v1 and regex-v2 both typed it closing, the comparison with the revised date gave contradicting, and both pipelines are right |
+| r09_c2 | closing_original | contradicting, consistent | labeled only | the sentence says the project is on schedule to close on 31 March 2025. The test types it closing_original and gives as evidence "orig_closing vs rev_closing" (closing extended to 2027-02-28). A verifier that takes the given type compares with the original closing date, which is 2025-03-31, and answers consistent; the fixed-order count gives "right record, wrong label". End to end, llm-v1 and regex-v2 both typed it closing, the comparison with the revised date gave contradicting, and both pipelines are right. Our reading is that the sentence presents the date as the current closing date, so a verifier cannot be right with the given type unless it ignores the type; the test describes the case as "outdated date (closing extended by an approved change)", and the system's own end-to-end reason says the claim gives the original closing date. The case is reported as an interpretation, not as an error in the test |
 
-What it shows: of the delivered system's three errors, two are owners written in Arabic against acronyms in the
-records and one is a status matched to the wrong table. The two wrong contradicting verdicts (r02_c3, r06_c4) are of
-the kind the development analysis already named: a record that is about something else, or a text value no table
-maps. No error of either is a misread number or date.
+What it shows: of the delivered system's three errors, two are owners written in Arabic where the records hold
+acronyms (r02_c3, a right owner judged wrong; r06_c3, a wrong owner the model did not connect to its row), and one is a
+status matched to the wrong table. Of the two wrong contradicting verdicts, r06_c4 is of the kind the development
+analysis already named (a chosen record that is about something else, as d05-c2 and q01-c6); r02_c3 is new: on
+development, unmapped text values led to not_enough_evidence, never to contradicting. No error of either is a misread
+number or date.
+
+One right verdict also rests on the two-table search: r01_c4 (action_status, gold contradicting). The test names an
+action-plan row (status Delayed); the hybrid, labeled and end to end, used a portfolio task of the same project
+(demo_portfolio.csv A8, status In progress) and got the gold label from it. So the choice that costs r06_c4 also gives
+r01_c4 its right label from a record the test does not name. This is the only such case among the 26 claims whose
+test evidence the error listing shows; for the other 24 claims the listing gives no evidence to check against, so
+other right verdicts from an unnamed record cannot be excluded.
 
 ### nli-finetuned and nli-zero-shot
 
 - **nli-finetuned** errs on r02_c3 (it used the right row, ACC, and read the Arabic name as contradicting it,
   P = 1.00), r06_c3 (no record reached tau, as for the hybrid) and r09_c2 (no record reached tau: best orig_closing,
-  1 - P(neutral) = 0.00). Two of its three are the Arabic-owner cause; it makes no error of r06_c4's kind on this
-  test.
+  1 - P(neutral) = 0.00). Two of its three are the owner claims; it makes no error of r06_c4's kind on this test, and on
+  r01_c4 it used the action-plan row the test names.
 - **nli-zero-shot** errs on 15. 10 use another record than the test names: 5 ratings judged against the PDO rating
   (pdo_curr) where the test names the implementation progress rating (ip_curr), and one each of action_status,
   action_owner, indicator, task_finish and task_status against a neighbouring row. 5 find no record reaching tau: 4
@@ -65,7 +74,8 @@ maps. No error of either is a misread number or date.
   (5 action_status, 2 action_owner, 2 indicator: r01_c3, r01_c4, r02_c3, r03_c3, r04_c3, r05_c3, r06_c3, r06_c4,
   r07_c4). The item names in the test sentences are Arabic translations of English record names (for example the
   indicator "Beneficiaries with access", written as the number of beneficiaries of improved water services), and they
-  reach neither the whole-name rule nor the TF-IDF similarity floor. The tenth is r09_c2, as above. It gives no wrong
+  do not reach the TF-IDF similarity floor (every test item is quoted with «», so the whole-name rule, which runs only
+  for an unquoted name, does not apply; `nlp/verify/rules.py`). The tenth is r09_c2, as above. It gives no wrong
   contradicting verdict.
 - **regex-v2 + rules-tfidf, end to end (16/50)**: 9 are "extraction: type", a checkable sentence typed none and
   answered "The statement is not of a kind the records hold" (4 task_finish, 3 task_status, 2 action_owner: r02_c3,
@@ -77,7 +87,7 @@ maps. No error of either is a misread number or date.
 
 - **llm-v1 (6 of 50 claims with a field error; type 46/50, value 44/50)**:
   - r02_c3, r06_c3 (action_owner, value): the owner read as the Arabic name written in the sentence; the label holds
-    the records' acronym (ACC, MODEE). The prompt asks for the name of the responsible party copied exactly, not
+    an acronym (ACC, which the record holds; MODEE, the named ministry's acronym, which the record does not hold). The prompt asks for the name of the responsible party copied exactly, not
     translated (`nlp/prompts/extract_v1.md`), the code keeps it as written, and no table maps the name.
   - r03_c5, r08_c5 (none typed indicator): a beneficiary satisfaction percentage and a monthly user count, neither
     held by any record. The hybrid still answered not_enough_evidence for both (best candidate 1 - P(neutral) = 0.00).

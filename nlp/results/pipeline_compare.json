@@ -1,5 +1,5 @@
 {
-  "what": "end-to-end pipelines on the development sets; dev_hard is part B only",
+  "what": "end-to-end pipelines on the development sets (dev_hard: part B only) and on the test",
   "sets": {
     "dev_hard": {
       "llm-v1 + hybrid": {
@@ -128,6 +128,69 @@
         "recall_contradicting": 0.4444,
         "consistent_judged_contradicting": "0/13"
       }
+    }
+  },
+  "test": {
+    "llm-v1 + hybrid": {
+      "file": "test_final-system-llm-hybrid_20261206-104433.json",
+      "tag": "m2-final-1",
+      "commit": "d4246af",
+      "dirty": false,
+      "correct": "47/50",
+      "contradicting_found": "19/20",
+      "consistent_judged_contradicting": "2/20",
+      "wrong_claims": [
+        "r02_c3",
+        "r06_c3",
+        "r06_c4"
+      ],
+      "extraction_field_errors": 6,
+      "extraction_field_errors_with_gold_verdict": 4
+    },
+    "regex-v2 + rules-tfidf": {
+      "file": "test_final-system-regex-rules-tfidf_20261206-104433.json",
+      "tag": "m2-final-1",
+      "commit": "d4246af",
+      "dirty": false,
+      "correct": "34/50",
+      "contradicting_found": "11/20",
+      "consistent_judged_contradicting": "0/20",
+      "wrong_claims": [
+        "r01_c3",
+        "r01_c4",
+        "r02_c3",
+        "r02_c4",
+        "r03_c3",
+        "r03_c4",
+        "r04_c3",
+        "r05_c3",
+        "r05_c4",
+        "r06_c3",
+        "r06_c4",
+        "r07_c3",
+        "r07_c4",
+        "r08_c2",
+        "r08_c4",
+        "r10_c4"
+      ],
+      "extraction_field_errors": 10,
+      "extraction_field_errors_with_gold_verdict": 1
+    },
+    "regex-v2 + hybrid": {
+      "file": "test_final-system-regex-hybrid_20261206-164604.json",
+      "tag": "m2-final-2",
+      "commit": "518fcdb",
+      "dirty": false,
+      "correct": "47/50",
+      "contradicting_found": "19/20",
+      "consistent_judged_contradicting": "1/20",
+      "wrong_claims": [
+        "r02_c3",
+        "r06_c3",
+        "r06_c4"
+      ],
+      "extraction_field_errors": 10,
+      "extraction_field_errors_with_gold_verdict": 8
     }
   }
 }

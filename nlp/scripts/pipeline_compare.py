@@ -37,10 +37,30 @@ def row(which: str, label: str) -> dict:
             "consistent_judged_contradicting": f"{sum(d['predicted'] == 'contradicting' for d in consistent)}/{len(consistent)}"}
 
 
+def test_row(path) -> dict:
+    """The same counts from a saved test result file, plus how extraction errors fared. Reads only nlp/results."""
+    run = json.loads(path.read_text(encoding="utf-8"))
+    details = run["verification_details"]
+    right = {d["claim_id"] for d in details if d["predicted"] == d["gold"]}
+    field_errors = {e["claim_id"] for d in run["extraction_details"] for e in d["field_errors"]}
+    contra = [d for d in details if d["gold"] == "contradicting"]
+    consistent = [d for d in details if d["gold"] == "consistent"]
+    return {"file": path.name, "tag": run["repo"]["final_tag"], "commit": run["repo"]["commit"],
+            "dirty": run["repo"]["dirty"], "correct": f"{len(right)}/{len(details)}",
+            "contradicting_found": f"{sum(d['predicted'] == 'contradicting' for d in contra)}/{len(contra)}",
+            "consistent_judged_contradicting":
+                f"{sum(d['predicted'] == 'contradicting' for d in consistent)}/{len(consistent)}",
+            "wrong_claims": sorted(d["claim_id"] for d in details if d["claim_id"] not in right),
+            "extraction_field_errors": len(field_errors),
+            "extraction_field_errors_with_gold_verdict": len(field_errors & right)}
+
+
 def main() -> dict:
-    out = {"what": "end-to-end pipelines on the development sets; dev_hard is part B only", "sets": {}}
+    out = {"what": "end-to-end pipelines on the development sets (dev_hard: part B only) and on the test", "sets": {}}
     for which in SETS:
         out["sets"][which] = {name: row(which, label) for name, label in PIPELINES.items()}
+    test_labels = {name: "final-" + label.split("-", 1)[1].replace("-v4", "") for name, label in PIPELINES.items()}
+    out["test"] = {name: test_row(newest("test", label)) for name, label in test_labels.items()}
     (RESULTS / "pipeline_compare.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     lines = ["| Set | Pipeline | Accuracy (correct/n) | Recall contradicting | Consistent judged contradicting |",
              "|---|---|---|---|---|"]

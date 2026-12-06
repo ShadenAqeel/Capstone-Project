@@ -12,7 +12,8 @@ member1_data/
 ├── train_intake.py      trains the ResNet18 region classifier and evaluates OCR
 ├── models/              region_resnet18.pt (fine-tuned weights)
 ├── results/             classifier_eval.json, ocr_eval.csv
-├── report_sections_8_13.md   report sections 8 (Data) and 13 (Challenges), ready to paste
+├── report_sections_8_13.md      report sections 8 (Data) and 13 (Challenges), English, ready to paste
+├── report_sections_8_13_AR.md   the same sections in Arabic
 └── data/
     ├── projects.csv         267 rows   World Bank project records
     ├── reports.csv        1,337 rows   one row per status report: main training table
@@ -122,29 +123,29 @@ For each page:
 2. **OCR:** EasyOCR, English first, then Arabic + English if confidence is low.
 3. **Regions (OCR pages):** OCR lines are grouped into blocks, and each block is labelled `table` or `text` by a **ResNet18 pretrained on ImageNet and fine-tuned on our report crops** (transfer learning).
 
-Re-train or re-evaluate: `python train_intake.py classifier` (about 10 min on CPU); `python train_intake.py ocr 8` (about 2 min per page on CPU).
+Re-train or re-evaluate: `python train_intake.py download` (100 training PDFs), then `python train_intake.py classifier` (about 10 min on CPU); `python train_intake.py ocr 8` (about 2 min per page on CPU).
 EasyOCR and ResNet weights download automatically the first time.
 
 ### Results
 
-**Region classifier (table vs. text):** 654 training crops from 30 PDFs of train-split projects; tested on 167 crops (76 table, 91 text) from 8 held-out documents of other projects.
+**Region classifier (table vs. text):** 2,026 training crops from 100 PDFs of train-split projects; tested on 167 crops (76 table, 91 text) from 8 held-out documents of other projects.
 
 | Model | Accuracy (clean) | Macro-F1 (clean) | Accuracy (blurred / low-res) |
 |---|---|---|---|
-| ResNet18 fine-tuned (transfer learning) | **98.2%** | **0.982** | **98.2%** |
-| Baseline: logistic regression on 32×32 pixels | 93.4% | 0.933 | 93.4% |
+| ResNet18 fine-tuned (transfer learning) | **99.4%** | **0.994** | **100.0%** |
+| Baseline: logistic regression on 32×32 pixels | 95.2% | 0.951 | 95.2% |
 | Always predict the majority class | 54.5% | — | — |
 
-The damaged test crops really differ from the clean ones; the model gives the same answer on them because it was trained with the same kind of damage.
+The damaged test crops really differ from the clean ones; the model gives the same answers on them because it was trained with the same kind of damage. The test set is small (167 crops from 8 documents), so treat differences of a point or two as noise.
 
-**OCR: numbers recovered from an image page** (the plan's metric: same figures from the text page and its image copy). Scored on 4 pages of the ARDI report, one per variant, because OCR takes 1–12 minutes per page on this CPU.
+**OCR: numbers recovered from an image page** (the plan's metric: same figures from the text page and its image copy). Scored on 32 page images from 8 documents (Jordan, Egypt, Morocco).
 
-| Variant | Numbers on the page | Found by OCR | Text layer only (baseline) |
-|---|---|---|---|
-| clean | 26 | 96% | 0% |
-| blurred | 62 | 60% | 0% |
-| rotated | 12 | 100% | 0% |
-| low_res | 18 | 50% | 0% |
-| **All** | 118 | **70%** | 0% |
+| Variant | Pages | Numbers on the pages | Found by OCR | Text layer only (baseline) |
+|---|---|---|---|---|
+| clean | 8 | 170 | 93% | 0% |
+| rotated | 8 | 179 | 94% | 0% |
+| blurred | 8 | 218 | 50% | 0% |
+| low_res | 8 | 272 | 35% | 0% |
+| **All** | 32 | 839 | **63%** | 0% |
 
 **Readability check:** all 145 pages of the 8 real PDFs were correctly marked as text pages; empty pages are marked `image` and pages with `(cid:..)` or broken encoding are marked `garbled`.

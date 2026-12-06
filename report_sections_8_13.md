@@ -21,7 +21,7 @@ We chose ISRs because they have the same structure as a PMO status report: each 
 | Project records | 267 |
 | Demo portfolio | 4 real Jordanian projects, 32 tasks with dependencies and RACI |
 | Generated Arabic reports | 10 reports, **50 labelled claims** (20 consistent, 20 contradicting, 10 not enough evidence) |
-| Page images (computer vision) | 32 real report pages saved as clean, blurred, rotated and low-resolution images, plus 50 further PDFs for training the region classifier |
+| Page images (computer vision) | 32 real report pages saved as clean, blurred, rotated and low-resolution images, plus 100 further PDFs for training the region classifier |
 
 ## 8.3 Main features
 - **Ratings**, previous and current: progress toward the development objective (PDO) and implementation progress (IP) on a 6-level scale; overall risk on a 4-level scale. Both are also stored as numbers.
@@ -64,10 +64,11 @@ We chose ISRs because they have the same structure as a PMO status report: each 
 
 ## 13.2 Technical challenges
 - **Text extraction noise.** PDF text contains page footers, symbol glyphs and wrapped table cells. These were handled with cleaning rules and position-based column matching, and checked against a report read by hand.
-- **OCR speed and quality.** Without a GPU, OCR takes about 2 minutes per page, so OCR was evaluated on a sample of pages. A single Arabic + English OCR model reads English pages poorly, so the system reads English first and falls back to Arabic when confidence is low.
+- **OCR speed and quality.** Without a GPU, OCR takes about 2 minutes per page (scoring all 32 test images took about an hour). A single Arabic + English OCR model reads English pages poorly, so the system reads English first and falls back to Arabic when confidence is low.
 - **Computer vision labels.** The real reports contain no photos, and their charts are drawn as vectors rather than embedded images. The region classifier was therefore trained on **table vs. text** regions, whose labels come free from the text layer, instead of the planned table / chart / photo classes.
-
-- **Small OCR sample.** OCR accuracy was measured on 4 pages only (70% of numbers recovered overall; blurred and low-resolution pages are the hardest, at 60% and 50%). Results on more pages, and with a GPU, may differ.
+<!--ocr-->
+- **OCR accuracy.** OCR was scored on 32 page images: 63% of the numbers on the page were recovered overall (clean 93%, rotated 94%, blurred 50%, low resolution 35%). Blurred and low-resolution scans are the hardest, and numbers are the part that matters for verification, so a poor scan can still cause a wrong verdict. The pages come from 8 documents, so results on other templates may differ.
+<!--/ocr-->
 
 ## 13.3 Limitations of the solution
 - **Constructed test labels.** The 50 test claims are correct by construction, because each was built from a known record. They are simpler than errors written freely by people, so results on them are likely optimistic.

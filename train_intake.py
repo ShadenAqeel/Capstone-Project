@@ -1,12 +1,13 @@
 """
 train_intake.py - Feature 1 (Member 1): train and evaluate the intake layer.
 
+    python train_intake.py download [N] # download N training PDFs (default 100) into .cache/pdf_train
     python train_intake.py classifier   # fine-tune ResNet18: table vs text regions  -> models/region_resnet18.pt
     python train_intake.py ocr [N]      # OCR N page images, compare with the true text -> results/ocr_eval.csv
 
 Labels are free: the PDFs' text layer tells us where the tables are (pymupdf find_tables) and where the
 text blocks are, so we can cut labelled crops without labelling by hand.
-Train crops come from 50 PDFs of TRAIN-split projects; test crops come from the 8 held-out documents
+Train crops come from 100 PDFs of TRAIN-split projects; test crops come from the 8 held-out documents
 used in data/page_images (other projects), including blurred and low-resolution copies.
 """
 
@@ -20,6 +21,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pymupdf
+import requests
 from PIL import Image, ImageFilter
 
 from intake import LABELS, ocr_lines, readability, to_square
@@ -28,6 +30,25 @@ ROOT = Path(__file__).parent
 RESULTS = ROOT / "results"
 DPI = 100
 random.seed(0)
+
+
+# ----------------------------------------------------------------------------
+# Training PDFs: latest report of train-split projects, half from the newer layout, half from older ones
+# ----------------------------------------------------------------------------
+def download_train_pdfs(n=100):
+    reports = pd.read_csv(ROOT / "data" / "reports.csv", parse_dates=["report_date"])
+    held_out = set(pd.read_csv(ROOT / "data" / "page_images" / "index.csv").project_id)
+    pool = (reports[reports.pdf_url.notna() & (reports.split == "train") & ~reports.project_id.isin(held_out)]
+            .sort_values("report_date").groupby("project_id").tail(1))
+    new, old = pool[pool.report_date >= "2024-03-01"], pool[pool.report_date < "2024-03-01"]
+    chosen = pd.concat([new.head(n // 2), old.sample(min(len(old), n - min(len(new), n // 2)), random_state=1)])
+    folder = ROOT / ".cache" / "pdf_train"
+    folder.mkdir(parents=True, exist_ok=True)
+    for row in chosen.itertuples():
+        path = folder / f"{row.doc_id}.pdf"
+        if not path.exists():
+            path.write_bytes(requests.get(row.pdf_url, timeout=120).content)
+    print(f"{len(list(folder.glob('*.pdf')))} training PDFs in {folder}")
 
 
 # ----------------------------------------------------------------------------
@@ -85,7 +106,7 @@ def train_classifier(epochs=3):
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import accuracy_score, classification_report, f1_score
 
-    train_pdfs = sorted((ROOT / ".cache" / "pdf_train").glob("*.pdf"))[:30]
+    train_pdfs = sorted((ROOT / ".cache" / "pdf_train").glob("*.pdf"))
     test_pdfs = sorted((ROOT / ".cache" / "pdf").glob("*.pdf"))
     x_train, y_train = build_set(train_pdfs)
     x_test, y_test = build_set(test_pdfs)
@@ -167,8 +188,13 @@ def evaluate_ocr(n_pages):
     index = pd.read_csv(ROOT / "data" / "page_images" / "index.csv")
     docs = index.doc_id.unique()[:max(1, n_pages // 4)]
     sample = index[index.doc_id.isin(docs)].head(n_pages)
-    rows = []
+    # resumable: pages already scored in results/ocr_eval.csv are kept and skipped
+    saved = RESULTS / "ocr_eval.csv"
+    rows = pd.read_csv(saved).to_dict("records") if saved.exists() else []
+    done = {r["image_file"] for r in rows}
     for row in sample.itertuples():
+        if row.image_file in done:
+            continue
         image = Image.open(ROOT / "data" / "page_images" / row.image_file)
         start = time.time()
         ocr_text = "\n".join(l["text"] for l in ocr_lines(image))
@@ -188,7 +214,9 @@ def evaluate_ocr(n_pages):
 
 if __name__ == "__main__":
     task = sys.argv[1] if len(sys.argv) > 1 else "classifier"
-    if task == "classifier":
+    if task == "download":
+        download_train_pdfs(int(sys.argv[2]) if len(sys.argv) > 2 else 100)
+    elif task == "classifier":
         train_classifier()
     elif task == "ocr":
         evaluate_ocr(int(sys.argv[2]) if len(sys.argv) > 2 else 8)

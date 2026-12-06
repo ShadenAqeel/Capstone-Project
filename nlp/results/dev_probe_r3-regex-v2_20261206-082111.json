@@ -1,0 +1,311 @@
+{
+  "label": "r3-regex-v2",
+  "set": "dev_probe",
+  "time_utc": "2026-12-06T08:21:11+00:00",
+  "repo": {
+    "commit": "ab89051",
+    "dirty": false,
+    "final_tag": null
+  },
+  "n_claims": 32,
+  "extractor": "nlp.extract.regex_v1:extract",
+  "verifier": "nlp.api:verify",
+  "mode": "gold",
+  "extraction": {
+    "n_gold": 32,
+    "n_predicted": 35,
+    "matched": 32,
+    "spurious": 3,
+    "missed": 0,
+    "detection": {
+      "precision": 0.9143,
+      "recall": 1.0,
+      "f1": 0.9552
+    },
+    "field_accuracy": {
+      "type": 0.375,
+      "value": 0.375,
+      "project": 1.0
+    },
+    "field_end_to_end": {
+      "type": 0.375,
+      "value": 0.375,
+      "project": 1.0
+    },
+    "all_fields_correct": {
+      "matched": 0.375,
+      "end_to_end": 0.375
+    },
+    "reports": 3,
+    "predicted_not_in_text": 0
+  },
+  "extraction_details": [
+    {
+      "report_file": "reports/p01.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "p01-c2",
+          "predicted": {
+            "claim": "وصلت حصة الطاقة المتجددة في مزيج التوليد حاليًا إلى ٧٫٤ بالمئة.",
+            "project": "P154299",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "7.4"
+        },
+        {
+          "claim_id": "p01-c3",
+          "predicted": {
+            "claim": "أما استرداد كلفة التشغيل والصيانة في قطاع المياه فقد ارتفع إلى ستة وتسعين بالمئة حسب آخر قياس.",
+            "project": "P154299",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "96"
+        },
+        {
+          "claim_id": "p01-c4",
+          "predicted": {
+            "claim": "الهدف الموضوع لحصة الغاز من وقود توليد الكهرباء هو خمسة وسبعون في المئة.",
+            "project": "P154299",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "75"
+        },
+        {
+          "claim_id": "p01-c10",
+          "predicted": {
+            "claim": "يستهدف البرنامج رفع كمية المياه العادمة المعالجة المستخدمة لغير الأغراض المنزلية إلى ١٣٥ مليون متر مكعب.",
+            "project": "P154299",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "135000000"
+        },
+        {
+          "claim_id": "p01-c5",
+          "predicted": {
+            "claim": "ما زالت المخاطر الكلية للعملية مصنفة عند مستوى «كبيرة».",
+            "project": "P154299",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "Substantial"
+        },
+        {
+          "claim_id": "p01-c6",
+          "predicted": {
+            "claim": "قيّم فريق البنك سير التنفيذ بأنه مرضٍ إلى حد ما.",
+            "project": "P154299",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "Moderately Satisfactory"
+        },
+        {
+          "claim_id": "p01-c8",
+          "predicted": {
+            "claim": "بلغ عدد العدادات الذكية المركّبة لدى المشتركين ١٢ ألف عداد.",
+            "project": "P154299",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "12000"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/p02.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "p02-c2",
+          "predicted": {
+            "claim": "وصل مجموع المسحوبات من حساب المشروع إلى ٦٫٣٨ مليون دولار.",
+            "project": "P119805",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "disbursed",
+          "gold_value": "6.38"
+        },
+        {
+          "claim_id": "p02-c3",
+          "predicted": {
+            "claim": "كان يُفترض أن ينتهي المشروع أصلًا في الحادي والثلاثين من ديسمبر ٢٠١٣.",
+            "project": "P119805",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "closing_original",
+          "gold_value": "2013-12-31"
+        },
+        {
+          "claim_id": "p02-c6",
+          "predicted": {
+            "claim": "صُنّفت المخاطر الإجمالية للمشروع بأنها مرتفعة.",
+            "project": "P119805",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "High"
+        },
+        {
+          "claim_id": "p02-c8",
+          "predicted": {
+            "claim": "ارتفع عدد القرى الموصولة بشبكة الصرف الصحي إلى ٤٠ قرية.",
+            "project": "P119805",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "40"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/p03.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "p03-c1",
+          "predicted": {
+            "claim": "تأخرت وحدة إدارة البرنامج في رفع تقاريرها نصف السنوية إلى مجلس الوزراء عن تنفيذ مصفوفة الإصلاح.",
+            "project": "P175662",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_status",
+          "gold_value": "Delayed"
+        },
+        {
+          "claim_id": "p03-c2",
+          "predicted": {
+            "claim": "أُنجز التقييم البيئي والاجتماعي الاستراتيجي للاستراتيجية الوطنية للسياحة.",
+            "project": "P175662",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_status",
+          "gold_value": "Completed"
+        },
+        {
+          "claim_id": "p03-c3",
+          "predicted": {
+            "claim": "مسؤولية الإبقاء على مدير برنامج متفرغ ومختصين في الشؤون البيئية والاجتماعية حتى إغلاق البرنامج تقع على MOPIC.",
+            "project": "P175662",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_owner",
+          "gold_value": "MOPIC"
+        },
+        {
+          "claim_id": "p03-c4",
+          "predicted": {
+            "claim": "الجهة المكلفة بتخصيص كوادر بيئية واجتماعية لوحدة الشراكة بين القطاعين العام والخاص هي Ministry of Environment.",
+            "project": "P175662",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_owner",
+          "gold_value": "Ministry of Environment"
+        },
+        {
+          "claim_id": "p03-c5",
+          "predicted": {
+            "claim": "إجراءات ترسية عقد الأشغال الرئيسي ما زالت جارية.",
+            "project": "P175662",
+            "type": "action_status",
+            "value": "In Progress",
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "In progress"
+        },
+        {
+          "claim_id": "p03-c6",
+          "predicted": {
+            "claim": "يُتوقع الانتهاء من تدريب طواقم التنفيذ في ٤ حزيران ٢٠٢٥.",
+            "project": "P175662",
+            "type": "closing",
+            "value": "2025-06-04",
+            "date": null
+          },
+          "gold_type": "task_finish",
+          "gold_value": "2025-06-04"
+        },
+        {
+          "claim_id": "p03-c7",
+          "predicted": {
+            "claim": "أما نظام الرصد فمقرر أن يكتمل تركيبه يوم ٢٥ آب ٢٠٢٥.",
+            "project": "P175662",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_finish",
+          "gold_value": "2025-08-25"
+        },
+        {
+          "claim_id": "p03-c8",
+          "predicted": {
+            "claim": "لم يبدأ العمل بعد على المسح الأساسي.",
+            "project": "P175662",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Not started"
+        },
+        {
+          "claim_id": "p03-c10",
+          "predicted": {
+            "claim": "اكتملت أعمال تأهيل مبنى الأرشيف الحكومي.",
+            "project": "P175662",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Completed"
+        }
+      ]
+    }
+  ]
+}

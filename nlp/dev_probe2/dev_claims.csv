@@ -1,0 +1,43 @@
+claim_id,report_file,project_id,claim_text_ar,claim_type,claimed_value,label,true_value,evidence_file,evidence_ref,error_type,checked_by,template_id,value_text,part
+q01-c1,reports/q01.txt,P073977,بلغ ما صُرف من القرض ١١٦٫٧ مليون دولار حتى نهاية الفترة.,disbursed,116.7,consistent,116.72,reports.csv,26186959:disbursed_m,,,,,P
+q01-c2,reports/q01.txt,P073977,تعادل المبالغ المصروفة ٧٩٫٢٧٪ من إجمالي التمويل.,pct,79.27,contradicting,97.27,reports.csv,26186959:pct_disbursed,swapped_digits,,,,P
+q01-c3,reports/q01.txt,P073977,أُغلق المشروع في الحادي والثلاثين من مارس ٢٠١٦ بعد تمديده عامين.,closing,2016-03-31,consistent,2016-03-31,reports.csv,26186959:rev_closing,,,,,P
+q01-c4,reports/q01.txt,P073977,تلقّى عشرة آلاف مزارع تدريبًا على أساليب الري وترشيد المياه والصرف.,indicator,10000,consistent,10000.00,facts.csv,"26186959|indicator|Farmers trained on irrigation, water saving and drainage techniques|current",,,,,P
+q01-c5,reports/q01.txt,P073977,اكتمل تطوير المراوي في مساحة ٢٨ ألف فدان.,indicator,28000,contradicting,26085.00,facts.csv,26186959|indicator|Area where marwa improvement is completed (feddan)|current,inflated_value,,,,P
+q01-c6,reports/q01.txt,P073977,المستهدف أن يصل تطوير المساقي إلى ٨٥ ألف فدان.,indicator,85000,consistent,85000.00,facts.csv,26186959|indicator|Area where mesqa improvement is under implementation (feddan)|target,,,,,P
+q01-c7,reports/q01.txt,P073977,أُنشئت حتى الآن ٣٨٠ رابطة لمستخدمي المياه على المستوى الثانوي.,indicator,380,contradicting,308,facts.csv,26186959|indicator|No. of established Secondary Level Water Users Associations.|current,swapped_digits,,,,P
+q01-c8,reports/q01.txt,P073977,تقدُّم المشروع نحو هدفه الإنمائي مُرضٍ إلى حد ما.,rating,Moderately Satisfactory,consistent,Moderately Satisfactory,reports.csv,26186959:pdo_curr,,,,,P
+q01-c9,reports/q01.txt,P073977,تُعدّ المخاطر الكلية على المشروع كبيرة.,rating,Substantial,contradicting,Moderate,reports.csv,26186959:risk_curr,overstated_risk,,,,P
+q01-c10,reports/q01.txt,P073977,أشاد المزارعون بتعاون مهندسي الري في المحافظات.,none,,not_enough_evidence,,,,,,,,P
+q01-c11,reports/q01.txt,P073977,وُزّعت ٥٠٠ مضخة تعمل بالطاقة الشمسية على الجمعيات.,indicator,500,not_enough_evidence,,,,item_not_in_records,,,,P
+q02-c1,reports/q02.txt,P125483,صُرف القرض بالكامل، أي مئة بالمئة من قيمته.,pct,100,consistent,100.0,reports.csv,24723061:pct_disbursed,,,,,P
+q02-c2,reports/q02.txt,P125483,بلغت السحوبات ٢٠٥ ملايين دولار.,disbursed,205,contradicting,250.0,reports.csv,24723061:disbursed_m,swapped_digits,,,,P
+q02-c3,reports/q02.txt,P125483,يُغلق القرض في ٣٠ أيلول ٢٠١٥.,closing,2015-09-30,consistent,2015-09-30,reports.csv,24723061:rev_closing,,,,,P
+q02-c4,reports/q02.txt,P125483,وكان الموعد الأصلي للإغلاق ٣٠ حزيران ٢٠١٥.,closing_original,2015-06-30,contradicting,2015-09-30,reports.csv,24723061:orig_closing,wrong_date,,,,P
+q02-c5,reports/q02.txt,P125483,تشكّل الأدوية الجنيسة حاليًا ٦٥٪ من مشتريات وزارة الصحة من الأدوية.,indicator,65,consistent,65.00,facts.csv,24723061|indicator|Share of generic medicines in total medicines purchased by the Ministry of Health|current,,,,,P
+q02-c6,reports/q02.txt,P125483,يحتاج المستثمر اليوم إلى ٢١ يومًا للحصول على التراخيص اللازمة لبدء نشاطه التجاري.,indicator,21,contradicting,12.00,facts.csv,24723061|indicator|to obtain all required licenses to effectively start a business.|current,swapped_digits,,,,P
+q02-c7,reports/q02.txt,P125483,بلغ مؤشر فاعلية ديوان المحاسبة ٧١٫٩ في آخر قياس.,indicator,71.9,consistent,71.90,facts.csv,24723061|indicator|Strengthened effectiveness of the Audit Bureau|current,,,,,P
+q02-c8,reports/q02.txt,P125483,حصل أداء التنفيذ على تقييم «مرضٍ».,rating,Satisfactory,contradicting,Moderately Satisfactory,reports.csv,24723061:ip_curr,overstated_rating,,,,P
+q02-c9,reports/q02.txt,P125483,مستوى المخاطر الإجمالي متوسط.,rating,Moderate,consistent,Moderate,reports.csv,24723061:risk_curr,,,,,P
+q02-c10,reports/q02.txt,P125483,ناقش الوفد مع وزارة التخطيط أولويات المرحلة التالية.,none,,not_enough_evidence,,,,,,,,P
+q02-c11,reports/q02.txt,P125483,اكتمل إعداد وثائق العطاء الخاصة بنظام الأرشفة.,task_status,Completed,not_enough_evidence,,,,no_task_table,,,,P
+q03-c1,reports/q03.txt,P172809,عملية انتقاء مكتب الاستشارات الذي سيشرف على الأشغال لم تنتهِ بعد وهي متواصلة.,task_status,In progress,consistent,In progress,dev_portfolio.csv,DA2:status,,,,,P
+q03-c2,reports/q03.txt,P172809,ويُرتقب أن يُحسم اختيار الاستشاري المشرف في ١٥ أبريل ٢٠٢٥.,task_finish,2025-04-15,consistent,2025-04-15,dev_portfolio.csv,DA2:planned_finish,,,,,P
+q03-c3,reports/q03.txt,P172809,حُدد يوم ٢٨ شتنبر ٢٠٢٥ موعدًا لإسناد صفقة الأشغال الرئيسية.,task_finish,2025-09-28,contradicting,2025-11-28,dev_portfolio.csv,DA4:planned_finish,wrong_finish_date,,,,P
+q03-c4,reports/q03.txt,P172809,ما زال إعداد ملفات طلب العروض قيد الإنجاز.,task_status,In progress,contradicting,Completed,dev_portfolio.csv,DA1:status,understated_status,,,,P
+q03-c5,reports/q03.txt,P172809,لم يُشرع بعدُ في تركيب منظومة التتبع.,task_status,Not started,consistent,Not started,dev_portfolio.csv,DA6:status,,,,,P
+q03-c6,reports/q03.txt,P172809,تنتهي الدورات التكوينية لفائدة الأطر المنفذة يوم ٣ يونيو ٢٠٢٦.,task_finish,2026-06-03,contradicting,2026-03-06,dev_portfolio.csv,DA5:planned_finish,swapped_day_month,,,,P
+q03-c7,reports/q03.txt,P172809,بلغت نسبة الصرف ٥٨٪.,pct,58,consistent,58.32,reports.csv,34456423:pct_disbursed,,,,,P
+q03-c8,reports/q03.txt,P172809,ووصلت المبالغ المصروفة إلى ٤٣٧٫٤ مليون دولار.,disbursed,437.4,consistent,437.42,reports.csv,34456423:disbursed_m,,,,,P
+q03-c9,reports/q03.txt,P172809,ينتهي المشروع في ٣١ دجنبر ٢٠٢٦.,closing,2026-12-31,contradicting,2026-06-30,reports.csv,34456423:rev_closing,wrong_date,,,,P
+q03-c10,reports/q03.txt,P172809,التقدم نحو الهدف الإنمائي للمشروع مُرضٍ.,rating,Satisfactory,consistent,Satisfactory,reports.csv,34456423:pdo_curr,,,,,P
+q03-c11,reports/q03.txt,P172809,اكتملت حملة التواصل مع الأسر المستفيدة.,task_status,Completed,not_enough_evidence,,,,item_not_in_records,,,,P
+q03-c12,reports/q03.txt,P172809,عبّرت الوزارة عن ارتياحها لوتيرة التنسيق مع فريق البنك.,none,,not_enough_evidence,,,,,,,,P
+q04-c1,reports/q04.txt,P175662,نشر سجلات شكاوى المشتريات عبر منصة الشراء الإلكتروني لا يزال قيد التنفيذ.,action_status,In Progress,consistent,In Progress,facts.csv,"34448527|action_plan|Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.|status",,,,,P
+q04-c2,reports/q04.txt,P175662,استكملت وحدة إدارة البرنامج تعيين مدير متفرغ ومختصين بيئي واجتماعي ومختص متابعة وتقييم.,action_status,Completed,contradicting,Delayed,facts.csv,"34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|status",premature_completion,,,,P
+q04-c3,reports/q04.txt,P175662,إعداد التقييم البيئي والاجتماعي الاستراتيجي لاستراتيجية السياحة من مسؤولية MoTA.,action_owner,MoTA,consistent,MoTA,facts.csv,"34448527|action_plan|Conduct Strategic Environmental and Social Assessment of National Tourism Strategy based on agreed TOR, including consultations|responsibility",,,,,P
+q04-c4,reports/q04.txt,P175662,رفع التقارير نصف السنوية عن مصفوفة الإصلاح إلى مجلس الوزراء مهمة موكلة إلى MOPIC.,action_owner,MOPIC,contradicting,PMU,facts.csv,34448527|action_plan|The PMU to submit bi-annual progress reports to Cabinet on the implementation of the Reform Matrix.|responsibility,wrong_owner,,,,P
+q04-c5,reports/q04.txt,P175662,أصبح لدى وحدة الشراكة بين القطاعين العام والخاص كادر مخصص للشؤون البيئية والاجتماعية.,action_status,Completed,consistent,Completed,facts.csv,34448527|action_plan|PPP Unit should have dedicated E&S resources|status,,,,,P
+q04-c6,reports/q04.txt,P175662,أُلغي الإجراء الخاص بإنشاء صندوق لضمان القروض الصغيرة.,action_status,Dropped,not_enough_evidence,,,,item_not_in_records,,,,P
+q04-c7,reports/q04.txt,P175662,تقييم سير التنفيذ غير مرضٍ.,rating,Unsatisfactory,contradicting,Moderately Satisfactory,reports.csv,34448527:ip_curr,understated_rating,,,,P
+q04-c8,reports/q04.txt,P175662,الموعد الأصلي لإغلاق البرنامج هو الثلاثون من حزيران ٢٠٢٨.,closing_original,2028-06-30,consistent,2028-06-30,reports.csv,34448527:orig_closing,,,,,P

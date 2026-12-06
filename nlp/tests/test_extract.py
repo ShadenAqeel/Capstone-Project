@@ -179,3 +179,34 @@ def test_the_satisfaction_scale_wins_over_the_risk_scale():
 def test_the_verb_forms_of_delayed():
     assert C.parse_value("task_status", "تأخّر", "تأخّر تسليم المعدات.") == "Delayed"
     assert C.parse_value("action_status", "تأخرت", "تأخرت اللجنة في إصدار القرار.") == "Delayed"
+
+
+# ---------------------------------------------------------------- part 1b: status wordings from general usage
+# Invented sentences, one per form; each form is in both genders and, where Arabic has one, active and passive.
+
+@pytest.mark.parametrize("sentence, expected", [
+    ("العمل متواصل على تجهيز المختبر.", "In Progress"), ("الأعمال متواصلة في الموقع.", "In Progress"),
+    ("التدريب مستمر حتى الآن.", "In Progress"), ("المراجعة مستمرة.", "In Progress"),
+    ("ما زال التوريد جاريًا.", "In Progress"), ("لا تزال المراجعة جارية.", "In Progress"),
+    ("التصميم جارٍ تنفيذه.", "In Progress"), ("الخطة جارٍ تنفيذها.", "In Progress"),
+    ("يتواصل العمل على الدليل.", "In Progress"), ("تستمر أعمال الحفر.", "In Progress"),
+    ("استُكمل إعداد الدليل.", "Completed"), ("استكملت الوحدة الدراسة.", "Completed"),
+    ("أُنجز التقييم.", "Completed"), ("أنجزت اللجنة التقرير.", "Completed"),
+    ("تم إنجاز المسح الميداني.", "Completed"), ("تم استكمال التوريد.", "Completed"), ("تم تنفيذها بالكامل.", "Completed"),
+    ("تم الانتهاء من التركيب.", "Completed"), ("انتهى العمل على النظام.", "Completed"), ("انتهت أعمال الصيانة.", "Completed"),
+    ("فرغ الفريق من المراجعة.", "Completed"), ("فرغت الوزارة من الإجراءات.", "Completed"),
+    ("لم يُشرع في التنفيذ.", "Not started"), ("لم تشرع الوحدة في الحملة.", "Not started"),
+    ("لم ينطلق البرنامج.", "Not started"), ("لم تنطلق الحملة.", "Not started"),
+    ("لم يباشر المقاول الأعمال.", "Not started"), ("لم تباشر الشركة العمل.", "Not started"),
+    ("أُلغي العقد.", "Dropped"), ("أُلغيت الدورة.", "Dropped"), ("أُسقط البند من الخطة.", "Dropped"),
+    ("أُسقطت المرحلة الثانية.", "Dropped"), ("تم إسقاطه من الخطة.", "Dropped"),
+    ("المشروع الفرعي متعثر.", "Delayed"), ("الأعمال متعثرة.", "Delayed"), ("تعثّرت أعمال البناء.", "Delayed"),
+])
+def test_status_wordings_from_general_usage(sentence, expected):
+    assert C.parse_value("task_status", None, sentence) == expected
+    assert C.parse_value("action_status", None, sentence) == expected
+
+
+@pytest.mark.parametrize("sentence", ["لم يتم إنجاز المسح.", "يتم تنفيذ الخطة على مراحل."])
+def test_a_negated_or_present_tense_tam_is_no_completed(sentence):
+    assert C.parse_value("task_status", None, sentence) != "Completed"

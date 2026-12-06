@@ -1,0 +1,30 @@
+claim_id,report_file,project_id,claim_text_ar,claim_type,claimed_value,label,true_value,evidence_file,evidence_ref,error_type,checked_by,template_id,value_text,part
+s01-c1,reports/s01.txt,P070958,صُرف من القرض نحو ١٨ مليون دولار.,disbursed,18,consistent,17.8,reports.csv,23124581:disbursed_m,,,,,P
+s01-c2,reports/s01.txt,P070958,وهو ما يمثل ٩٨ في المئة من قيمة القرض.,pct,98,contradicting,89.0,reports.csv,23124581:pct_disbursed,swapped_digits,,,,P
+s01-c3,reports/s01.txt,P070958,وسيُقفل المشروع نهائيًا في ٣١ كانون الأول ٢٠١٤.,closing,2014-12-31,consistent,2014-12-31,reports.csv,23124581:rev_closing,,,,,P
+s01-c4,reports/s01.txt,P070958,علمًا بأن موعد الإغلاق الأصلي كان ٣١ كانون الأول ٢٠١١.,closing_original,2011-12-31,consistent,2011-12-31,reports.csv,23124581:orig_closing,,,,,P
+s01-c5,reports/s01.txt,P070958,ثمانون بالمئة من مشاريع البلديات حققت النتائج المرجوة منها.,indicator,80,consistent,80.00,facts.csv,23124581|indicator|Percentage of municipal projects that achieve their inteded result target|current,,,,,P
+s01-c6,reports/s01.txt,P070958,عقدت الوزارة وبنك تنمية المدن والقرى خمس ورش عمل لموظفي البلديات حول المالية البلدية.,indicator,5,contradicting,3.00,facts.csv,23124581|indicator|Number of workshops for municipal staff held by MOMA/CVDB to promote municipal finance|current,inflated_value,,,,P
+s01-c7,reports/s01.txt,P070958,يُقيَّم تحقيق الهدف الإنمائي بأنه مُرضٍ.,rating,Satisfactory,contradicting,Moderately Satisfactory,reports.csv,23124581:pdo_curr,overstated_rating,,,,P
+s01-c8,reports/s01.txt,P070958,أما المخاطر الإجمالية فمتوسطة.,rating,Moderate,consistent,Moderate,reports.csv,23124581:risk_curr,,,,,P
+s01-c9,reports/s01.txt,P070958,تأخر صدور محضر الاجتماع الأخير مع البلديات.,none,,not_enough_evidence,,,,,,,,P
+s01-c10,reports/s01.txt,P070958,حصلت ٤٥ بلدية على منح لتطوير الأسواق الشعبية.,indicator,45,not_enough_evidence,,,,item_not_in_records,,,,P
+s02-c1,reports/s02.txt,P177932,المسح الأساسي جارٍ تنفيذه في الميدان.,task_status,In progress,consistent,In progress,dev_portfolio.csv,DC3:status,,,,,P
+s02-c2,reports/s02.txt,P177932,ويُنتظر أن تُستكمل أعمال المسح الأساسي في ١٥ مارس ٢٠٢٥.,task_finish,2025-03-15,contradicting,2025-03-05,dev_portfolio.csv,DC3:planned_finish,wrong_finish_date,,,,P
+s02-c3,reports/s02.txt,P177932,تمت ترسية عقد الأشغال الرئيسي على المقاول الفائز.,task_status,Completed,contradicting,Not started,dev_portfolio.csv,DC4:status,premature_completion,,,,P
+s02-c4,reports/s02.txt,P177932,فُرغ من اختيار الاستشاري الذي سيتولى الإشراف.,task_status,Completed,consistent,Completed,dev_portfolio.csv,DC2:status,,,,,P
+s02-c5,reports/s02.txt,P177932,الموعد المحدد لإتمام تركيب نظام المتابعة هو ٢٩ ديسمبر ٢٠٢٥.,task_finish,2025-12-29,consistent,2025-12-29,dev_portfolio.csv,DC6:planned_finish,,,,,P
+s02-c6,reports/s02.txt,P177932,تدريب موظفي التنفيذ لم يبدأ حتى الآن.,task_status,Not started,consistent,Not started,dev_portfolio.csv,DC5:status,,,,,P
+s02-c7,reports/s02.txt,P177932,نسبة الصرف حتى الآن ٠٫٢٥٪ فقط.,pct,0.25,consistent,0.25,reports.csv,34452483:pct_disbursed,,,,,P
+s02-c8,reports/s02.txt,P177932,وبلغ المصروف ١٠ ملايين دولار.,disbursed,10,contradicting,1.0,reports.csv,34452483:disbursed_m,inflated_amount,,,,P
+s02-c9,reports/s02.txt,P177932,تاريخ إغلاق المشروع ٢٨ سبتمبر ٢٠٢٩.,closing,2029-09-28,consistent,2029-09-28,reports.csv,34452483:rev_closing,,,,,P
+s02-c10,reports/s02.txt,P177932,سير التنفيذ غير مُرضٍ إلى حد ما.,rating,Moderately Unsatisfactory,contradicting,Moderately Satisfactory,reports.csv,34452483:ip_curr,understated_rating,,,,P
+s02-c11,reports/s02.txt,P177932,ما زالت المشاورات مع هيئة الموانئ مستمرة.,none,,not_enough_evidence,,,,,,,,P
+s02-c12,reports/s02.txt,P177932,اكتملت دراسة الأثر المروري للمحور الجديد.,task_status,Completed,not_enough_evidence,,,,item_not_in_records,,,,P
+s03-c1,reports/s03.txt,P102527,صُرف مبلغ المنحة كاملًا وقدره ٢٫١ مليون دولار.,disbursed,2.1,consistent,2.1,reports.csv,15623516:disbursed_m,,,,,P
+s03-c2,reports/s03.txt,P102527,أُغلقت المنحة في ٣١ غشت ٢٠١١.,closing,2011-08-31,contradicting,2011-12-31,reports.csv,15623516:rev_closing,wrong_date,,,,P
+s03-c3,reports/s03.txt,P102527,وكان إغلاقها مقررًا في الأصل يوم ٢٩ يناير ٢٠٠٨.,closing_original,2008-01-29,contradicting,2007-01-29,reports.csv,15623516:orig_closing,wrong_year,,,,P
+s03-c4,reports/s03.txt,P102527,أداء التنفيذ مُرضٍ.,rating,Satisfactory,consistent,Satisfactory,reports.csv,15623516:ip_curr,,,,,P
+s03-c5,reports/s03.txt,P102527,المخاطر الإجمالية منخفضة.,rating,Low,not_enough_evidence,,,,record_value_empty,,,,P
+s03-c6,reports/s03.txt,P102527,استفادت ١١ ألف أسرة من الربط بشبكة الماء الصالح للشرب.,indicator,11000,not_enough_evidence,,,,no_indicator_rows,,,,P
+s03-c7,reports/s03.txt,P102527,نوّهت الجماعات المحلية بجودة التنسيق مع المكتب الوطني.,none,,not_enough_evidence,,,,,,,,P

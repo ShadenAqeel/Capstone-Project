@@ -1,0 +1,23 @@
+{
+  "what": "dev_probe_fz2-system-regex-rules-tfidf-v4_20261206-103015: evidence row chosen equals the gold evidence_ref",
+  "by_type": {
+    "action_owner": "0/2",
+    "action_status": "0/2",
+    "closing": "2/2",
+    "closing_original": "1/2",
+    "disbursed": "2/3",
+    "indicator": "0/4",
+    "pct": "2/2",
+    "rating": "2/5",
+    "task_finish": "0/2",
+    "task_status": "0/2"
+  },
+  "total": "9/26",
+  "right_label_wrong_row": [
+    {
+      "claim_id": "p03-c6",
+      "gold_ref": "DB5:planned_finish",
+      "used_ref": "34448527:rev_closing"
+    }
+  ]
+}

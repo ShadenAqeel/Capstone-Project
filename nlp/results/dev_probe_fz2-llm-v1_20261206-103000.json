@@ -1,0 +1,87 @@
+{
+  "label": "fz2-llm-v1",
+  "set": "dev_probe",
+  "time_utc": "2026-12-06T10:29:59+00:00",
+  "repo": {
+    "commit": "bbc6398",
+    "dirty": false,
+    "final_tag": null
+  },
+  "n_claims": 32,
+  "extractor": "nlp.extract.llm_v1:extract",
+  "verifier": "nlp.api:verify",
+  "mode": "gold",
+  "extraction": {
+    "n_gold": 32,
+    "n_predicted": 32,
+    "matched": 32,
+    "spurious": 0,
+    "missed": 0,
+    "detection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "field_accuracy": {
+      "type": 0.9375,
+      "value": 0.9375,
+      "project": 1.0
+    },
+    "field_end_to_end": {
+      "type": 0.9375,
+      "value": 0.9375,
+      "project": 1.0
+    },
+    "all_fields_correct": {
+      "matched": 0.9375,
+      "end_to_end": 0.9375
+    },
+    "reports": 3,
+    "predicted_not_in_text": 0
+  },
+  "extraction_details": [
+    {
+      "report_file": "reports/p01.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/p02.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/p03.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "p03-c1",
+          "predicted": {
+            "claim": "تأخرت وحدة إدارة البرنامج في رفع تقاريرها نصف السنوية إلى مجلس الوزراء عن تنفيذ مصفوفة الإصلاح.",
+            "project": "P175662",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_status",
+          "gold_value": "Delayed"
+        },
+        {
+          "claim_id": "p03-c2",
+          "predicted": {
+            "claim": "أُنجز التقييم البيئي والاجتماعي الاستراتيجي للاستراتيجية الوطنية للسياحة.",
+            "project": "P175662",
+            "type": "task_status",
+            "value": "Completed",
+            "date": null
+          },
+          "gold_type": "action_status",
+          "gold_value": "Completed"
+        }
+      ]
+    }
+  ]
+}

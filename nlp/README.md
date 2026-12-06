@@ -63,7 +63,9 @@ A claim is `{claim, project, type, value, date}`: the sentence as written, the W
 (or `None`), one of the claim types of `nlp/schema.py`, the value in its record form (a number, an ISO date or text;
 `None` when the text does not state one) and `date` (`None` for now). A verdict is `{label, evidence, reason}`:
 `consistent`, `contradicting` or `not_enough_evidence`; the record used as `{file, ref, value}` or `None`; one
-sentence for a PMO reader. Missing evidence is never `contradicting`.
+sentence for a PMO reader. When no record is found the label is `not_enough_evidence`, never `contradicting`; but a
+record the model finds relevant may be the wrong one, and then a claim can come out `contradicting` (nlp/RESULTS.md,
+the known risk of part 1c, and nlp/ERROR_ANALYSIS.md).
 
 The evidence is read from `data/` (`reports.csv`, `facts.csv`, `demo_portfolio.csv`) and the development task table.
 Two assumptions are open with the team and written in `settings.yaml` (`final.assumptions`): a project's latest

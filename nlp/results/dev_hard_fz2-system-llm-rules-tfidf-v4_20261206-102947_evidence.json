@@ -1,0 +1,17 @@
+{
+  "what": "dev_hard_fz2-system-llm-rules-tfidf-v4_20261206-102947: evidence row chosen equals the gold evidence_ref",
+  "by_type": {
+    "action_owner": "0/4",
+    "action_status": "0/4",
+    "closing": "10/10",
+    "closing_original": "10/10",
+    "disbursed": "10/10",
+    "indicator": "0/10",
+    "pct": "10/10",
+    "rating": "5/10",
+    "task_finish": "0/5",
+    "task_status": "1/6"
+  },
+  "total": "46/79",
+  "right_label_wrong_row": []
+}

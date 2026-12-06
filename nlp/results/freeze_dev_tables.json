@@ -1,11 +1,11 @@
 {
-  "what": "development tables at the freeze: labels fz-*",
+  "what": "development tables at the freeze: labels fz2-*",
   "sets": {
     "dev_hard": {
       "extraction": {
         "llm-v1": {
-          "file": "dev_hard_fz-llm-v1_20261206-102007.json",
-          "commit": "77c997a",
+          "file": "dev_hard_fz2-llm-v1_20261206-102943.json",
+          "commit": "bbc6398",
           "dirty": false,
           "precision": 1.0,
           "recall": 1.0,
@@ -17,8 +17,8 @@
           "part_b_type_and_value": "51/53"
         },
         "regex-v2": {
-          "file": "dev_hard_fz-regex-v2_20261206-102008.json",
-          "commit": "77c997a",
+          "file": "dev_hard_fz2-regex-v2_20261206-102944.json",
+          "commit": "bbc6398",
           "dirty": false,
           "precision": 0.8438,
           "recall": 1.0,
@@ -33,8 +33,8 @@
       "verification": {
         "rules-tfidf (baseline)": {
           "labeled": {
-            "file": "dev_hard_fz-rules-tfidf-v4_20261206-102009.json",
-            "commit": "77c997a",
+            "file": "dev_hard_fz2-rules-tfidf-v4_20261206-102945.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "76/108",
             "accuracy": 0.7037,
@@ -74,8 +74,8 @@
             }
           },
           "end_to_end_llm_v1": {
-            "file": "dev_hard_fz-system-llm-rules-tfidf-v4_20261206-102011.json",
-            "commit": "77c997a",
+            "file": "dev_hard_fz2-system-llm-rules-tfidf-v4_20261206-102947.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "75/108",
             "accuracy": 0.6944,
@@ -115,8 +115,8 @@
             }
           },
           "end_to_end_regex_v2": {
-            "file": "dev_hard_fz-system-regex-rules-tfidf-v4_20261206-102023.json",
-            "commit": "77c997a",
+            "file": "dev_hard_fz2-system-regex-rules-tfidf-v4_20261206-102959.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "66/108",
             "accuracy": 0.6111,
@@ -158,8 +158,8 @@
         },
         "nli-zero-shot": {
           "labeled": {
-            "file": "dev_hard_fz-nli-zero-shot_20261206-102012.json",
-            "commit": "77c997a",
+            "file": "dev_hard_fz2-nli-zero-shot_20261206-102948.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "76/108",
             "accuracy": 0.7037,
@@ -199,8 +199,8 @@
             }
           },
           "end_to_end_llm_v1": {
-            "file": "dev_hard_fz-system-llm-nli-zero-shot_20261206-102014.json",
-            "commit": "77c997a",
+            "file": "dev_hard_fz2-system-llm-nli-zero-shot_20261206-102950.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "76/108",
             "accuracy": 0.7037,
@@ -242,8 +242,8 @@
         },
         "nli-finetuned": {
           "labeled": {
-            "file": "dev_hard_fz-nli-finetuned_20261206-102016.json",
-            "commit": "77c997a",
+            "file": "dev_hard_fz2-nli-finetuned_20261206-102952.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "104/108",
             "accuracy": 0.963,
@@ -283,8 +283,8 @@
             }
           },
           "end_to_end_llm_v1": {
-            "file": "dev_hard_fz-system-llm-nli-finetuned_20261206-102018.json",
-            "commit": "77c997a",
+            "file": "dev_hard_fz2-system-llm-nli-finetuned_20261206-102954.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "104/108",
             "accuracy": 0.963,
@@ -326,8 +326,8 @@
         },
         "hybrid (delivered)": {
           "labeled": {
-            "file": "dev_hard_fz-hybrid_20261206-102020.json",
-            "commit": "77c997a",
+            "file": "dev_hard_fz2-hybrid_20261206-102956.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "106/108",
             "accuracy": 0.9815,
@@ -367,8 +367,8 @@
             }
           },
           "end_to_end_llm_v1": {
-            "file": "dev_hard_fz-system-llm-hybrid_20261206-102022.json",
-            "commit": "77c997a",
+            "file": "dev_hard_fz2-system-llm-hybrid_20261206-102958.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "103/108",
             "accuracy": 0.9537,
@@ -413,8 +413,8 @@
     "dev_probe": {
       "extraction": {
         "llm-v1": {
-          "file": "dev_probe_fz-llm-v1_20261206-102024.json",
-          "commit": "77c997a",
+          "file": "dev_probe_fz2-llm-v1_20261206-103000.json",
+          "commit": "bbc6398",
           "dirty": false,
           "precision": 1.0,
           "recall": 1.0,
@@ -425,8 +425,8 @@
           "all_fields": 0.9375
         },
         "regex-v2": {
-          "file": "dev_probe_fz-regex-v2_20261206-102024.json",
-          "commit": "77c997a",
+          "file": "dev_probe_fz2-regex-v2_20261206-103000.json",
+          "commit": "bbc6398",
           "dirty": false,
           "precision": 0.9143,
           "recall": 1.0,
@@ -440,8 +440,8 @@
       "verification": {
         "rules-tfidf (baseline)": {
           "labeled": {
-            "file": "dev_probe_fz-rules-tfidf-v4_20261206-102025.json",
-            "commit": "77c997a",
+            "file": "dev_probe_fz2-rules-tfidf-v4_20261206-103001.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "20/32",
             "accuracy": 0.625,
@@ -462,8 +462,8 @@
             }
           },
           "end_to_end_llm_v1": {
-            "file": "dev_probe_fz-system-llm-rules-tfidf-v4_20261206-102027.json",
-            "commit": "77c997a",
+            "file": "dev_probe_fz2-system-llm-rules-tfidf-v4_20261206-103003.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "20/32",
             "accuracy": 0.625,
@@ -484,8 +484,8 @@
             }
           },
           "end_to_end_regex_v2": {
-            "file": "dev_probe_fz-system-regex-rules-tfidf-v4_20261206-102040.json",
-            "commit": "77c997a",
+            "file": "dev_probe_fz2-system-regex-rules-tfidf-v4_20261206-103015.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "16/32",
             "accuracy": 0.5,
@@ -508,8 +508,8 @@
         },
         "nli-zero-shot": {
           "labeled": {
-            "file": "dev_probe_fz-nli-zero-shot_20261206-102028.json",
-            "commit": "77c997a",
+            "file": "dev_probe_fz2-nli-zero-shot_20261206-103004.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "19/32",
             "accuracy": 0.5938,
@@ -530,8 +530,8 @@
             }
           },
           "end_to_end_llm_v1": {
-            "file": "dev_probe_fz-system-llm-nli-zero-shot_20261206-102030.json",
-            "commit": "77c997a",
+            "file": "dev_probe_fz2-system-llm-nli-zero-shot_20261206-103006.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "18/32",
             "accuracy": 0.5625,
@@ -554,8 +554,8 @@
         },
         "nli-finetuned": {
           "labeled": {
-            "file": "dev_probe_fz-nli-finetuned_20261206-102032.json",
-            "commit": "77c997a",
+            "file": "dev_probe_fz2-nli-finetuned_20261206-103008.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "24/32",
             "accuracy": 0.75,
@@ -576,8 +576,8 @@
             }
           },
           "end_to_end_llm_v1": {
-            "file": "dev_probe_fz-system-llm-nli-finetuned_20261206-102034.json",
-            "commit": "77c997a",
+            "file": "dev_probe_fz2-system-llm-nli-finetuned_20261206-103010.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "23/32",
             "accuracy": 0.7188,
@@ -600,8 +600,8 @@
         },
         "hybrid (delivered)": {
           "labeled": {
-            "file": "dev_probe_fz-hybrid_20261206-102036.json",
-            "commit": "77c997a",
+            "file": "dev_probe_fz2-hybrid_20261206-103012.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "29/32",
             "accuracy": 0.9062,
@@ -622,8 +622,8 @@
             }
           },
           "end_to_end_llm_v1": {
-            "file": "dev_probe_fz-system-llm-hybrid_20261206-102038.json",
-            "commit": "77c997a",
+            "file": "dev_probe_fz2-system-llm-hybrid_20261206-103014.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "29/32",
             "accuracy": 0.9062,
@@ -649,8 +649,8 @@
     "dev_probe2": {
       "extraction": {
         "llm-v1": {
-          "file": "dev_probe2_fz-llm-v1_20261206-102040.json",
-          "commit": "77c997a",
+          "file": "dev_probe2_fz2-llm-v1_20261206-103016.json",
+          "commit": "bbc6398",
           "dirty": false,
           "precision": 1.0,
           "recall": 1.0,
@@ -661,8 +661,8 @@
           "all_fields": 0.8095
         },
         "regex-v2": {
-          "file": "dev_probe2_fz-regex-v2_20261206-102040.json",
-          "commit": "77c997a",
+          "file": "dev_probe2_fz2-regex-v2_20261206-103016.json",
+          "commit": "bbc6398",
           "dirty": false,
           "precision": 0.913,
           "recall": 1.0,
@@ -676,8 +676,8 @@
       "verification": {
         "rules-tfidf (baseline)": {
           "labeled": {
-            "file": "dev_probe2_fz-rules-tfidf-v4_20261206-102042.json",
-            "commit": "77c997a",
+            "file": "dev_probe2_fz2-rules-tfidf-v4_20261206-103017.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "24/42",
             "accuracy": 0.5714,
@@ -698,8 +698,8 @@
             }
           },
           "end_to_end_llm_v1": {
-            "file": "dev_probe2_fz-system-llm-rules-tfidf-v4_20261206-102043.json",
-            "commit": "77c997a",
+            "file": "dev_probe2_fz2-system-llm-rules-tfidf-v4_20261206-103019.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "24/42",
             "accuracy": 0.5714,
@@ -720,8 +720,8 @@
             }
           },
           "end_to_end_regex_v2": {
-            "file": "dev_probe2_fz-system-regex-rules-tfidf-v4_20261206-102056.json",
-            "commit": "77c997a",
+            "file": "dev_probe2_fz2-system-regex-rules-tfidf-v4_20261206-103032.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "17/42",
             "accuracy": 0.4048,
@@ -744,8 +744,8 @@
         },
         "nli-zero-shot": {
           "labeled": {
-            "file": "dev_probe2_fz-nli-zero-shot_20261206-102045.json",
-            "commit": "77c997a",
+            "file": "dev_probe2_fz2-nli-zero-shot_20261206-103020.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "25/42",
             "accuracy": 0.5952,
@@ -766,8 +766,8 @@
             }
           },
           "end_to_end_llm_v1": {
-            "file": "dev_probe2_fz-system-llm-nli-zero-shot_20261206-102046.json",
-            "commit": "77c997a",
+            "file": "dev_probe2_fz2-system-llm-nli-zero-shot_20261206-103022.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "23/42",
             "accuracy": 0.5476,
@@ -790,8 +790,8 @@
         },
         "nli-finetuned": {
           "labeled": {
-            "file": "dev_probe2_fz-nli-finetuned_20261206-102048.json",
-            "commit": "77c997a",
+            "file": "dev_probe2_fz2-nli-finetuned_20261206-103024.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "34/42",
             "accuracy": 0.8095,
@@ -812,8 +812,8 @@
             }
           },
           "end_to_end_llm_v1": {
-            "file": "dev_probe2_fz-system-llm-nli-finetuned_20261206-102050.json",
-            "commit": "77c997a",
+            "file": "dev_probe2_fz2-system-llm-nli-finetuned_20261206-103026.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "31/42",
             "accuracy": 0.7381,
@@ -836,8 +836,8 @@
         },
         "hybrid (delivered)": {
           "labeled": {
-            "file": "dev_probe2_fz-hybrid_20261206-102052.json",
-            "commit": "77c997a",
+            "file": "dev_probe2_fz2-hybrid_20261206-103028.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "40/42",
             "accuracy": 0.9524,
@@ -858,8 +858,8 @@
             }
           },
           "end_to_end_llm_v1": {
-            "file": "dev_probe2_fz-system-llm-hybrid_20261206-102054.json",
-            "commit": "77c997a",
+            "file": "dev_probe2_fz2-system-llm-hybrid_20261206-103030.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "40/42",
             "accuracy": 0.9524,
@@ -885,8 +885,8 @@
     "dev_probe3": {
       "extraction": {
         "llm-v1": {
-          "file": "dev_probe3_fz-llm-v1_20261206-102056.json",
-          "commit": "77c997a",
+          "file": "dev_probe3_fz2-llm-v1_20261206-103032.json",
+          "commit": "bbc6398",
           "dirty": false,
           "precision": 1.0,
           "recall": 1.0,
@@ -897,8 +897,8 @@
           "all_fields": 0.7931
         },
         "regex-v2": {
-          "file": "dev_probe3_fz-regex-v2_20261206-102056.json",
-          "commit": "77c997a",
+          "file": "dev_probe3_fz2-regex-v2_20261206-103032.json",
+          "commit": "bbc6398",
           "dirty": false,
           "precision": 0.9062,
           "recall": 1.0,
@@ -912,8 +912,8 @@
       "verification": {
         "rules-tfidf (baseline)": {
           "labeled": {
-            "file": "dev_probe3_fz-rules-tfidf-v4_20261206-102058.json",
-            "commit": "77c997a",
+            "file": "dev_probe3_fz2-rules-tfidf-v4_20261206-103033.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "21/29",
             "accuracy": 0.7241,
@@ -932,8 +932,8 @@
             }
           },
           "end_to_end_llm_v1": {
-            "file": "dev_probe3_fz-system-llm-rules-tfidf-v4_20261206-102059.json",
-            "commit": "77c997a",
+            "file": "dev_probe3_fz2-system-llm-rules-tfidf-v4_20261206-103035.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "21/29",
             "accuracy": 0.7241,
@@ -952,8 +952,8 @@
             }
           },
           "end_to_end_regex_v2": {
-            "file": "dev_probe3_fz-system-regex-rules-tfidf-v4_20261206-102112.json",
-            "commit": "77c997a",
+            "file": "dev_probe3_fz2-system-regex-rules-tfidf-v4_20261206-103048.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "14/29",
             "accuracy": 0.4828,
@@ -974,8 +974,8 @@
         },
         "nli-zero-shot": {
           "labeled": {
-            "file": "dev_probe3_fz-nli-zero-shot_20261206-102101.json",
-            "commit": "77c997a",
+            "file": "dev_probe3_fz2-nli-zero-shot_20261206-103036.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "22/29",
             "accuracy": 0.7586,
@@ -994,8 +994,8 @@
             }
           },
           "end_to_end_llm_v1": {
-            "file": "dev_probe3_fz-system-llm-nli-zero-shot_20261206-102103.json",
-            "commit": "77c997a",
+            "file": "dev_probe3_fz2-system-llm-nli-zero-shot_20261206-103038.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "22/29",
             "accuracy": 0.7586,
@@ -1016,8 +1016,8 @@
         },
         "nli-finetuned": {
           "labeled": {
-            "file": "dev_probe3_fz-nli-finetuned_20261206-102105.json",
-            "commit": "77c997a",
+            "file": "dev_probe3_fz2-nli-finetuned_20261206-103040.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "27/29",
             "accuracy": 0.931,
@@ -1036,8 +1036,8 @@
             }
           },
           "end_to_end_llm_v1": {
-            "file": "dev_probe3_fz-system-llm-nli-finetuned_20261206-102107.json",
-            "commit": "77c997a",
+            "file": "dev_probe3_fz2-system-llm-nli-finetuned_20261206-103042.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "25/29",
             "accuracy": 0.8621,
@@ -1058,8 +1058,8 @@
         },
         "hybrid (delivered)": {
           "labeled": {
-            "file": "dev_probe3_fz-hybrid_20261206-102109.json",
-            "commit": "77c997a",
+            "file": "dev_probe3_fz2-hybrid_20261206-103044.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "28/29",
             "accuracy": 0.9655,
@@ -1078,8 +1078,8 @@
             }
           },
           "end_to_end_llm_v1": {
-            "file": "dev_probe3_fz-system-llm-hybrid_20261206-102111.json",
-            "commit": "77c997a",
+            "file": "dev_probe3_fz2-system-llm-hybrid_20261206-103046.json",
+            "commit": "bbc6398",
             "dirty": false,
             "correct": "27/29",
             "accuracy": 0.931,
@@ -1102,8 +1102,8 @@
     }
   },
   "repo": {
-    "commit": "77c997a",
-    "dirty": true,
+    "commit": "bbc6398",
+    "dirty": false,
     "final_tag": null
   }
 }

@@ -2,7 +2,8 @@
 
     python -m nlp.scripts.error_causes [--prefix fz] [--sets dev_hard dev_probe dev_probe2]
 
-dev_probe3 is not listed by default: it stays a scores-only set (no claim of it read), so it can still check a fix.
+dev_probe3 is not listed by default: its errors are not listed anywhere (its u3 verdict reasons were scanned once, for
+the two claims part 1c decided).
 For each verifier, labeled and end to end, every wrong verdict gets one cause, the first that applies:
   extraction: missed        the claim was not extracted (end to end only)
   extraction: type          extracted with another type than the label (end to end only)
@@ -68,11 +69,11 @@ def analyse(which: str, prefix: str) -> dict:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--prefix", default="fz")
+    p.add_argument("--prefix", default="fz2")
     p.add_argument("--sets", nargs="+", default=["dev_hard", "dev_probe", "dev_probe2"])
     a = p.parse_args()
     from nlp.evalkit.run import repo_state
-    out = {"what": "wrong verdicts of the freeze runs by cause (development sets; dev_probe3 not read)",
+    out = {"what": "wrong verdicts of the freeze runs by cause (development sets; dev_probe3 not listed)",
            "sets": {s: analyse(s, a.prefix) for s in a.sets}, "repo": repo_state()}
     target = RESULTS / "freeze_error_causes.json"
     target.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

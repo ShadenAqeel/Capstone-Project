@@ -1,12 +1,14 @@
 # Error analysis (Member 2)
 
 What each method got wrong on the development sets, and why, grouped by cause. Counts come from
-`nlp/results/freeze_error_causes.json` (`python -m nlp.scripts.error_causes`), which classifies every wrong verdict
-of the freeze runs (labels `fz-*`, commit 77c997a) and lists the claim ids; extraction errors come from the
-`extraction_details` of the `fz-llm-v1` and `fz-regex-v2` result files.
+`nlp/results/freeze_error_causes.json` (`python -m nlp.scripts.error_causes --prefix fz2`), which classifies every
+wrong verdict of the freeze runs (labels `fz2-*`, commit bbc6398; no verdict differs from the `fz-*` runs of 77c997a)
+and lists the claim ids; extraction errors come from the `extraction_details` of the `fz2-llm-v1` and `fz2-regex-v2`
+result files.
 
-dev_probe3 is not analysed: none of its claims or errors has been read, so it can still check a fix made before the
-tag. Its scores are in RESULTS.md.
+dev_probe3 is not analysed here: its errors were not listed. It is not wholly unread: the verdict reasons of its u3
+hybrid end-to-end run were scanned for the claims part 1c decided (s01-c5, s01-c6, with their record refs and values),
+so it is no longer a fully clean check of a later fix. Its scores are in RESULTS.md.
 
 ## Final test
 

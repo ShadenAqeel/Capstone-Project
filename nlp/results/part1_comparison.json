@@ -601,8 +601,8 @@
     }
   },
   "repo": {
-    "commit": "e13a796",
-    "dirty": true,
+    "commit": "bbc6398",
+    "dirty": false,
     "final_tag": null
   }
 }

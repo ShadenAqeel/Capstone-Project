@@ -1,13 +1,15 @@
 # Results (Member 2: extraction and verification)
 
 Every number below is copied from a file in `nlp/results/`: the development tables from `freeze_dev_tables.json`
-(written by `python -m nlp.scripts.freeze_tables`), which names the result file of every row. Counts are given beside
+(written by `python -m nlp.scripts.freeze_tables --prefix fz2`), which names the result file of every row; the
+first-sight column of the summary from the s4b, pa and u3 result files (EXPERIMENTS.md, step 4b and part 2 rows). Counts are given beside
 percentages, because the sets are small: one claim is one claim in 29 on dev_probe3.
 
 ## The frozen configuration
 
-Declared in `nlp/config/settings.yaml` (`final:`) at commit 77c997a, which every development run below comes from
-(labels `fz-*`, clean tree):
+Declared in `nlp/config/settings.yaml` (`final:`) at commit 77c997a. After the review, commit bbc6398 changed the hybrid's
+owner reading and the test scripts; every development run below comes from bbc6398 (labels `fz2-*`, clean tree), and
+no verdict differs from the 77c997a runs (`fz-*`).
 
 | Function | Delivered method | Baseline | Also scored |
 |---|---|---|---|
@@ -47,25 +49,34 @@ _To be filled from `nlp/results/TEST_RUNS.md`._
 | dev_hard | 108 (part B: 53) | development claims rewritten by Claude Sonnet, values checked by Claude Opus | thresholds were chosen on part A; part B is reported apart. Not independent of the training pairs (EXPERIMENTS.md, "Reading the step 4 scores") |
 | dev_probe | 32 | by hand, outside this repository's builders | seen: its errors shaped step 4b rounds 1 and 2 |
 | dev_probe2 | 42 | by hand | seen: its errors were read after round B; part 1 was written after that |
-| dev_probe3 | 29 | by hand | unseen: scored at the part 1 code (u3 rows) and again at the freeze (fz rows); no claim or error of it was read |
+| dev_probe3 | 29 | by hand | unseen when scored at the part 1 code (u3 rows), rescored with no verdict change at the freeze (fz, fz2). Its claims and errors were not listed, but the verdict reasons of the u3 hybrid end-to-end run were scanned for the claims part 1c decided (s01-c5, s01-c6: ids, record refs and values). Nothing was changed because of them |
 
 The original development set (`dev`, 100 claims) follows the rules the verifiers implement and cannot separate the
 methods; its scores are in EXPERIMENTS.md (p1 rows) and not repeated here.
 
 ### Summary: delivered system against the baseline pipeline, end to end
 
-| Set | llm-v1 + hybrid | regex-v2 + rules-tfidf | llm-v1 + nli-finetuned |
-|---|---|---|---|
-| dev_hard | 103/108 (0.9537) | 66/108 (0.6111) | 104/108 (0.963) |
-| dev_hard part B | 52/53 (0.9811) | 31/53 (0.5849) | 53/53 (1.0) |
-| dev_probe (seen) | 29/32 (0.9062) | 16/32 (0.5) | 23/32 (0.7188) |
-| dev_probe2 (seen) | 40/42 (0.9524) | 17/42 (0.4048) | 31/42 (0.7381) |
-| dev_probe3 (unseen) | 27/29 (0.931) | 14/29 (0.4828) | 25/29 (0.8621) |
+| Set | llm-v1 + hybrid | llm-v1 + hybrid when the set was first scored | regex-v2 + rules-tfidf | llm-v1 + nli-finetuned (development only) |
+|---|---|---|---|---|
+| dev_hard | 103/108 (0.9537) | | 66/108 (0.6111) | 104/108 (0.963) |
+| dev_hard part B | 52/53 (0.9811) | | 31/53 (0.5849) | 53/53 (1.0) |
+| dev_probe (seen) | 29/32 (0.9062) | 25/32 (s4b) | 16/32 (0.5) | 23/32 (0.7188) |
+| dev_probe2 (seen) | 40/42 (0.9524) | 33/42 (pa) | 17/42 (0.4048) | 31/42 (0.7381) |
+| dev_probe3 (unseen) | 27/29 (0.931) | 27/29 (u3) | 14/29 (0.4828) | 25/29 (0.8621) |
 
 On dev_hard the fine-tuned model alone is one claim ahead of the hybrid end to end (104/108 against 103/108; part B
 53/53 against 52/53): the hybrid inherits three llm-v1 value errors that the model, reading the sentence itself,
-does not need (ERROR_ANALYSIS.md). On the three hand-written probes the hybrid is ahead. dev_hard was rewritten in the
-same way as the training pairs, which favours the fine-tuned model there.
+does not need (ERROR_ANALYSIS.md). The hybrid was changed after reading the errors of dev_probe and dev_probe2 and the
+baselines were not, so only the first-sight column compares fairly there; on unseen dev_probe3 the hybrid is ahead
+(27/29 against 25/29 for the fine-tuned model and 14/29 for the baseline pipeline). dev_hard was rewritten in the same
+way as the training pairs, which favours the fine-tuned model there. dev_probe3 holds no action_status or action_owner
+claim, so those branches were never checked on unseen text.
+
+A known risk of part 1c (the record decides the type): a claim typed none is scored against every item record of its
+project, and when the best one reaches tau its number, date or status word is read from the sentence. A statement
+about something the records do not hold can thus attach to a neighbouring record and come out contradicting. No gold
+none claim did so on any development set (3 on dev_probe3, unseen), but the test holds more none claims than all
+the probes together (SPEC section 2). Owners are never read this way.
 
 ### Per set
 
@@ -75,8 +86,8 @@ Extraction
 
 | Extractor | Precision | Recall | Type | Value | All fields | Result file |
 |---|---|---|---|---|---|---|
-| llm-v1 | 1.0 | 1.0 (108/108) | 107/108 | 104/108 | 0.963 | dev_hard_fz-llm-v1_20261206-102007.json |
-| regex-v2 | 0.8438 | 1.0 (108/108) | 70/108 | 70/108 | 0.6481 | dev_hard_fz-regex-v2_20261206-102008.json |
+| llm-v1 | 1.0 | 1.0 (108/108) | 107/108 | 104/108 | 0.963 | dev_hard_fz2-llm-v1_20261206-102943.json |
+| regex-v2 | 0.8438 | 1.0 (108/108) | 70/108 | 70/108 | 0.6481 | dev_hard_fz2-regex-v2_20261206-102944.json |
 
 Part B, type and value right: llm-v1 51/53, regex-v2 39/53
 
@@ -114,8 +125,8 @@ Extraction
 
 | Extractor | Precision | Recall | Type | Value | All fields | Result file |
 |---|---|---|---|---|---|---|
-| llm-v1 | 1.0 | 1.0 (32/32) | 30/32 | 30/32 | 0.9375 | dev_probe_fz-llm-v1_20261206-102024.json |
-| regex-v2 | 0.9143 | 1.0 (32/32) | 12/32 | 12/32 | 0.375 | dev_probe_fz-regex-v2_20261206-102024.json |
+| llm-v1 | 1.0 | 1.0 (32/32) | 30/32 | 30/32 | 0.9375 | dev_probe_fz2-llm-v1_20261206-103000.json |
+| regex-v2 | 0.9143 | 1.0 (32/32) | 12/32 | 12/32 | 0.375 | dev_probe_fz2-regex-v2_20261206-103000.json |
 
 Verification
 
@@ -151,8 +162,8 @@ Extraction
 
 | Extractor | Precision | Recall | Type | Value | All fields | Result file |
 |---|---|---|---|---|---|---|
-| llm-v1 | 1.0 | 1.0 (42/42) | 34/42 | 34/42 | 0.8095 | dev_probe2_fz-llm-v1_20261206-102040.json |
-| regex-v2 | 0.913 | 1.0 (42/42) | 15/42 | 15/42 | 0.3571 | dev_probe2_fz-regex-v2_20261206-102040.json |
+| llm-v1 | 1.0 | 1.0 (42/42) | 34/42 | 34/42 | 0.8095 | dev_probe2_fz2-llm-v1_20261206-103016.json |
+| regex-v2 | 0.913 | 1.0 (42/42) | 15/42 | 15/42 | 0.3571 | dev_probe2_fz2-regex-v2_20261206-103016.json |
 
 Verification
 
@@ -188,8 +199,8 @@ Extraction
 
 | Extractor | Precision | Recall | Type | Value | All fields | Result file |
 |---|---|---|---|---|---|---|
-| llm-v1 | 1.0 | 1.0 (29/29) | 24/29 | 23/29 | 0.7931 | dev_probe3_fz-llm-v1_20261206-102056.json |
-| regex-v2 | 0.9062 | 1.0 (29/29) | 9/29 | 9/29 | 0.3103 | dev_probe3_fz-regex-v2_20261206-102056.json |
+| llm-v1 | 1.0 | 1.0 (29/29) | 24/29 | 23/29 | 0.7931 | dev_probe3_fz2-llm-v1_20261206-103032.json |
+| regex-v2 | 0.9062 | 1.0 (29/29) | 9/29 | 9/29 | 0.3103 | dev_probe3_fz2-regex-v2_20261206-103032.json |
 
 Verification
 

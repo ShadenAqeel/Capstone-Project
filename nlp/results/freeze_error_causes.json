@@ -3,7 +3,7 @@
   "sets": {
     "dev_hard": {
       "rules-tfidf (baseline) | labeled": {
-        "file": "dev_hard_fz-rules-tfidf-v4_20261206-102009.json",
+        "file": "dev_hard_fz2-rules-tfidf-v4_20261206-102945.json",
         "wrong": "32/108",
         "by_cause": {
           "no record found": 32
@@ -236,7 +236,7 @@
         ]
       },
       "nli-zero-shot | labeled": {
-        "file": "dev_hard_fz-nli-zero-shot_20261206-102012.json",
+        "file": "dev_hard_fz2-nli-zero-shot_20261206-102948.json",
         "wrong": "32/108",
         "by_cause": {
           "wrong record": 14,
@@ -471,7 +471,7 @@
         ]
       },
       "nli-finetuned | labeled": {
-        "file": "dev_hard_fz-nli-finetuned_20261206-102016.json",
+        "file": "dev_hard_fz2-nli-finetuned_20261206-102952.json",
         "wrong": "4/108",
         "by_cause": {
           "right record, wrong label": 2,
@@ -510,7 +510,7 @@
         ]
       },
       "hybrid (delivered) | labeled": {
-        "file": "dev_hard_fz-hybrid_20261206-102020.json",
+        "file": "dev_hard_fz2-hybrid_20261206-102956.json",
         "wrong": "2/108",
         "by_cause": {
           "wrong record": 1,
@@ -534,7 +534,7 @@
         ]
       },
       "rules-tfidf (baseline) | end to end, llm-v1": {
-        "file": "dev_hard_fz-system-llm-rules-tfidf-v4_20261206-102011.json",
+        "file": "dev_hard_fz2-system-llm-rules-tfidf-v4_20261206-102947.json",
         "wrong": "33/108",
         "by_cause": {
           "no record found": 30,
@@ -775,7 +775,7 @@
         ]
       },
       "nli-zero-shot | end to end, llm-v1": {
-        "file": "dev_hard_fz-system-llm-nli-zero-shot_20261206-102014.json",
+        "file": "dev_hard_fz2-system-llm-nli-zero-shot_20261206-102950.json",
         "wrong": "32/108",
         "by_cause": {
           "wrong record": 14,
@@ -1011,7 +1011,7 @@
         ]
       },
       "nli-finetuned | end to end, llm-v1": {
-        "file": "dev_hard_fz-system-llm-nli-finetuned_20261206-102018.json",
+        "file": "dev_hard_fz2-system-llm-nli-finetuned_20261206-102954.json",
         "wrong": "4/108",
         "by_cause": {
           "right record, wrong label": 2,
@@ -1050,7 +1050,7 @@
         ]
       },
       "hybrid (delivered) | end to end, llm-v1": {
-        "file": "dev_hard_fz-system-llm-hybrid_20261206-102022.json",
+        "file": "dev_hard_fz2-system-llm-hybrid_20261206-102958.json",
         "wrong": "5/108",
         "by_cause": {
           "extraction: value": 3,
@@ -1096,7 +1096,7 @@
         ]
       },
       "rules-tfidf (baseline) | end to end, regex-v2": {
-        "file": "dev_hard_fz-system-regex-rules-tfidf-v4_20261206-102023.json",
+        "file": "dev_hard_fz2-system-regex-rules-tfidf-v4_20261206-102959.json",
         "wrong": "42/108",
         "by_cause": {
           "extraction: type": 31,
@@ -1402,7 +1402,7 @@
     },
     "dev_probe": {
       "rules-tfidf (baseline) | labeled": {
-        "file": "dev_probe_fz-rules-tfidf-v4_20261206-102025.json",
+        "file": "dev_probe_fz2-rules-tfidf-v4_20261206-103001.json",
         "wrong": "12/32",
         "by_cause": {
           "no record found": 12
@@ -1495,7 +1495,7 @@
         ]
       },
       "nli-zero-shot | labeled": {
-        "file": "dev_probe_fz-nli-zero-shot_20261206-102028.json",
+        "file": "dev_probe_fz2-nli-zero-shot_20261206-103004.json",
         "wrong": "13/32",
         "by_cause": {
           "wrong record": 7,
@@ -1597,7 +1597,7 @@
         ]
       },
       "nli-finetuned | labeled": {
-        "file": "dev_probe_fz-nli-finetuned_20261206-102032.json",
+        "file": "dev_probe_fz2-nli-finetuned_20261206-103008.json",
         "wrong": "8/32",
         "by_cause": {
           "no record found": 4,
@@ -1663,7 +1663,7 @@
         ]
       },
       "hybrid (delivered) | labeled": {
-        "file": "dev_probe_fz-hybrid_20261206-102036.json",
+        "file": "dev_probe_fz2-hybrid_20261206-103012.json",
         "wrong": "3/32",
         "by_cause": {
           "no record found": 3
@@ -1693,7 +1693,7 @@
         ]
       },
       "rules-tfidf (baseline) | end to end, llm-v1": {
-        "file": "dev_probe_fz-system-llm-rules-tfidf-v4_20261206-102027.json",
+        "file": "dev_probe_fz2-system-llm-rules-tfidf-v4_20261206-103003.json",
         "wrong": "12/32",
         "by_cause": {
           "no record found": 10,
@@ -1787,7 +1787,7 @@
         ]
       },
       "nli-zero-shot | end to end, llm-v1": {
-        "file": "dev_probe_fz-system-llm-nli-zero-shot_20261206-102030.json",
+        "file": "dev_probe_fz2-system-llm-nli-zero-shot_20261206-103006.json",
         "wrong": "14/32",
         "by_cause": {
           "wrong record": 6,
@@ -1897,7 +1897,7 @@
         ]
       },
       "nli-finetuned | end to end, llm-v1": {
-        "file": "dev_probe_fz-system-llm-nli-finetuned_20261206-102034.json",
+        "file": "dev_probe_fz2-system-llm-nli-finetuned_20261206-103010.json",
         "wrong": "9/32",
         "by_cause": {
           "right record, wrong label": 4,
@@ -1971,7 +1971,7 @@
         ]
       },
       "hybrid (delivered) | end to end, llm-v1": {
-        "file": "dev_probe_fz-system-llm-hybrid_20261206-102038.json",
+        "file": "dev_probe_fz2-system-llm-hybrid_20261206-103014.json",
         "wrong": "3/32",
         "by_cause": {
           "no record found": 2,
@@ -2002,7 +2002,7 @@
         ]
       },
       "rules-tfidf (baseline) | end to end, regex-v2": {
-        "file": "dev_probe_fz-system-regex-rules-tfidf-v4_20261206-102040.json",
+        "file": "dev_probe_fz2-system-regex-rules-tfidf-v4_20261206-103015.json",
         "wrong": "16/32",
         "by_cause": {
           "extraction: type": 16
@@ -2125,7 +2125,7 @@
     },
     "dev_probe2": {
       "rules-tfidf (baseline) | labeled": {
-        "file": "dev_probe2_fz-rules-tfidf-v4_20261206-102042.json",
+        "file": "dev_probe2_fz2-rules-tfidf-v4_20261206-103017.json",
         "wrong": "18/42",
         "by_cause": {
           "no record found": 18
@@ -2260,7 +2260,7 @@
         ]
       },
       "nli-zero-shot | labeled": {
-        "file": "dev_probe2_fz-nli-zero-shot_20261206-102045.json",
+        "file": "dev_probe2_fz2-nli-zero-shot_20261206-103020.json",
         "wrong": "17/42",
         "by_cause": {
           "no record found": 6,
@@ -2390,7 +2390,7 @@
         ]
       },
       "nli-finetuned | labeled": {
-        "file": "dev_probe2_fz-nli-finetuned_20261206-102048.json",
+        "file": "dev_probe2_fz2-nli-finetuned_20261206-103024.json",
         "wrong": "8/42",
         "by_cause": {
           "right record, wrong label": 6,
@@ -2457,7 +2457,7 @@
         ]
       },
       "hybrid (delivered) | labeled": {
-        "file": "dev_probe2_fz-hybrid_20261206-102052.json",
+        "file": "dev_probe2_fz2-hybrid_20261206-103028.json",
         "wrong": "2/42",
         "by_cause": {
           "wrong record": 2
@@ -2480,7 +2480,7 @@
         ]
       },
       "rules-tfidf (baseline) | end to end, llm-v1": {
-        "file": "dev_probe2_fz-system-llm-rules-tfidf-v4_20261206-102043.json",
+        "file": "dev_probe2_fz2-system-llm-rules-tfidf-v4_20261206-103019.json",
         "wrong": "18/42",
         "by_cause": {
           "no record found": 12,
@@ -2616,7 +2616,7 @@
         ]
       },
       "nli-zero-shot | end to end, llm-v1": {
-        "file": "dev_probe2_fz-system-llm-nli-zero-shot_20261206-102046.json",
+        "file": "dev_probe2_fz2-system-llm-nli-zero-shot_20261206-103022.json",
         "wrong": "19/42",
         "by_cause": {
           "extraction: type": 6,
@@ -2761,7 +2761,7 @@
         ]
       },
       "nli-finetuned | end to end, llm-v1": {
-        "file": "dev_probe2_fz-system-llm-nli-finetuned_20261206-102050.json",
+        "file": "dev_probe2_fz2-system-llm-nli-finetuned_20261206-103026.json",
         "wrong": "11/42",
         "by_cause": {
           "extraction: type": 6,
@@ -2849,7 +2849,7 @@
         ]
       },
       "hybrid (delivered) | end to end, llm-v1": {
-        "file": "dev_probe2_fz-system-llm-hybrid_20261206-102054.json",
+        "file": "dev_probe2_fz2-system-llm-hybrid_20261206-103030.json",
         "wrong": "2/42",
         "by_cause": {
           "wrong record": 1,
@@ -2873,7 +2873,7 @@
         ]
       },
       "rules-tfidf (baseline) | end to end, regex-v2": {
-        "file": "dev_probe2_fz-system-regex-rules-tfidf-v4_20261206-102056.json",
+        "file": "dev_probe2_fz2-system-regex-rules-tfidf-v4_20261206-103032.json",
         "wrong": "25/42",
         "by_cause": {
           "extraction: type": 24,
@@ -3060,8 +3060,8 @@
     }
   },
   "repo": {
-    "commit": "77c997a",
-    "dirty": true,
+    "commit": "bbc6398",
+    "dirty": false,
     "final_tag": null
   }
 }

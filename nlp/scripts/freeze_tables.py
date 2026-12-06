@@ -108,7 +108,7 @@ def markdown(t: dict) -> str:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--prefix", default="fz")
+    p.add_argument("--prefix", default="fz2")
     a = p.parse_args()
     t = tables(a.prefix)
     t["repo"] = repo_state()

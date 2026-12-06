@@ -1,0 +1,137 @@
+{
+  "label": "fz2-llm-v1",
+  "set": "dev_probe3",
+  "time_utc": "2026-12-06T10:30:32+00:00",
+  "repo": {
+    "commit": "bbc6398",
+    "dirty": false,
+    "final_tag": null
+  },
+  "n_claims": 29,
+  "extractor": "nlp.extract.llm_v1:extract",
+  "verifier": "nlp.api:verify",
+  "mode": "gold",
+  "extraction": {
+    "n_gold": 29,
+    "n_predicted": 29,
+    "matched": 29,
+    "spurious": 0,
+    "missed": 0,
+    "detection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "field_accuracy": {
+      "type": 0.8276,
+      "value": 0.7931,
+      "project": 1.0
+    },
+    "field_end_to_end": {
+      "type": 0.8276,
+      "value": 0.7931,
+      "project": 1.0
+    },
+    "all_fields_correct": {
+      "matched": 0.7931,
+      "end_to_end": 0.7931
+    },
+    "reports": 3,
+    "predicted_not_in_text": 0
+  },
+  "extraction_details": [
+    {
+      "report_file": "reports/s01.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "s01-c5",
+          "predicted": {
+            "claim": "ثمانون بالمئة من مشاريع البلديات حققت النتائج المرجوة منها.",
+            "project": "P070958",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "80"
+        },
+        {
+          "claim_id": "s01-c6",
+          "predicted": {
+            "claim": "عقدت الوزارة وبنك تنمية المدن والقرى خمس ورش عمل لموظفي البلديات حول المالية البلدية.",
+            "project": "P070958",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "5"
+        },
+        {
+          "claim_id": "s01-c10",
+          "predicted": {
+            "claim": "حصلت ٤٥ بلدية على منح لتطوير الأسواق الشعبية.",
+            "project": "P070958",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "45"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/s02.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "s02-c3",
+          "predicted": {
+            "claim": "تمت ترسية عقد الأشغال الرئيسي على المقاول الفائز.",
+            "project": "P177932",
+            "type": "task_status",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Completed"
+        },
+        {
+          "claim_id": "s02-c11",
+          "predicted": {
+            "claim": "ما زالت المشاورات مع هيئة الموانئ مستمرة.",
+            "project": "P177932",
+            "type": "task_status",
+            "value": "In Progress",
+            "date": null
+          },
+          "gold_type": "none",
+          "gold_value": ""
+        }
+      ]
+    },
+    {
+      "report_file": "reports/s03.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "s03-c6",
+          "predicted": {
+            "claim": "استفادت ١١ ألف أسرة من الربط بشبكة الماء الصالح للشرب.",
+            "project": "P102527",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "11000"
+        }
+      ]
+    }
+  ]
+}

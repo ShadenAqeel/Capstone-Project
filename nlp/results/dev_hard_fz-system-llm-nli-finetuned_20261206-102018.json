@@ -1,0 +1,1441 @@
+{
+  "label": "fz-system-llm-nli-finetuned",
+  "set": "dev_hard",
+  "time_utc": "2026-12-06T10:20:16+00:00",
+  "repo": {
+    "commit": "77c997a",
+    "dirty": false,
+    "final_tag": null
+  },
+  "n_claims": 108,
+  "extractor": "nlp.extract.llm_v1:extract",
+  "verifier": "nlp.verify.nli:verify_finetuned",
+  "mode": "predicted",
+  "extraction": {
+    "n_gold": 108,
+    "n_predicted": 108,
+    "matched": 108,
+    "spurious": 0,
+    "missed": 0,
+    "detection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "field_accuracy": {
+      "type": 0.9907,
+      "value": 0.963,
+      "project": 1.0
+    },
+    "field_end_to_end": {
+      "type": 0.9907,
+      "value": 0.963,
+      "project": 1.0
+    },
+    "all_fields_correct": {
+      "matched": 0.963,
+      "end_to_end": 0.963
+    },
+    "reports": 20,
+    "predicted_not_in_text": 0
+  },
+  "extraction_details": [
+    {
+      "report_file": "reports/d01.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d02.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d03.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d04.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d05.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d06.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d07.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "d07-c3",
+          "predicted": {
+            "claim": "في ما يخص التقدم نحو بلوغ الهدف الإنمائي، فقد جاء تقييم المشروع مرضياً.",
+            "project": "P118090",
+            "type": "rating",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "Satisfactory"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d08.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "d08-c1",
+          "predicted": {
+            "claim": "تم الانتهاء بالكامل من إعداد منظومة الرصد والمتابعة وتثبيتها.",
+            "project": "P172809",
+            "type": "task_status",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Completed"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d09.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d10.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d11.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "d11-x1",
+          "predicted": {
+            "claim": "ما زالت مهمة تعيين مسؤول المراقبة والتقويم جارية.",
+            "project": "P116557",
+            "type": "action_status",
+            "value": "In Progress",
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "In Progress"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d12.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d13.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d14.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "d14-c2",
+          "predicted": {
+            "claim": "لا يزال العمل قائماً على منح عقد الأشغال الأساسي.",
+            "project": "P179665",
+            "type": "task_status",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "In progress"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d15.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d16.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d17.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d18.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d19.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d20.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    }
+  ],
+  "verification": {
+    "n": 108,
+    "accuracy": 0.963,
+    "macro_f1": 0.9646,
+    "recall_contradicting": 0.925,
+    "per_label": {
+      "consistent": {
+        "precision": 0.95,
+        "recall": 0.9744,
+        "f1": 0.962,
+        "support": 39
+      },
+      "contradicting": {
+        "precision": 0.9737,
+        "recall": 0.925,
+        "f1": 0.9487,
+        "support": 40
+      },
+      "not_enough_evidence": {
+        "precision": 0.9667,
+        "recall": 1.0,
+        "f1": 0.9831,
+        "support": 29
+      }
+    },
+    "confusion_gold_then_predicted": {
+      "consistent -> consistent": 38,
+      "consistent -> contradicting": 1,
+      "contradicting -> consistent": 2,
+      "contradicting -> contradicting": 37,
+      "contradicting -> not_enough_evidence": 1,
+      "not_enough_evidence -> not_enough_evidence": 29
+    },
+    "correct_by_claim_type": {
+      "action_owner": "4/4",
+      "action_status": "6/6",
+      "closing": "10/10",
+      "closing_original": "10/10",
+      "disbursed": "10/10",
+      "indicator": "12/15",
+      "none": "19/19",
+      "pct": "10/10",
+      "rating": "10/10",
+      "task_finish": "5/6",
+      "task_status": "8/8"
+    }
+  },
+  "verification_details": [
+    {
+      "claim_id": "d01-c1",
+      "claim_type": "disbursed",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "25124790:disbursed_m",
+        "value": "2.91"
+      },
+      "reason": "The model reads reports.csv (25124790:disbursed_m: 2.91) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d01-c2",
+      "claim_type": "indicator",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "25124790|indicator|Number of farmers in the PICCPMC sub-projects integrating at least one climate change adaptation|current",
+        "value": "2423.00"
+      },
+      "reason": "The model reads facts.csv (25124790|indicator|Number of farmers in the PICCPMC sub-projects integrating at least one climate change adaptation|current: 2423.00) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d01-c3",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d01-c4",
+      "claim_type": "indicator",
+      "gold": "contradicting",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "25124790|indicator|Number of farmers in the PICCPMV sub-projects benefitting from training and awareness activities|target",
+        "value": "3200.00"
+      },
+      "reason": "The model reads facts.csv (25124790|indicator|Number of farmers in the PICCPMV sub-projects benefitting from training and awareness activities|target: 3200.00) as supporting the claim (P = 0.99)."
+    },
+    {
+      "claim_id": "d01-c5",
+      "claim_type": "pct",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "25124790:pct_disbursed",
+        "value": "66.9"
+      },
+      "reason": "The model reads reports.csv (25124790:pct_disbursed: 66.9) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d01-x1",
+      "claim_type": "indicator",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record speaks to the claim (best: 25124790|indicator|Number of staff of private institutions trained|target, 1 - P(neutral) = 0.00)."
+    },
+    {
+      "claim_id": "d02-c1",
+      "claim_type": "pct",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "19786484:pct_disbursed",
+        "value": "103.36"
+      },
+      "reason": "The model reads reports.csv (19786484:pct_disbursed: 103.36) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d02-c2",
+      "claim_type": "closing",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "19786484:rev_closing",
+        "value": "2014-12-31"
+      },
+      "reason": "The model reads reports.csv (19786484:rev_closing: 2014-12-31) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d02-c3",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d02-c4",
+      "claim_type": "closing_original",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "19786484:orig_closing",
+        "value": "2014-12-31"
+      },
+      "reason": "The model reads reports.csv (19786484:orig_closing: 2014-12-31) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d02-c5",
+      "claim_type": "rating",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "19786484:ip_curr",
+        "value": "Satisfactory"
+      },
+      "reason": "The model reads reports.csv (19786484:ip_curr: Satisfactory) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d02-x1",
+      "claim_type": "action_status",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: the latest report of P130903 has no action plan rows."
+    },
+    {
+      "claim_id": "d03-c1",
+      "claim_type": "indicator",
+      "gold": "contradicting",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "27250899|indicator|Female      Beneficiaries of Job Readiness and Placement Program|target",
+        "value": "50.00"
+      },
+      "reason": "The model reads facts.csv (27250899|indicator|Female      Beneficiaries of Job Readiness and Placement Program|target: 50.00) as supporting the claim (P = 0.99)."
+    },
+    {
+      "claim_id": "d03-c2",
+      "claim_type": "disbursed",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "27250899:disbursed_m",
+        "value": "2.32"
+      },
+      "reason": "The model reads reports.csv (27250899:disbursed_m: 2.32) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d03-c3",
+      "claim_type": "indicator",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "27250899|indicator|Beneficiaries   to complete skills training|current",
+        "value": "2,004.00"
+      },
+      "reason": "The model reads facts.csv (27250899|indicator|Beneficiaries   to complete skills training|current: 2,004.00) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d03-c4",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d03-c5",
+      "claim_type": "rating",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "27250899:ip_curr",
+        "value": "Moderately Satisfactory"
+      },
+      "reason": "The model reads reports.csv (27250899:ip_curr: Moderately Satisfactory) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d03-x1",
+      "claim_type": "indicator",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record speaks to the claim (best: 27250899|indicator|Beneficiaries    of revamped Electronic Labor Exchange|target, 1 - P(neutral) = 0.00)."
+    },
+    {
+      "claim_id": "d04-c1",
+      "claim_type": "pct",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "14314613:pct_disbursed",
+        "value": "115.44"
+      },
+      "reason": "The model reads reports.csv (14314613:pct_disbursed: 115.44) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d04-c2",
+      "claim_type": "closing",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "14314613:rev_closing",
+        "value": "2011-06-30"
+      },
+      "reason": "The model reads reports.csv (14314613:rev_closing: 2011-06-30) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d04-c3",
+      "claim_type": "disbursed",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "14314613:disbursed_m",
+        "value": "42.55"
+      },
+      "reason": "The model reads reports.csv (14314613:disbursed_m: 42.55) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d04-c4",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d04-c5",
+      "claim_type": "closing_original",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "14314613:orig_closing",
+        "value": "2005-06-21"
+      },
+      "reason": "The model reads reports.csv (14314613:orig_closing: 2005-06-21) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d05-c1",
+      "claim_type": "closing",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34348325:rev_closing",
+        "value": "2023-08-31"
+      },
+      "reason": "The model reads reports.csv (34348325:rev_closing: 2023-08-31) as contradicting the claim (P = 0.97)."
+    },
+    {
+      "claim_id": "d05-c2",
+      "claim_type": "indicator",
+      "gold": "consistent",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "34348325|indicator|guidelines|target",
+        "value": "5,000.00"
+      },
+      "reason": "The model reads facts.csv (34348325|indicator|guidelines|target: 5,000.00) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d05-c4",
+      "claim_type": "indicator",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "34348325|indicator|than two types of items in the preceding two weeks|current",
+        "value": "70.00"
+      },
+      "reason": "The model reads facts.csv (34348325|indicator|than two types of items in the preceding two weeks|current: 70.00) as supporting the claim (P = 0.97)."
+    },
+    {
+      "claim_id": "d05-c5",
+      "claim_type": "closing_original",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34348325:orig_closing",
+        "value": "2022-06-30"
+      },
+      "reason": "The model reads reports.csv (34348325:orig_closing: 2022-06-30) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d05-x1",
+      "claim_type": "indicator",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record speaks to the claim (best: 34348325|indicator|Number of contextualized messages delivered on COVID-19 prevention|target, 1 - P(neutral) = 0.00)."
+    },
+    {
+      "claim_id": "d06-c1",
+      "claim_type": "rating",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34311222:pdo_curr",
+        "value": "Satisfactory"
+      },
+      "reason": "The model reads reports.csv (34311222:pdo_curr: Satisfactory) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d06-c2",
+      "claim_type": "closing",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34311222:rev_closing",
+        "value": "2024-01-31"
+      },
+      "reason": "The model reads reports.csv (34311222:rev_closing: 2024-01-31) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d06-c3",
+      "claim_type": "disbursed",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34311222:disbursed_m",
+        "value": "75.89"
+      },
+      "reason": "The model reads reports.csv (34311222:disbursed_m: 75.89) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d06-c4",
+      "claim_type": "pct",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34311222:pct_disbursed",
+        "value": "90.61"
+      },
+      "reason": "The model reads reports.csv (34311222:pct_disbursed: 90.61) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d06-c5",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d07-c1",
+      "claim_type": "rating",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "27066193:ip_curr",
+        "value": "Moderately Satisfactory"
+      },
+      "reason": "The model reads reports.csv (27066193:ip_curr: Moderately Satisfactory) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d07-c2",
+      "claim_type": "indicator",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "27066193|indicator|Government documents issued for IWRM policies/procedures/implementation|target",
+        "value": "8.00"
+      },
+      "reason": "The model reads facts.csv (27066193|indicator|Government documents issued for IWRM policies/procedures/implementation|target: 8.00) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d07-c3",
+      "claim_type": "rating",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "27066193:pdo_curr",
+        "value": "Moderately Satisfactory"
+      },
+      "reason": "The model reads reports.csv (27066193:pdo_curr: Moderately Satisfactory) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d07-c4",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d07-c5",
+      "claim_type": "closing_original",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "27066193:orig_closing",
+        "value": "2015-06-30"
+      },
+      "reason": "The model reads reports.csv (27066193:orig_closing: 2015-06-30) as supporting the claim (P = 0.99)."
+    },
+    {
+      "claim_id": "d07-x1",
+      "claim_type": "indicator",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record speaks to the claim (best: 27066193|indicator|Increased IWRM awareness and effective roles of local WUAs, Farmers and stakeholders|current, 1 - P(neutral) = 0.00)."
+    },
+    {
+      "claim_id": "d08-c1",
+      "claim_type": "task_status",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DA6:status",
+        "value": "Not started"
+      },
+      "reason": "The model reads dev_portfolio.csv (DA6:status: Not started) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d08-c2",
+      "claim_type": "task_finish",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DA5:planned_finish",
+        "value": "2026-03-06"
+      },
+      "reason": "The model reads dev_portfolio.csv (DA5:planned_finish: 2026-03-06) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d08-c3",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d08-c4",
+      "claim_type": "task_finish",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DA4:planned_finish",
+        "value": "2025-11-28"
+      },
+      "reason": "The model reads dev_portfolio.csv (DA4:planned_finish: 2025-11-28) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d08-c5",
+      "claim_type": "task_status",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DA4:status",
+        "value": "Not started"
+      },
+      "reason": "The model reads dev_portfolio.csv (DA4:status: Not started) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d08-x1",
+      "claim_type": "task_status",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record speaks to the claim (best: DA6:status, 1 - P(neutral) = 0.00)."
+    },
+    {
+      "claim_id": "d09-c1",
+      "claim_type": "disbursed",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "30705699:disbursed_m",
+        "value": "99.93"
+      },
+      "reason": "The model reads reports.csv (30705699:disbursed_m: 99.93) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d09-c2",
+      "claim_type": "closing",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "30705699:rev_closing",
+        "value": "2018-12-31"
+      },
+      "reason": "The model reads reports.csv (30705699:rev_closing: 2018-12-31) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d09-c3",
+      "claim_type": "pct",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "30705699:pct_disbursed",
+        "value": "90.85"
+      },
+      "reason": "The model reads reports.csv (30705699:pct_disbursed: 90.85) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d09-c4",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d09-c5",
+      "claim_type": "closing_original",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "30705699:orig_closing",
+        "value": "2016-12-31"
+      },
+      "reason": "The model reads reports.csv (30705699:orig_closing: 2016-12-31) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d10-c1",
+      "claim_type": "task_finish",
+      "gold": "contradicting",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record speaks to the claim (best: DC2:planned_finish, 1 - P(neutral) = 0.06)."
+    },
+    {
+      "claim_id": "d10-c3",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d10-c4",
+      "claim_type": "task_status",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DC1:status",
+        "value": "Completed"
+      },
+      "reason": "The model reads dev_portfolio.csv (DC1:status: Completed) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d10-c5",
+      "claim_type": "task_status",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DC5:status",
+        "value": "Not started"
+      },
+      "reason": "The model reads dev_portfolio.csv (DC5:status: Not started) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d10-x1",
+      "claim_type": "task_finish",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record speaks to the claim (best: DC3:planned_finish, 1 - P(neutral) = 0.00)."
+    },
+    {
+      "claim_id": "d11-c1",
+      "claim_type": "disbursed",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "14491727:disbursed_m",
+        "value": "0.0"
+      },
+      "reason": "The model reads reports.csv (14491727:disbursed_m: 0.0) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d11-c2",
+      "claim_type": "closing",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "14491727:rev_closing",
+        "value": "2012-03-15"
+      },
+      "reason": "The model reads reports.csv (14491727:rev_closing: 2012-03-15) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d11-c3",
+      "claim_type": "closing_original",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "14491727:orig_closing",
+        "value": "2011-06-08"
+      },
+      "reason": "The model reads reports.csv (14491727:orig_closing: 2011-06-08) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d11-c4",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d11-c5",
+      "claim_type": "rating",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "14491727:ip_curr",
+        "value": "Satisfactory"
+      },
+      "reason": "The model reads reports.csv (14491727:ip_curr: Satisfactory) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d11-x1",
+      "claim_type": "task_status",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: the latest report of P116557 has no action plan rows."
+    },
+    {
+      "claim_id": "d12-c1",
+      "claim_type": "pct",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "18214495:pct_disbursed",
+        "value": "8.57"
+      },
+      "reason": "The model reads reports.csv (18214495:pct_disbursed: 8.57) as contradicting the claim (P = 0.99)."
+    },
+    {
+      "claim_id": "d12-c2",
+      "claim_type": "rating",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "18214495:pdo_curr",
+        "value": "Moderately Unsatisfactory"
+      },
+      "reason": "The model reads reports.csv (18214495:pdo_curr: Moderately Unsatisfactory) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d12-c3",
+      "claim_type": "disbursed",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "18214495:disbursed_m",
+        "value": "0.03"
+      },
+      "reason": "The model reads reports.csv (18214495:disbursed_m: 0.03) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d12-c4",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d12-c5",
+      "claim_type": "closing",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "18214495:rev_closing",
+        "value": "2013-10-05"
+      },
+      "reason": "The model reads reports.csv (18214495:rev_closing: 2013-10-05) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d13-c1",
+      "claim_type": "pct",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "27677969:pct_disbursed",
+        "value": "100.0"
+      },
+      "reason": "The model reads reports.csv (27677969:pct_disbursed: 100.0) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d13-c2",
+      "claim_type": "rating",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "27677969:pdo_curr",
+        "value": "Satisfactory"
+      },
+      "reason": "The model reads reports.csv (27677969:pdo_curr: Satisfactory) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d13-c3",
+      "claim_type": "closing_original",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "27677969:orig_closing",
+        "value": "2016-12-31"
+      },
+      "reason": "The model reads reports.csv (27677969:orig_closing: 2016-12-31) as supporting the claim (P = 0.97)."
+    },
+    {
+      "claim_id": "d13-c4",
+      "claim_type": "indicator",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "27677969|indicator|Improved     capacity among trainees to perform evaluation roles|current",
+        "value": "95.00"
+      },
+      "reason": "The model reads facts.csv (27677969|indicator|Improved     capacity among trainees to perform evaluation roles|current: 95.00) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d13-c5",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d14-c1",
+      "claim_type": "task_finish",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DD3:planned_finish",
+        "value": "2025-01-12"
+      },
+      "reason": "The model reads dev_portfolio.csv (DD3:planned_finish: 2025-01-12) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d14-c2",
+      "claim_type": "task_status",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DD4:status",
+        "value": "In progress"
+      },
+      "reason": "The model reads dev_portfolio.csv (DD4:status: In progress) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d14-c3",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d14-c4",
+      "claim_type": "task_finish",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DD5:planned_finish",
+        "value": "2025-06-14"
+      },
+      "reason": "The model reads dev_portfolio.csv (DD5:planned_finish: 2025-06-14) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d14-c5",
+      "claim_type": "task_status",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "dev_portfolio.csv",
+        "ref": "DD5:status",
+        "value": "Not started"
+      },
+      "reason": "The model reads dev_portfolio.csv (DD5:status: Not started) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d15-c1",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d15-c2",
+      "claim_type": "action_owner",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "34448527|action_plan|The PMU to submit bi-annual progress reports to Cabinet on the implementation of the Reform Matrix.|responsibility",
+        "value": "PMU"
+      },
+      "reason": "The model reads facts.csv (34448527|action_plan|The PMU to submit bi-annual progress reports to Cabinet on the implementation of the Reform Matrix.|responsibility: PMU) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d15-c3",
+      "claim_type": "action_status",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|status",
+        "value": "Delayed"
+      },
+      "reason": "The model reads facts.csv (34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|status: Delayed) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d15-c4",
+      "claim_type": "action_status",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "34448527|action_plan|Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.|status",
+        "value": "In Progress"
+      },
+      "reason": "The model reads facts.csv (34448527|action_plan|Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.|status: In Progress) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d15-c5",
+      "claim_type": "action_owner",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "34448527|action_plan|Increase environmental inspection visits by 20% compared to the baseline of 2019, maintain it throughout the project duration.|responsibility",
+        "value": "Ministry of Environment"
+      },
+      "reason": "The model reads facts.csv (34448527|action_plan|Increase environmental inspection visits by 20% compared to the baseline of 2019, maintain it throughout the project duration.|responsibility: Ministry of Environment) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d15-x1",
+      "claim_type": "action_status",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record speaks to the claim (best: 34448527|action_plan|Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.|status, 1 - P(neutral) = 0.00)."
+    },
+    {
+      "claim_id": "d16-c1",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d16-c2",
+      "claim_type": "disbursed",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "19676528:disbursed_m",
+        "value": "18.11"
+      },
+      "reason": "The model reads reports.csv (19676528:disbursed_m: 18.11) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d16-c3",
+      "claim_type": "closing_original",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "19676528:orig_closing",
+        "value": "2012-02-28"
+      },
+      "reason": "The model reads reports.csv (19676528:orig_closing: 2012-02-28) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d16-c4",
+      "claim_type": "pct",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "19676528:pct_disbursed",
+        "value": "85.34"
+      },
+      "reason": "The model reads reports.csv (19676528:pct_disbursed: 85.34) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d16-c5",
+      "claim_type": "closing",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "19676528:rev_closing",
+        "value": "2015-12-31"
+      },
+      "reason": "The model reads reports.csv (19676528:rev_closing: 2015-12-31) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d17-c1",
+      "claim_type": "closing_original",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "25724483:orig_closing",
+        "value": "2015-09-20"
+      },
+      "reason": "The model reads reports.csv (25724483:orig_closing: 2015-09-20) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d17-c2",
+      "claim_type": "rating",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "25724483:ip_curr",
+        "value": "Satisfactory"
+      },
+      "reason": "The model reads reports.csv (25724483:ip_curr: Satisfactory) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d17-c3",
+      "claim_type": "disbursed",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "25724483:disbursed_m",
+        "value": "0.25"
+      },
+      "reason": "The model reads reports.csv (25724483:disbursed_m: 0.25) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d17-c4",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d17-c5",
+      "claim_type": "pct",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "25724483:pct_disbursed",
+        "value": "100.0"
+      },
+      "reason": "The model reads reports.csv (25724483:pct_disbursed: 100.0) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d18-c1",
+      "claim_type": "rating",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "30518091:pdo_curr",
+        "value": "Moderately Unsatisfactory"
+      },
+      "reason": "The model reads reports.csv (30518091:pdo_curr: Moderately Unsatisfactory) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d18-c2",
+      "claim_type": "closing_original",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "30518091:orig_closing",
+        "value": "2018-12-31"
+      },
+      "reason": "The model reads reports.csv (30518091:orig_closing: 2018-12-31) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d18-c3",
+      "claim_type": "indicator",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "30518091|indicator|Designed       MRV system piloted in selected sectors|target",
+        "value": "1.00"
+      },
+      "reason": "The model reads facts.csv (30518091|indicator|Designed       MRV system piloted in selected sectors|target: 1.00) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d18-c4",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d18-c5",
+      "claim_type": "closing",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "30518091:rev_closing",
+        "value": "2018-12-31"
+      },
+      "reason": "The model reads reports.csv (30518091:rev_closing: 2018-12-31) as contradicting the claim (P = 0.97)."
+    },
+    {
+      "claim_id": "d19-c1",
+      "claim_type": "action_status",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "34448527|action_plan|PPP Unit should have dedicated E&S resources|status",
+        "value": "Completed"
+      },
+      "reason": "The model reads facts.csv (34448527|action_plan|PPP Unit should have dedicated E&S resources|status: Completed) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d19-c2",
+      "claim_type": "action_owner",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "34448527|action_plan|Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.|responsibility",
+        "value": "All agencies covered by the Program"
+      },
+      "reason": "The model reads facts.csv (34448527|action_plan|Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.|responsibility: All agencies covered by the Program) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d19-c3",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d19-c4",
+      "claim_type": "action_status",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2023-2025.|status",
+        "value": "Delayed"
+      },
+      "reason": "The model reads facts.csv (34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2023-2025.|status: Delayed) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d19-c5",
+      "claim_type": "action_owner",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "34448527|action_plan|Annual Work Plans of different entities validated by the PMU|responsibility",
+        "value": "Reform"
+      },
+      "reason": "The model reads facts.csv (34448527|action_plan|Annual Work Plans of different entities validated by the PMU|responsibility: Reform) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d19-x2",
+      "claim_type": "indicator",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: the latest report of P175662 has no indicator rows."
+    },
+    {
+      "claim_id": "d20-c1",
+      "claim_type": "indicator",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "facts.csv",
+        "ref": "34129034|indicator|growth monitoring record|target",
+        "value": "70.00"
+      },
+      "reason": "The model reads facts.csv (34129034|indicator|growth monitoring record|target: 70.00) as contradicting the claim (P = 0.55)."
+    },
+    {
+      "claim_id": "d20-c2",
+      "claim_type": "closing",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34129034:rev_closing",
+        "value": "2023-12-31"
+      },
+      "reason": "The model reads reports.csv (34129034:rev_closing: 2023-12-31) as supporting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d20-c3",
+      "claim_type": "pct",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34129034:pct_disbursed",
+        "value": "99.99"
+      },
+      "reason": "The model reads reports.csv (34129034:pct_disbursed: 99.99) as contradicting the claim (P = 1.00)."
+    },
+    {
+      "claim_id": "d20-c4",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "d20-c5",
+      "claim_type": "disbursed",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34129034:disbursed_m",
+        "value": "899.95"
+      },
+      "reason": "The model reads reports.csv (34129034:disbursed_m: 899.95) as supporting the claim (P = 1.00)."
+    }
+  ]
+}

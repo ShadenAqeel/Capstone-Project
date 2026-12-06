@@ -1,0 +1,3067 @@
+{
+  "what": "wrong verdicts of the freeze runs by cause (development sets; dev_probe3 not read)",
+  "sets": {
+    "dev_hard": {
+      "rules-tfidf (baseline) | labeled": {
+        "file": "dev_hard_fz-rules-tfidf-v4_20261206-102009.json",
+        "wrong": "32/108",
+        "by_cause": {
+          "no record found": 32
+        },
+        "claims": [
+          {
+            "claim_id": "d01-c2",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d01-c4",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d02-c5",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d03-c1",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d03-c3",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d05-c2",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d05-c4",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d07-c1",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d07-c2",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d08-c1",
+            "claim_type": "task_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d08-c2",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d08-c4",
+            "claim_type": "task_finish",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d08-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d10-c1",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d10-c4",
+            "claim_type": "task_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d10-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d11-c5",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d13-c4",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d14-c1",
+            "claim_type": "task_finish",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d14-c2",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d14-c4",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d15-c2",
+            "claim_type": "action_owner",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d15-c3",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d15-c4",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d15-c5",
+            "claim_type": "action_owner",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d17-c2",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d18-c3",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d19-c1",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d19-c2",
+            "claim_type": "action_owner",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d19-c4",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d19-c5",
+            "claim_type": "action_owner",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d20-c1",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          }
+        ]
+      },
+      "nli-zero-shot | labeled": {
+        "file": "dev_hard_fz-nli-zero-shot_20261206-102012.json",
+        "wrong": "32/108",
+        "by_cause": {
+          "wrong record": 14,
+          "right record, wrong label": 9,
+          "no record found": 9
+        },
+        "claims": [
+          {
+            "claim_id": "d01-c2",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d01-c4",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d03-c2",
+            "claim_type": "disbursed",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d03-x1",
+            "claim_type": "indicator",
+            "gold": "not_enough_evidence",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d04-c3",
+            "claim_type": "disbursed",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d05-c1",
+            "claim_type": "closing",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d05-c2",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d05-c4",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d05-x1",
+            "claim_type": "indicator",
+            "gold": "not_enough_evidence",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d06-c1",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d07-c2",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d07-c3",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d07-c5",
+            "claim_type": "closing_original",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d07-x1",
+            "claim_type": "indicator",
+            "gold": "not_enough_evidence",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d08-c4",
+            "claim_type": "task_finish",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d08-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d08-x1",
+            "claim_type": "task_status",
+            "gold": "not_enough_evidence",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d10-c4",
+            "claim_type": "task_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d10-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d10-x1",
+            "claim_type": "task_finish",
+            "gold": "not_enough_evidence",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d11-c5",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d12-c2",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d12-c3",
+            "claim_type": "disbursed",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d13-c2",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d13-c3",
+            "claim_type": "closing_original",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d14-c1",
+            "claim_type": "task_finish",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d15-x1",
+            "claim_type": "action_status",
+            "gold": "not_enough_evidence",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d16-c2",
+            "claim_type": "disbursed",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d16-c5",
+            "claim_type": "closing",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d17-c2",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d18-c1",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d18-c2",
+            "claim_type": "closing_original",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          }
+        ]
+      },
+      "nli-finetuned | labeled": {
+        "file": "dev_hard_fz-nli-finetuned_20261206-102016.json",
+        "wrong": "4/108",
+        "by_cause": {
+          "right record, wrong label": 2,
+          "wrong record": 1,
+          "no record found": 1
+        },
+        "claims": [
+          {
+            "claim_id": "d01-c4",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d03-c1",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d05-c2",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d10-c1",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          }
+        ]
+      },
+      "hybrid (delivered) | labeled": {
+        "file": "dev_hard_fz-hybrid_20261206-102020.json",
+        "wrong": "2/108",
+        "by_cause": {
+          "wrong record": 1,
+          "no record found": 1
+        },
+        "claims": [
+          {
+            "claim_id": "d05-c2",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d10-c1",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          }
+        ]
+      },
+      "rules-tfidf (baseline) | end to end, llm-v1": {
+        "file": "dev_hard_fz-system-llm-rules-tfidf-v4_20261206-102011.json",
+        "wrong": "33/108",
+        "by_cause": {
+          "no record found": 30,
+          "extraction: value": 3
+        },
+        "claims": [
+          {
+            "claim_id": "d01-c2",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d01-c4",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d02-c5",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d03-c1",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d03-c3",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d05-c2",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d05-c4",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d07-c1",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d07-c2",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d07-c3",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: value"
+          },
+          {
+            "claim_id": "d08-c1",
+            "claim_type": "task_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: value"
+          },
+          {
+            "claim_id": "d08-c2",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d08-c4",
+            "claim_type": "task_finish",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d08-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d10-c1",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d10-c4",
+            "claim_type": "task_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d10-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d11-c5",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d13-c4",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d14-c1",
+            "claim_type": "task_finish",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d14-c2",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: value"
+          },
+          {
+            "claim_id": "d14-c4",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d15-c2",
+            "claim_type": "action_owner",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d15-c3",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d15-c4",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d15-c5",
+            "claim_type": "action_owner",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d17-c2",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d18-c3",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d19-c1",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d19-c2",
+            "claim_type": "action_owner",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d19-c4",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d19-c5",
+            "claim_type": "action_owner",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d20-c1",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          }
+        ]
+      },
+      "nli-zero-shot | end to end, llm-v1": {
+        "file": "dev_hard_fz-system-llm-nli-zero-shot_20261206-102014.json",
+        "wrong": "32/108",
+        "by_cause": {
+          "wrong record": 14,
+          "no record found": 9,
+          "right record, wrong label": 8,
+          "extraction: value": 1
+        },
+        "claims": [
+          {
+            "claim_id": "d01-c2",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d01-c4",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d03-c2",
+            "claim_type": "disbursed",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d03-x1",
+            "claim_type": "indicator",
+            "gold": "not_enough_evidence",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d04-c3",
+            "claim_type": "disbursed",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d05-c1",
+            "claim_type": "closing",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d05-c2",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d05-c4",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d05-x1",
+            "claim_type": "indicator",
+            "gold": "not_enough_evidence",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d06-c1",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d07-c2",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d07-c3",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "extraction: value"
+          },
+          {
+            "claim_id": "d07-c5",
+            "claim_type": "closing_original",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d07-x1",
+            "claim_type": "indicator",
+            "gold": "not_enough_evidence",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d08-c4",
+            "claim_type": "task_finish",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d08-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d08-x1",
+            "claim_type": "task_status",
+            "gold": "not_enough_evidence",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d10-c4",
+            "claim_type": "task_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d10-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d10-x1",
+            "claim_type": "task_finish",
+            "gold": "not_enough_evidence",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d11-c5",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d12-c2",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d12-c3",
+            "claim_type": "disbursed",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d13-c2",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d13-c3",
+            "claim_type": "closing_original",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d14-c1",
+            "claim_type": "task_finish",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d15-x1",
+            "claim_type": "action_status",
+            "gold": "not_enough_evidence",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d16-c2",
+            "claim_type": "disbursed",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d16-c5",
+            "claim_type": "closing",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d17-c2",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d18-c1",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d18-c2",
+            "claim_type": "closing_original",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          }
+        ]
+      },
+      "nli-finetuned | end to end, llm-v1": {
+        "file": "dev_hard_fz-system-llm-nli-finetuned_20261206-102018.json",
+        "wrong": "4/108",
+        "by_cause": {
+          "right record, wrong label": 2,
+          "wrong record": 1,
+          "no record found": 1
+        },
+        "claims": [
+          {
+            "claim_id": "d01-c4",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d03-c1",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "d05-c2",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d10-c1",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          }
+        ]
+      },
+      "hybrid (delivered) | end to end, llm-v1": {
+        "file": "dev_hard_fz-system-llm-hybrid_20261206-102022.json",
+        "wrong": "5/108",
+        "by_cause": {
+          "extraction: value": 3,
+          "wrong record": 1,
+          "no record found": 1
+        },
+        "claims": [
+          {
+            "claim_id": "d05-c2",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "d07-c3",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: value"
+          },
+          {
+            "claim_id": "d08-c1",
+            "claim_type": "task_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: value"
+          },
+          {
+            "claim_id": "d10-c1",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d14-c2",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: value"
+          }
+        ]
+      },
+      "rules-tfidf (baseline) | end to end, regex-v2": {
+        "file": "dev_hard_fz-system-regex-rules-tfidf-v4_20261206-102023.json",
+        "wrong": "42/108",
+        "by_cause": {
+          "extraction: type": 31,
+          "no record found": 11
+        },
+        "claims": [
+          {
+            "claim_id": "d01-c2",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d01-c4",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d02-c2",
+            "claim_type": "closing",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d02-c5",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d03-c1",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d03-c3",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d03-c5",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d05-c2",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d05-c4",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d06-c1",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d07-c1",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d07-c2",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d07-c3",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d08-c1",
+            "claim_type": "task_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d08-c2",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d08-c4",
+            "claim_type": "task_finish",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d08-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d10-c1",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d10-c4",
+            "claim_type": "task_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d10-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d11-c3",
+            "claim_type": "closing_original",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d11-c5",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d12-c5",
+            "claim_type": "closing",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d13-c4",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d14-c1",
+            "claim_type": "task_finish",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d14-c2",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d14-c4",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d14-c5",
+            "claim_type": "task_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d15-c2",
+            "claim_type": "action_owner",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d15-c3",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d15-c4",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d15-c5",
+            "claim_type": "action_owner",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d16-c3",
+            "claim_type": "closing_original",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d17-c2",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d18-c1",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d18-c3",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d19-c1",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d19-c2",
+            "claim_type": "action_owner",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d19-c4",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "d19-c5",
+            "claim_type": "action_owner",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d20-c1",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "d20-c5",
+            "claim_type": "disbursed",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          }
+        ]
+      }
+    },
+    "dev_probe": {
+      "rules-tfidf (baseline) | labeled": {
+        "file": "dev_probe_fz-rules-tfidf-v4_20261206-102025.json",
+        "wrong": "12/32",
+        "by_cause": {
+          "no record found": 12
+        },
+        "claims": [
+          {
+            "claim_id": "p01-c2",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p01-c3",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p01-c4",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p01-c10",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p03-c1",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p03-c2",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p03-c3",
+            "claim_type": "action_owner",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p03-c4",
+            "claim_type": "action_owner",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p03-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p03-c6",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p03-c7",
+            "claim_type": "task_finish",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p03-c8",
+            "claim_type": "task_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          }
+        ]
+      },
+      "nli-zero-shot | labeled": {
+        "file": "dev_probe_fz-nli-zero-shot_20261206-102028.json",
+        "wrong": "13/32",
+        "by_cause": {
+          "wrong record": 7,
+          "no record found": 5,
+          "right record, wrong label": 1
+        },
+        "claims": [
+          {
+            "claim_id": "p01-c1",
+            "claim_type": "disbursed",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p01-c3",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p01-c5",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "p01-c6",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p01-c10",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "p01-c11",
+            "claim_type": "closing_original",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p02-c4",
+            "claim_type": "closing",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p02-c5",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "p03-c1",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "p03-c4",
+            "claim_type": "action_owner",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "p03-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "p03-c7",
+            "claim_type": "task_finish",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "p03-c10",
+            "claim_type": "task_status",
+            "gold": "not_enough_evidence",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          }
+        ]
+      },
+      "nli-finetuned | labeled": {
+        "file": "dev_probe_fz-nli-finetuned_20261206-102032.json",
+        "wrong": "8/32",
+        "by_cause": {
+          "no record found": 4,
+          "right record, wrong label": 4
+        },
+        "claims": [
+          {
+            "claim_id": "p01-c4",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p01-c5",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "p01-c6",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "p01-c7",
+            "claim_type": "closing",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p02-c1",
+            "claim_type": "pct",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "p03-c1",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p03-c4",
+            "claim_type": "action_owner",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p03-c11",
+            "claim_type": "disbursed",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          }
+        ]
+      },
+      "hybrid (delivered) | labeled": {
+        "file": "dev_probe_fz-hybrid_20261206-102036.json",
+        "wrong": "3/32",
+        "by_cause": {
+          "no record found": 3
+        },
+        "claims": [
+          {
+            "claim_id": "p01-c4",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p03-c1",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p03-c4",
+            "claim_type": "action_owner",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          }
+        ]
+      },
+      "rules-tfidf (baseline) | end to end, llm-v1": {
+        "file": "dev_probe_fz-system-llm-rules-tfidf-v4_20261206-102027.json",
+        "wrong": "12/32",
+        "by_cause": {
+          "no record found": 10,
+          "extraction: type": 2
+        },
+        "claims": [
+          {
+            "claim_id": "p01-c2",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p01-c3",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p01-c4",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p01-c10",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p03-c1",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p03-c2",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p03-c3",
+            "claim_type": "action_owner",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p03-c4",
+            "claim_type": "action_owner",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p03-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p03-c6",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p03-c7",
+            "claim_type": "task_finish",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p03-c8",
+            "claim_type": "task_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          }
+        ]
+      },
+      "nli-zero-shot | end to end, llm-v1": {
+        "file": "dev_probe_fz-system-llm-nli-zero-shot_20261206-102030.json",
+        "wrong": "14/32",
+        "by_cause": {
+          "wrong record": 6,
+          "no record found": 5,
+          "extraction: type": 2,
+          "right record, wrong label": 1
+        },
+        "claims": [
+          {
+            "claim_id": "p01-c1",
+            "claim_type": "disbursed",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p01-c3",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p01-c5",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "p01-c6",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p01-c10",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "p01-c11",
+            "claim_type": "closing_original",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p02-c4",
+            "claim_type": "closing",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p02-c5",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "p03-c1",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p03-c2",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p03-c4",
+            "claim_type": "action_owner",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "p03-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "p03-c7",
+            "claim_type": "task_finish",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "p03-c10",
+            "claim_type": "task_status",
+            "gold": "not_enough_evidence",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          }
+        ]
+      },
+      "nli-finetuned | end to end, llm-v1": {
+        "file": "dev_probe_fz-system-llm-nli-finetuned_20261206-102034.json",
+        "wrong": "9/32",
+        "by_cause": {
+          "right record, wrong label": 4,
+          "no record found": 3,
+          "extraction: type": 2
+        },
+        "claims": [
+          {
+            "claim_id": "p01-c4",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p01-c5",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "p01-c6",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "p01-c7",
+            "claim_type": "closing",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p02-c1",
+            "claim_type": "pct",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "p03-c1",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p03-c2",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p03-c4",
+            "claim_type": "action_owner",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p03-c11",
+            "claim_type": "disbursed",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          }
+        ]
+      },
+      "hybrid (delivered) | end to end, llm-v1": {
+        "file": "dev_probe_fz-system-llm-hybrid_20261206-102038.json",
+        "wrong": "3/32",
+        "by_cause": {
+          "no record found": 2,
+          "extraction: type": 1
+        },
+        "claims": [
+          {
+            "claim_id": "p01-c4",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "p03-c1",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p03-c4",
+            "claim_type": "action_owner",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          }
+        ]
+      },
+      "rules-tfidf (baseline) | end to end, regex-v2": {
+        "file": "dev_probe_fz-system-regex-rules-tfidf-v4_20261206-102040.json",
+        "wrong": "16/32",
+        "by_cause": {
+          "extraction: type": 16
+        },
+        "claims": [
+          {
+            "claim_id": "p01-c2",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p01-c3",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p01-c4",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p01-c5",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p01-c6",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p01-c10",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p02-c2",
+            "claim_type": "disbursed",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p02-c3",
+            "claim_type": "closing_original",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p02-c6",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p03-c1",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p03-c2",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p03-c3",
+            "claim_type": "action_owner",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p03-c4",
+            "claim_type": "action_owner",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p03-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p03-c7",
+            "claim_type": "task_finish",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "p03-c8",
+            "claim_type": "task_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          }
+        ]
+      }
+    },
+    "dev_probe2": {
+      "rules-tfidf (baseline) | labeled": {
+        "file": "dev_probe2_fz-rules-tfidf-v4_20261206-102042.json",
+        "wrong": "18/42",
+        "by_cause": {
+          "no record found": 18
+        },
+        "claims": [
+          {
+            "claim_id": "q01-c4",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q01-c5",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q01-c6",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q01-c7",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q01-c8",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q02-c5",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q02-c6",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q02-c7",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q03-c1",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q03-c3",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q03-c4",
+            "claim_type": "task_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q03-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q03-c6",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q04-c1",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q04-c2",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q04-c3",
+            "claim_type": "action_owner",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q04-c4",
+            "claim_type": "action_owner",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q04-c5",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          }
+        ]
+      },
+      "nli-zero-shot | labeled": {
+        "file": "dev_probe2_fz-nli-zero-shot_20261206-102045.json",
+        "wrong": "17/42",
+        "by_cause": {
+          "no record found": 6,
+          "wrong record": 6,
+          "right record, wrong label": 5
+        },
+        "claims": [
+          {
+            "claim_id": "q01-c1",
+            "claim_type": "disbursed",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q01-c2",
+            "claim_type": "pct",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "q01-c3",
+            "claim_type": "closing",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q01-c6",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "q01-c11",
+            "claim_type": "indicator",
+            "gold": "not_enough_evidence",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "q02-c2",
+            "claim_type": "disbursed",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "q02-c3",
+            "claim_type": "closing",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q02-c5",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q02-c7",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q03-c1",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "q03-c4",
+            "claim_type": "task_status",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "q03-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "q03-c10",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "q03-c11",
+            "claim_type": "task_status",
+            "gold": "not_enough_evidence",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "q04-c5",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q04-c6",
+            "claim_type": "action_status",
+            "gold": "not_enough_evidence",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "q04-c7",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          }
+        ]
+      },
+      "nli-finetuned | labeled": {
+        "file": "dev_probe2_fz-nli-finetuned_20261206-102048.json",
+        "wrong": "8/42",
+        "by_cause": {
+          "right record, wrong label": 6,
+          "wrong record": 1,
+          "no record found": 1
+        },
+        "claims": [
+          {
+            "claim_id": "q01-c2",
+            "claim_type": "pct",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "q01-c5",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "q01-c6",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "q01-c7",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "q02-c2",
+            "claim_type": "disbursed",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "q02-c3",
+            "claim_type": "closing",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "q03-c3",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "q04-c5",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          }
+        ]
+      },
+      "hybrid (delivered) | labeled": {
+        "file": "dev_probe2_fz-hybrid_20261206-102052.json",
+        "wrong": "2/42",
+        "by_cause": {
+          "wrong record": 2
+        },
+        "claims": [
+          {
+            "claim_id": "q01-c6",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "q04-c5",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "wrong record"
+          }
+        ]
+      },
+      "rules-tfidf (baseline) | end to end, llm-v1": {
+        "file": "dev_probe2_fz-system-llm-rules-tfidf-v4_20261206-102043.json",
+        "wrong": "18/42",
+        "by_cause": {
+          "no record found": 12,
+          "extraction: type": 6
+        },
+        "claims": [
+          {
+            "claim_id": "q01-c4",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q01-c5",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q01-c6",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q01-c7",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q01-c8",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q02-c5",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q02-c6",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q02-c7",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q03-c1",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q03-c3",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q03-c4",
+            "claim_type": "task_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q03-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q03-c6",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q04-c1",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q04-c2",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q04-c3",
+            "claim_type": "action_owner",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q04-c4",
+            "claim_type": "action_owner",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q04-c5",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          }
+        ]
+      },
+      "nli-zero-shot | end to end, llm-v1": {
+        "file": "dev_probe2_fz-system-llm-nli-zero-shot_20261206-102046.json",
+        "wrong": "19/42",
+        "by_cause": {
+          "extraction: type": 6,
+          "no record found": 5,
+          "right record, wrong label": 5,
+          "wrong record": 3
+        },
+        "claims": [
+          {
+            "claim_id": "q01-c1",
+            "claim_type": "disbursed",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q01-c2",
+            "claim_type": "pct",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "q01-c3",
+            "claim_type": "closing",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q01-c4",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q01-c5",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q01-c6",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "q01-c7",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q02-c2",
+            "claim_type": "disbursed",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "q02-c3",
+            "claim_type": "closing",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q02-c5",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q02-c7",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q03-c1",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q03-c4",
+            "claim_type": "task_status",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "q03-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "q03-c10",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "q03-c11",
+            "claim_type": "task_status",
+            "gold": "not_enough_evidence",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "q04-c2",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q04-c5",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q04-c7",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          }
+        ]
+      },
+      "nli-finetuned | end to end, llm-v1": {
+        "file": "dev_probe2_fz-system-llm-nli-finetuned_20261206-102050.json",
+        "wrong": "11/42",
+        "by_cause": {
+          "extraction: type": 6,
+          "right record, wrong label": 4,
+          "wrong record": 1
+        },
+        "claims": [
+          {
+            "claim_id": "q01-c2",
+            "claim_type": "pct",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "q01-c4",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q01-c5",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q01-c6",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "q01-c7",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q02-c2",
+            "claim_type": "disbursed",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "q02-c3",
+            "claim_type": "closing",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "q03-c1",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q03-c3",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "consistent",
+            "cause": "right record, wrong label"
+          },
+          {
+            "claim_id": "q04-c2",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q04-c5",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          }
+        ]
+      },
+      "hybrid (delivered) | end to end, llm-v1": {
+        "file": "dev_probe2_fz-system-llm-hybrid_20261206-102054.json",
+        "wrong": "2/42",
+        "by_cause": {
+          "wrong record": 1,
+          "extraction: type": 1
+        },
+        "claims": [
+          {
+            "claim_id": "q01-c6",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "contradicting",
+            "cause": "wrong record"
+          },
+          {
+            "claim_id": "q04-c5",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          }
+        ]
+      },
+      "rules-tfidf (baseline) | end to end, regex-v2": {
+        "file": "dev_probe2_fz-system-regex-rules-tfidf-v4_20261206-102056.json",
+        "wrong": "25/42",
+        "by_cause": {
+          "extraction: type": 24,
+          "no record found": 1
+        },
+        "claims": [
+          {
+            "claim_id": "q01-c3",
+            "claim_type": "closing",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q01-c4",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q01-c5",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q01-c6",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q01-c7",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q01-c8",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q01-c9",
+            "claim_type": "rating",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q02-c2",
+            "claim_type": "disbursed",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q02-c5",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q02-c6",
+            "claim_type": "indicator",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q02-c7",
+            "claim_type": "indicator",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "no record found"
+          },
+          {
+            "claim_id": "q02-c9",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q03-c1",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q03-c2",
+            "claim_type": "task_finish",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q03-c3",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q03-c4",
+            "claim_type": "task_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q03-c5",
+            "claim_type": "task_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q03-c6",
+            "claim_type": "task_finish",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q03-c9",
+            "claim_type": "closing",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q03-c10",
+            "claim_type": "rating",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q04-c1",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q04-c2",
+            "claim_type": "action_status",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q04-c3",
+            "claim_type": "action_owner",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q04-c4",
+            "claim_type": "action_owner",
+            "gold": "contradicting",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          },
+          {
+            "claim_id": "q04-c5",
+            "claim_type": "action_status",
+            "gold": "consistent",
+            "predicted": "not_enough_evidence",
+            "cause": "extraction: type"
+          }
+        ]
+      }
+    }
+  },
+  "repo": {
+    "commit": "77c997a",
+    "dirty": true,
+    "final_tag": null
+  }
+}

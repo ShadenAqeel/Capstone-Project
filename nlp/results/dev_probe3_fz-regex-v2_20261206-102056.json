@@ -1,0 +1,311 @@
+{
+  "label": "fz-regex-v2",
+  "set": "dev_probe3",
+  "time_utc": "2026-12-06T10:20:56+00:00",
+  "repo": {
+    "commit": "77c997a",
+    "dirty": false,
+    "final_tag": null
+  },
+  "n_claims": 29,
+  "extractor": "nlp.extract.regex_v1:extract",
+  "verifier": "nlp.api:verify",
+  "mode": "gold",
+  "extraction": {
+    "n_gold": 29,
+    "n_predicted": 32,
+    "matched": 29,
+    "spurious": 3,
+    "missed": 0,
+    "detection": {
+      "precision": 0.9062,
+      "recall": 1.0,
+      "f1": 0.9508
+    },
+    "field_accuracy": {
+      "type": 0.3103,
+      "value": 0.3103,
+      "project": 1.0
+    },
+    "field_end_to_end": {
+      "type": 0.3103,
+      "value": 0.3103,
+      "project": 1.0
+    },
+    "all_fields_correct": {
+      "matched": 0.3103,
+      "end_to_end": 0.3103
+    },
+    "reports": 3,
+    "predicted_not_in_text": 0
+  },
+  "extraction_details": [
+    {
+      "report_file": "reports/s01.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "s01-c2",
+          "predicted": {
+            "claim": "وهو ما يمثل ٩٨ في المئة من قيمة القرض.",
+            "project": "P070958",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "pct",
+          "gold_value": "98"
+        },
+        {
+          "claim_id": "s01-c3",
+          "predicted": {
+            "claim": "وسيُقفل المشروع نهائيًا في ٣١ كانون الأول ٢٠١٤.",
+            "project": "P070958",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "closing",
+          "gold_value": "2014-12-31"
+        },
+        {
+          "claim_id": "s01-c5",
+          "predicted": {
+            "claim": "ثمانون بالمئة من مشاريع البلديات حققت النتائج المرجوة منها.",
+            "project": "P070958",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "80"
+        },
+        {
+          "claim_id": "s01-c6",
+          "predicted": {
+            "claim": "عقدت الوزارة وبنك تنمية المدن والقرى خمس ورش عمل لموظفي البلديات حول المالية البلدية.",
+            "project": "P070958",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "5"
+        },
+        {
+          "claim_id": "s01-c10",
+          "predicted": {
+            "claim": "حصلت ٤٥ بلدية على منح لتطوير الأسواق الشعبية.",
+            "project": "P070958",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "45"
+        },
+        {
+          "claim_id": "s01-c7",
+          "predicted": {
+            "claim": "يُقيَّم تحقيق الهدف الإنمائي بأنه مُرضٍ.",
+            "project": "P070958",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "Satisfactory"
+        },
+        {
+          "claim_id": "s01-c8",
+          "predicted": {
+            "claim": "أما المخاطر الإجمالية فمتوسطة.",
+            "project": "P070958",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "Moderate"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/s02.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "s02-c10",
+          "predicted": {
+            "claim": "سير التنفيذ غير مُرضٍ إلى حد ما.",
+            "project": "P177932",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "Moderately Unsatisfactory"
+        },
+        {
+          "claim_id": "s02-c1",
+          "predicted": {
+            "claim": "المسح الأساسي جارٍ تنفيذه في الميدان.",
+            "project": "P177932",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "In progress"
+        },
+        {
+          "claim_id": "s02-c2",
+          "predicted": {
+            "claim": "ويُنتظر أن تُستكمل أعمال المسح الأساسي في ١٥ مارس ٢٠٢٥.",
+            "project": "P177932",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_finish",
+          "gold_value": "2025-03-15"
+        },
+        {
+          "claim_id": "s02-c3",
+          "predicted": {
+            "claim": "تمت ترسية عقد الأشغال الرئيسي على المقاول الفائز.",
+            "project": "P177932",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Completed"
+        },
+        {
+          "claim_id": "s02-c4",
+          "predicted": {
+            "claim": "فُرغ من اختيار الاستشاري الذي سيتولى الإشراف.",
+            "project": "P177932",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Completed"
+        },
+        {
+          "claim_id": "s02-c5",
+          "predicted": {
+            "claim": "الموعد المحدد لإتمام تركيب نظام المتابعة هو ٢٩ ديسمبر ٢٠٢٥.",
+            "project": "P177932",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_finish",
+          "gold_value": "2025-12-29"
+        },
+        {
+          "claim_id": "s02-c6",
+          "predicted": {
+            "claim": "تدريب موظفي التنفيذ لم يبدأ حتى الآن.",
+            "project": "P177932",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Not started"
+        },
+        {
+          "claim_id": "s02-c12",
+          "predicted": {
+            "claim": "اكتملت دراسة الأثر المروري للمحور الجديد.",
+            "project": "P177932",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Completed"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/s03.txt",
+      "missed": [],
+      "spurious": [
+        "يُرفع هذا التقرير إلى مكتب إدارة المشاريع للاطلاع."
+      ],
+      "field_errors": [
+        {
+          "claim_id": "s03-c2",
+          "predicted": {
+            "claim": "أُغلقت المنحة في ٣١ غشت ٢٠١١.",
+            "project": "P102527",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "closing",
+          "gold_value": "2011-08-31"
+        },
+        {
+          "claim_id": "s03-c3",
+          "predicted": {
+            "claim": "وكان إغلاقها مقررًا في الأصل يوم ٢٩ يناير ٢٠٠٨.",
+            "project": "P102527",
+            "type": "closing",
+            "value": "2008-01-29",
+            "date": null
+          },
+          "gold_type": "closing_original",
+          "gold_value": "2008-01-29"
+        },
+        {
+          "claim_id": "s03-c4",
+          "predicted": {
+            "claim": "أداء التنفيذ مُرضٍ.",
+            "project": "P102527",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "Satisfactory"
+        },
+        {
+          "claim_id": "s03-c5",
+          "predicted": {
+            "claim": "المخاطر الإجمالية منخفضة.",
+            "project": "P102527",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "Low"
+        },
+        {
+          "claim_id": "s03-c6",
+          "predicted": {
+            "claim": "استفادت ١١ ألف أسرة من الربط بشبكة الماء الصالح للشرب.",
+            "project": "P102527",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "indicator",
+          "gold_value": "11000"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "what": "threshold tau_finetuned for finetuned, chosen on dev_hard part A gold claims only",
+  "rule": "highest macro_f1, then accuracy, then closest to 0.5",
+  "n_claims": 55,
+  "setting": "tau_finetuned",
+  "chosen": 0.5,
+  "grid": [
+    {
+      "tau": 0.3,
+      "accuracy": 0.9273,
+      "macro_f1": 0.9292,
+      "recall_contradicting": 0.85
+    },
+    {
+      "tau": 0.4,
+      "accuracy": 0.9273,
+      "macro_f1": 0.9292,
+      "recall_contradicting": 0.85
+    },
+    {
+      "tau": 0.5,
+      "accuracy": 0.9273,
+      "macro_f1": 0.9292,
+      "recall_contradicting": 0.85
+    },
+    {
+      "tau": 0.6,
+      "accuracy": 0.9273,
+      "macro_f1": 0.9292,
+      "recall_contradicting": 0.85
+    },
+    {
+      "tau": 0.7,
+      "accuracy": 0.9273,
+      "macro_f1": 0.9292,
+      "recall_contradicting": 0.85
+    },
+    {
+      "tau": 0.8,
+      "accuracy": 0.9273,
+      "macro_f1": 0.9292,
+      "recall_contradicting": 0.85
+    },
+    {
+      "tau": 0.9,
+      "accuracy": 0.9273,
+      "macro_f1": 0.9292,
+      "recall_contradicting": 0.85
+    }
+  ],
+  "weights": "finetuned__ef94310515300595__fp32"
+}

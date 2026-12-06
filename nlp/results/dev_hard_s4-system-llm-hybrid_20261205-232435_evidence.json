@@ -1,0 +1,23 @@
+{
+  "what": "dev_hard_s4-system-llm-hybrid_20261205-232435: evidence row chosen equals the gold evidence_ref",
+  "by_type": {
+    "action_owner": "3/4",
+    "action_status": "2/4",
+    "closing": "10/10",
+    "closing_original": "10/10",
+    "disbursed": "10/10",
+    "indicator": "9/10",
+    "pct": "10/10",
+    "rating": "9/10",
+    "task_finish": "4/5",
+    "task_status": "3/6"
+  },
+  "total": "70/79",
+  "right_label_wrong_row": [
+    {
+      "claim_id": "d19-c5",
+      "gold_ref": "34448527|action_plan|Annual Work Plans of different entities validated by the Reform Secretariat|responsibility",
+      "used_ref": "34448527|action_plan|Annual Work Plans of different entities validated by the PMU|responsibility"
+    }
+  ]
+}

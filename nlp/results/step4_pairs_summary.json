@@ -1,0 +1,143 @@
+{
+  "what": "step 4 training pairs: claims about train-split projects against their records",
+  "train_projects": 132,
+  "check_projects": 20,
+  "projects_with": {
+    "disbursed": 120,
+    "pct": 120,
+    "closing": 120,
+    "closing_original": 120,
+    "rating": 132,
+    "action_status": 17,
+    "action_owner": 17,
+    "indicator": 64,
+    "task_finish": 40,
+    "task_status": 40
+  },
+  "train_projects_with_records": {
+    "indicator": 68,
+    "action_plan": 17
+  },
+  "task_table_projects": 40,
+  "claims": 2400,
+  "claims_skipped_ambiguous_record": [
+    "action_status-0053",
+    "action_status-0057",
+    "action_status-0153",
+    "action_status-0227",
+    "action_owner-0131",
+    "indicator-0018",
+    "indicator-0111",
+    "indicator-0236"
+  ],
+  "claims_not_used": {
+    "sentence of a development claim": 26,
+    "contradicting value differs from the record only in case": 1
+  },
+  "claims_by_type": {
+    "disbursed": 240,
+    "pct": 240,
+    "closing": 240,
+    "closing_original": 240,
+    "rating": 240,
+    "action_status": 240,
+    "action_owner": 240,
+    "indicator": 240,
+    "task_finish": 240,
+    "task_status": 240
+  },
+  "claims_by_part": {
+    "fit": 2082,
+    "check": 318
+  },
+  "claims_english": 470,
+  "sent_to_reword": 1206,
+  "reworded_kept": 1143,
+  "reword_not_kept": {
+    "action_owner: not one sentence": 2,
+    "action_owner: reader found no allowed value": 1,
+    "action_owner: reader read another value": 1,
+    "closing: date not read back": 1,
+    "closing_original: date not read back": 7,
+    "disbursed: number not read back": 27,
+    "indicator: number not read back": 5,
+    "pct: number not read back": 5,
+    "task_finish: date not read back": 14
+  },
+  "pairs": 4078,
+  "pairs_by_label": {
+    "consistent": 1179,
+    "not_enough_evidence": 1713,
+    "contradicting": 1186
+  },
+  "pairs_by_part": {
+    "fit": 3544,
+    "check": 534
+  },
+  "pairs_by_negative": {
+    "own": 2365,
+    "other_field": 311,
+    "other_record": 731,
+    "same_value": 356,
+    "other_project": 315
+  },
+  "pairs_by_type_and_label": {
+    "disbursed": {
+      "consistent": 120,
+      "not_enough_evidence": 81,
+      "contradicting": 120
+    },
+    "pct": {
+      "consistent": 119,
+      "contradicting": 120,
+      "not_enough_evidence": 75
+    },
+    "closing": {
+      "consistent": 120,
+      "contradicting": 120,
+      "not_enough_evidence": 79
+    },
+    "closing_original": {
+      "consistent": 120,
+      "not_enough_evidence": 76,
+      "contradicting": 120
+    },
+    "rating": {
+      "contradicting": 111,
+      "not_enough_evidence": 211,
+      "consistent": 104
+    },
+    "action_status": {
+      "consistent": 118,
+      "not_enough_evidence": 236,
+      "contradicting": 118
+    },
+    "action_owner": {
+      "consistent": 120,
+      "not_enough_evidence": 238,
+      "contradicting": 118
+    },
+    "indicator": {
+      "consistent": 118,
+      "not_enough_evidence": 237,
+      "contradicting": 119
+    },
+    "task_finish": {
+      "contradicting": 120,
+      "not_enough_evidence": 240,
+      "consistent": 120
+    },
+    "task_status": {
+      "contradicting": 120,
+      "not_enough_evidence": 240,
+      "consistent": 120
+    }
+  },
+  "reword_model": "claude-haiku-5-5",
+  "reword_calls": 61,
+  "reword_cost_usd": 0.14622,
+  "reader_model": "claude-sonnet-5-5",
+  "reader_calls": 13,
+  "reader_cost_usd": 0.314762,
+  "pairs_sha256": "2c48c442a2fe11731e96f9c6eec69ecd7aeec1aea65c0aa8f83adf7ef9ef9958"
+}

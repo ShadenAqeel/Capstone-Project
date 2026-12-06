@@ -1,0 +1,101 @@
+# Vocabulary for the step 4 training pairs (nlp/verify/pairs.py). Our own wordings, written for training only.
+# The Arabic templates of nlp/dev/templates.yaml that are not dev_only are used as well; these add other wordings,
+# in Arabic and in English. Placeholders as in templates.yaml.
+
+# Invented task table for train projects (they have none). None of these is a task of nlp/dev/dev_portfolio.csv.
+tasks:
+  - {en: "Update the environmental and social management plan", ar: "تحديث خطة الإدارة البيئية والاجتماعية"}
+  - {en: "Recruit the financial management specialist", ar: "تعيين أخصائي الإدارة المالية"}
+  - {en: "Launch the grievance redress mechanism", ar: "إطلاق آلية معالجة الشكاوى"}
+  - {en: "Complete the feasibility study", ar: "استكمال دراسة الجدوى"}
+  - {en: "Sign the subsidiary financing agreement", ar: "توقيع اتفاقية التمويل الفرعية"}
+  - {en: "Procure laboratory equipment", ar: "شراء معدات المختبرات"}
+  - {en: "Rehabilitate the pumping stations", ar: "إعادة تأهيل محطات الضخ"}
+  - {en: "Prepare the resettlement action plan", ar: "إعداد خطة عمل إعادة التوطين"}
+  - {en: "Commission the external audit", ar: "التكليف بالتدقيق الخارجي"}
+  - {en: "Deliver the community awareness campaign", ar: "تنفيذ حملة التوعية المجتمعية"}
+  - {en: "Design the management information system", ar: "تصميم نظام المعلومات الإدارية"}
+  - {en: "Construct the district health centres", ar: "بناء المراكز الصحية في المديريات"}
+  - {en: "Publish the annual progress report", ar: "نشر تقرير التقدم السنوي"}
+  - {en: "Approve the procurement plan", ar: "اعتماد خطة المشتريات"}
+  - {en: "Distribute school textbooks", ar: "توزيع الكتب المدرسية"}
+  - {en: "Map the irrigation network", ar: "رسم خرائط شبكة الري"}
+  - {en: "Hand over the rehabilitated roads", ar: "تسليم الطرق المعاد تأهيلها"}
+  - {en: "Set up the project steering committee", ar: "تشكيل اللجنة التوجيهية للمشروع"}
+  - {en: "Finalize the land acquisition", ar: "إنهاء إجراءات الاستحواذ على الأراضي"}
+  - {en: "Install solar mini-grids", ar: "تركيب الشبكات الشمسية الصغيرة"}
+  - {en: "Train community health workers", ar: "تدريب العاملين الصحيين المجتمعيين"}
+  - {en: "Open the designated project account", ar: "فتح الحساب المخصص للمشروع"}
+  - {en: "Conduct the beneficiary satisfaction survey", ar: "إجراء استبيان رضا المستفيدين"}
+  - {en: "Upgrade the water treatment plant", ar: "تطوير محطة معالجة المياه"}
+  - {en: "Digitize the land registry", ar: "رقمنة السجل العقاري"}
+  - {en: "Issue the first round of matching grants", ar: "صرف الدفعة الأولى من المنح المقابلة"}
+  - {en: "Complete the detailed engineering designs", ar: "إنجاز التصاميم الهندسية التفصيلية"}
+  - {en: "Adopt the revised operations manual", ar: "اعتماد دليل العمليات المعدل"}
+  - {en: "Close out the civil works contracts", ar: "إقفال عقود الأعمال المدنية"}
+  - {en: "Evaluate the pilot cash transfer program", ar: "تقييم برنامج التحويلات النقدية التجريبي"}
+roles: [PIU, Ministry of Health, Ministry of Education, Ministry of Water, Municipality, Implementing Agency, Supervision Consultant]
+
+# The risk rating, which the development templates do not name (risk_curr is checked by the verifiers).
+rating_kind_ar: {risk_curr: "مستوى المخاطر الإجمالي"}
+rating_kind_en: {pdo_curr: "progress towards the development objective", ip_curr: "implementation progress",
+                 risk_curr: "the overall risk"}
+indicator_field_en: {current: "current value", target: "target value"}
+
+# Extra Arabic wordings (not the development templates, not the dev_only ones).
+templates_ar:
+  disbursed:
+    - {id: p-ar-disbursed-1, text: "صُرف حتى الآن مبلغ {amount} مليون {currency} من أموال المشروع."}
+  pct:
+    - {id: p-ar-pct-1, text: "تشير بيانات الصرف إلى أن النسبة المصروفة بلغت {pct}%."}
+  closing:
+    - {id: p-ar-closing-1, text: "أصبح موعد إغلاق المشروع بعد التمديد {date}."}
+  closing_original:
+    - {id: p-ar-closing_original-1, text: "عند التوقيع كان المشروع سيُغلق في {date}."}
+  rating:
+    - {id: p-ar-rating-1, text: "قُيّم {rating_kind} على أنه {rating}."}
+  action_status:
+    - {id: p-ar-action_status-1, text: "وضع الإجراء «{action}» حاليًا: {status}."}
+  action_owner:
+    - {id: p-ar-action_owner-1, text: "أُسند الإجراء «{action}» إلى {owner}."}
+  indicator:
+    - {id: p-ar-indicator-1, text: "سجّل مؤشر «{indicator}» {field} قدرها {value}."}
+  task_finish:
+    - {id: p-ar-task_finish-1, text: "يُتوقع إنجاز «{task}» بحلول {date}."}
+  task_status:
+    - {id: p-ar-task_status-1, text: "تفيد المتابعة بأن «{task}» {status}."}
+
+# English wordings: English values ({rating}, {status} in their record form; {date} in English).
+templates_en:
+  disbursed:
+    - {id: p-en-disbursed-1, text: "Disbursements have reached {currency} {amount} million."}
+    - {id: p-en-disbursed-2, text: "A total of {amount} million {currency} has been disbursed so far."}
+  pct:
+    - {id: p-en-pct-1, text: "The project has disbursed {pct}% of its financing."}
+    - {id: p-en-pct-2, text: "Disbursement stands at {pct} percent."}
+  closing:
+    - {id: p-en-closing-1, text: "The project will now close on {date}."}
+    - {id: p-en-closing-2, text: "The revised closing date is {date}."}
+  closing_original:
+    - {id: p-en-closing_original-1, text: "The original closing date was {date}."}
+    - {id: p-en-closing_original-2, text: "At approval the project was due to close on {date}."}
+  rating:
+    - {id: p-en-rating-1, text: "The rating for {rating_kind} is {rating}."}
+    - {id: p-en-rating-2, text: "{rating_kind_cap} was rated {rating}."}
+  action_status:
+    - {id: p-en-action_status-1, text: "The action \"{action}\" is {status}."}
+  action_owner:
+    - {id: p-en-action_owner-1, text: "{owner} is responsible for \"{action}\"."}
+  indicator:
+    - {id: p-en-indicator-1, text: "The {field} of \"{indicator}\" is {value}."}
+  task_finish:
+    - {id: p-en-task_finish-1, text: "The task \"{task}\" should be finished by {date}."}
+  task_status:
+    - {id: p-en-task_status-1, text: "The task \"{task}\" is {status}."}
+
+# Asked of the rewording model, one of each per claim, drawn at random.
+registers: ["formal quarterly report to the ministry", "short internal progress note", "minutes of a supervision mission",
+            "summary for the steering committee", "email from the project coordinator"]
+number_forms: ["Western digits", "Arabic-Indic digits", "words"]
+date_forms: ["Arabic month name", "numeric day/month/year", "day and month in words"]
+item_forms: ["a shortened Arabic name", "a full Arabic translation", "a short Arabic description of what it is"]

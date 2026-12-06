@@ -1,0 +1,179 @@
+{
+  "what": "fine-tuned NLI verifier (nlp/verify/nli_train.py)",
+  "model": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+  "revision": "b5113eb38ab63efdd7f280f8c144ea8b13f978ce",
+  "seeds": [
+    13,
+    42,
+    2026
+  ],
+  "saved_seed": 13,
+  "pairs_sha256": "2c48c442a2fe11731e96f9c6eec69ecd7aeec1aea65c0aa8f83adf7ef9ef9958",
+  "fit_pairs": 3544,
+  "check_pairs": 534,
+  "check_projects": 20,
+  "training": {
+    "epochs": 3,
+    "learning_rate": 2e-05,
+    "batch_size": 16,
+    "max_length": 256,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "precision": "fp32"
+  },
+  "per_seed": {
+    "13": {
+      "n": 534,
+      "accuracy": 0.9775,
+      "macro_f1": 0.9757,
+      "f1_by_label": {
+        "consistent": 0.975,
+        "not_enough_evidence": 0.9909,
+        "contradicting": 0.9613
+      },
+      "accuracy_by_type": {
+        "action_owner": "47/48",
+        "action_status": "43/44",
+        "closing": "34/35",
+        "closing_original": "44/45",
+        "disbursed": "50/51",
+        "indicator": "76/80",
+        "pct": "42/42",
+        "rating": "66/69",
+        "task_finish": "60/60",
+        "task_status": "60/60"
+      },
+      "accuracy_by_reworded": {
+        "False": "273/279",
+        "True": "249/255"
+      },
+      "accuracy_by_lang": {
+        "ar": "432/443",
+        "en": "90/91"
+      },
+      "accuracy_by_negative": {
+        "other_field": "39/39",
+        "other_project": "39/39",
+        "other_record": "101/103",
+        "own": "305/315",
+        "same_value": "38/38"
+      },
+      "minutes": 21.5
+    },
+    "42": {
+      "n": 534,
+      "accuracy": 0.9794,
+      "macro_f1": 0.9781,
+      "f1_by_label": {
+        "consistent": 0.9782,
+        "not_enough_evidence": 0.9886,
+        "contradicting": 0.9675
+      },
+      "accuracy_by_type": {
+        "action_owner": "47/48",
+        "action_status": "43/44",
+        "closing": "34/35",
+        "closing_original": "45/45",
+        "disbursed": "51/51",
+        "indicator": "73/80",
+        "pct": "42/42",
+        "rating": "68/69",
+        "task_finish": "60/60",
+        "task_status": "60/60"
+      },
+      "accuracy_by_reworded": {
+        "False": "276/279",
+        "True": "247/255"
+      },
+      "accuracy_by_lang": {
+        "ar": "434/443",
+        "en": "89/91"
+      },
+      "accuracy_by_negative": {
+        "other_field": "39/39",
+        "other_project": "39/39",
+        "other_record": "101/103",
+        "own": "306/315",
+        "same_value": "38/38"
+      },
+      "minutes": 21.5
+    },
+    "2026": {
+      "n": 534,
+      "accuracy": 0.9757,
+      "macro_f1": 0.9742,
+      "f1_by_label": {
+        "consistent": 0.975,
+        "not_enough_evidence": 0.9863,
+        "contradicting": 0.9613
+      },
+      "accuracy_by_type": {
+        "action_owner": "46/48",
+        "action_status": "42/44",
+        "closing": "34/35",
+        "closing_original": "45/45",
+        "disbursed": "51/51",
+        "indicator": "74/80",
+        "pct": "41/42",
+        "rating": "68/69",
+        "task_finish": "60/60",
+        "task_status": "60/60"
+      },
+      "accuracy_by_reworded": {
+        "False": "276/279",
+        "True": "245/255"
+      },
+      "accuracy_by_lang": {
+        "ar": "432/443",
+        "en": "89/91"
+      },
+      "accuracy_by_negative": {
+        "other_field": "39/39",
+        "other_project": "39/39",
+        "other_record": "101/103",
+        "own": "305/315",
+        "same_value": "37/38"
+      },
+      "minutes": 21.0
+    }
+  },
+  "spread_over_seeds": {
+    "accuracy": {
+      "min": 0.9757,
+      "max": 0.9794,
+      "mean": 0.9775,
+      "stdev": 0.0019,
+      "by_seed": [
+        0.9775,
+        0.9794,
+        0.9757
+      ]
+    },
+    "macro_f1": {
+      "min": 0.9742,
+      "max": 0.9781,
+      "mean": 0.976,
+      "stdev": 0.002,
+      "by_seed": [
+        0.9757,
+        0.9781,
+        0.9742
+      ]
+    }
+  },
+  "where": {
+    "trained_on": "this Mac, with nlp/verify/train_local.py (not Google Colab)",
+    "chip": "Apple M5",
+    "machine": "arm64",
+    "macos": "27.0.1",
+    "python": "3.12.15",
+    "device_check": {
+      "use_mps": false,
+      "why": "CPU chosen by hand: MPS passed the logit check (max difference 1.454e-05) but did not train on this 16 GB Mac: the first try ran out of MPS memory, the second swapped (6.3 GB of swap used) and reached no step in 7.5 minutes"
+    },
+    "device": "cpu",
+    "transformers": "5.26.0",
+    "torch": "2.12.0"
+  },
+  "time_utc": "2026-12-05T23:17:58Z"
+}

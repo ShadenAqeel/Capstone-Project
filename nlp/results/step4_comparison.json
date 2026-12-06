@@ -1,0 +1,714 @@
+{
+  "what": "step 4: verifiers compared on dev_hard and dev, labeled claims and end to end (extractor llm-v1)",
+  "notes": [
+    "part A of dev_hard chose every threshold; part B is the clean number",
+    "dev shares templates with the training pairs: fine-tuned and hybrid scores on dev say little",
+    "seed_spread: validation-pair scores over three seeds (step4_train_report.json); the development sets are scored with the first seed's weights only"
+  ],
+  "verifiers": {
+    "rules-tfidf-v4 (baseline)": {
+      "dev_hard": {
+        "labeled": {
+          "file": "dev_hard_dh2-rules-tfidf-v4-tn3_20261205-203437.json",
+          "n": 108,
+          "accuracy": 0.7037,
+          "macro_f1": 0.7121,
+          "recall_contradicting": 0.6,
+          "by_type": {
+            "action_owner": "0/4",
+            "action_status": "2/6",
+            "closing": "10/10",
+            "closing_original": "10/10",
+            "disbursed": "10/10",
+            "indicator": "5/15",
+            "none": "19/19",
+            "pct": "10/10",
+            "rating": "6/10",
+            "task_finish": "1/6",
+            "task_status": "3/8"
+          },
+          "by_part": {
+            "A": {
+              "n": 55,
+              "accuracy": 0.7091,
+              "macro_f1": 0.7168,
+              "recall_contradicting": 0.55,
+              "by_type": {
+                "action_status": "1/1",
+                "closing": "5/5",
+                "closing_original": "5/5",
+                "disbursed": "5/5",
+                "indicator": "4/11",
+                "none": "9/9",
+                "pct": "5/5",
+                "rating": "3/5",
+                "task_finish": "1/4",
+                "task_status": "1/5"
+              }
+            },
+            "B": {
+              "n": 53,
+              "accuracy": 0.6981,
+              "macro_f1": 0.7055,
+              "recall_contradicting": 0.65,
+              "by_type": {
+                "action_owner": "0/4",
+                "action_status": "1/5",
+                "closing": "5/5",
+                "closing_original": "5/5",
+                "disbursed": "5/5",
+                "indicator": "1/4",
+                "none": "10/10",
+                "pct": "5/5",
+                "rating": "3/5",
+                "task_finish": "0/2",
+                "task_status": "2/3"
+              }
+            }
+          }
+        },
+        "end_to_end": {
+          "file": "dev_hard_dh2-system-llm-rules-tn3_20261205-203439.json",
+          "n": 108,
+          "accuracy": 0.6944,
+          "macro_f1": 0.7032,
+          "recall_contradicting": 0.575,
+          "by_type": {
+            "action_owner": "0/4",
+            "action_status": "2/6",
+            "closing": "10/10",
+            "closing_original": "10/10",
+            "disbursed": "10/10",
+            "indicator": "5/15",
+            "none": "19/19",
+            "pct": "10/10",
+            "rating": "5/10",
+            "task_finish": "1/6",
+            "task_status": "3/8"
+          },
+          "by_part": {
+            "A": {
+              "n": 55,
+              "accuracy": 0.6909,
+              "macro_f1": 0.698,
+              "recall_contradicting": 0.5,
+              "by_type": {
+                "action_status": "1/1",
+                "closing": "5/5",
+                "closing_original": "5/5",
+                "disbursed": "5/5",
+                "indicator": "4/11",
+                "none": "9/9",
+                "pct": "5/5",
+                "rating": "2/5",
+                "task_finish": "1/4",
+                "task_status": "1/5"
+              }
+            },
+            "B": {
+              "n": 53,
+              "accuracy": 0.6981,
+              "macro_f1": 0.7055,
+              "recall_contradicting": 0.65,
+              "by_type": {
+                "action_owner": "0/4",
+                "action_status": "1/5",
+                "closing": "5/5",
+                "closing_original": "5/5",
+                "disbursed": "5/5",
+                "indicator": "1/4",
+                "none": "10/10",
+                "pct": "5/5",
+                "rating": "3/5",
+                "task_finish": "0/2",
+                "task_status": "2/3"
+              }
+            }
+          }
+        }
+      },
+      "dev": {
+        "labeled": {
+          "file": "dev_rules-tfidf-v4-tn3_20261205-203442.json",
+          "n": 100,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall_contradicting": 1.0,
+          "by_type": {
+            "action_owner": "4/4",
+            "action_status": "4/4",
+            "closing": "10/10",
+            "closing_original": "10/10",
+            "disbursed": "10/10",
+            "indicator": "10/10",
+            "none": "20/20",
+            "pct": "10/10",
+            "rating": "10/10",
+            "task_finish": "6/6",
+            "task_status": "6/6"
+          }
+        },
+        "end_to_end": {
+          "file": "dev_system-llm-rules-tn3_20261205-203443.json",
+          "n": 100,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall_contradicting": 1.0,
+          "by_type": {
+            "action_owner": "4/4",
+            "action_status": "4/4",
+            "closing": "10/10",
+            "closing_original": "10/10",
+            "disbursed": "10/10",
+            "indicator": "10/10",
+            "none": "20/20",
+            "pct": "10/10",
+            "rating": "10/10",
+            "task_finish": "6/6",
+            "task_status": "6/6"
+          }
+        }
+      }
+    },
+    "nli-zero-shot": {
+      "dev_hard": {
+        "labeled": {
+          "file": "dev_hard_s4-nli-zero-shot-fp32_20261205-232426.json",
+          "n": 108,
+          "accuracy": 0.7037,
+          "macro_f1": 0.7021,
+          "recall_contradicting": 0.825,
+          "by_type": {
+            "action_owner": "4/4",
+            "action_status": "5/6",
+            "closing": "8/10",
+            "closing_original": "7/10",
+            "disbursed": "6/10",
+            "indicator": "7/15",
+            "none": "19/19",
+            "pct": "10/10",
+            "rating": "3/10",
+            "task_finish": "3/6",
+            "task_status": "4/8"
+          },
+          "by_part": {
+            "A": {
+              "n": 55,
+              "accuracy": 0.6364,
+              "macro_f1": 0.6338,
+              "recall_contradicting": 0.8,
+              "by_type": {
+                "action_status": "1/1",
+                "closing": "4/5",
+                "closing_original": "4/5",
+                "disbursed": "3/5",
+                "indicator": "3/11",
+                "none": "9/9",
+                "pct": "5/5",
+                "rating": "3/5",
+                "task_finish": "2/4",
+                "task_status": "1/5"
+              }
+            },
+            "B": {
+              "n": 53,
+              "accuracy": 0.7736,
+              "macro_f1": 0.7718,
+              "recall_contradicting": 0.85,
+              "by_type": {
+                "action_owner": "4/4",
+                "action_status": "4/5",
+                "closing": "4/5",
+                "closing_original": "3/5",
+                "disbursed": "3/5",
+                "indicator": "4/4",
+                "none": "10/10",
+                "pct": "5/5",
+                "rating": "0/5",
+                "task_finish": "1/2",
+                "task_status": "3/3"
+              }
+            }
+          }
+        },
+        "end_to_end": {
+          "file": "dev_hard_s4-system-llm-nli-zero-shot-fp32_20261205-232427.json",
+          "n": 108,
+          "accuracy": 0.7037,
+          "macro_f1": 0.7021,
+          "recall_contradicting": 0.825,
+          "by_type": {
+            "action_owner": "4/4",
+            "action_status": "5/6",
+            "closing": "8/10",
+            "closing_original": "7/10",
+            "disbursed": "6/10",
+            "indicator": "7/15",
+            "none": "19/19",
+            "pct": "10/10",
+            "rating": "3/10",
+            "task_finish": "3/6",
+            "task_status": "4/8"
+          },
+          "by_part": {
+            "A": {
+              "n": 55,
+              "accuracy": 0.6364,
+              "macro_f1": 0.6338,
+              "recall_contradicting": 0.8,
+              "by_type": {
+                "action_status": "1/1",
+                "closing": "4/5",
+                "closing_original": "4/5",
+                "disbursed": "3/5",
+                "indicator": "3/11",
+                "none": "9/9",
+                "pct": "5/5",
+                "rating": "3/5",
+                "task_finish": "2/4",
+                "task_status": "1/5"
+              }
+            },
+            "B": {
+              "n": 53,
+              "accuracy": 0.7736,
+              "macro_f1": 0.7718,
+              "recall_contradicting": 0.85,
+              "by_type": {
+                "action_owner": "4/4",
+                "action_status": "4/5",
+                "closing": "4/5",
+                "closing_original": "3/5",
+                "disbursed": "3/5",
+                "indicator": "4/4",
+                "none": "10/10",
+                "pct": "5/5",
+                "rating": "0/5",
+                "task_finish": "1/2",
+                "task_status": "3/3"
+              }
+            }
+          }
+        }
+      },
+      "dev": {
+        "labeled": {
+          "file": "dev_s4-nli-zero-shot-fp32_20261205-232436.json",
+          "n": 100,
+          "accuracy": 0.68,
+          "macro_f1": 0.6769,
+          "recall_contradicting": 0.8,
+          "by_type": {
+            "action_owner": "3/4",
+            "action_status": "2/4",
+            "closing": "9/10",
+            "closing_original": "6/10",
+            "disbursed": "3/10",
+            "indicator": "5/10",
+            "none": "20/20",
+            "pct": "10/10",
+            "rating": "3/10",
+            "task_finish": "3/6",
+            "task_status": "4/6"
+          }
+        },
+        "end_to_end": {
+          "file": "dev_s4-system-llm-nli-zero-shot-fp32_20261205-232438.json",
+          "n": 100,
+          "accuracy": 0.68,
+          "macro_f1": 0.6769,
+          "recall_contradicting": 0.8,
+          "by_type": {
+            "action_owner": "3/4",
+            "action_status": "2/4",
+            "closing": "9/10",
+            "closing_original": "6/10",
+            "disbursed": "3/10",
+            "indicator": "5/10",
+            "none": "20/20",
+            "pct": "10/10",
+            "rating": "3/10",
+            "task_finish": "3/6",
+            "task_status": "4/6"
+          }
+        }
+      }
+    },
+    "nli-finetuned": {
+      "dev_hard": {
+        "labeled": {
+          "file": "dev_hard_s4-nli-finetuned_20261205-232429.json",
+          "n": 108,
+          "accuracy": 0.963,
+          "macro_f1": 0.9646,
+          "recall_contradicting": 0.925,
+          "by_type": {
+            "action_owner": "4/4",
+            "action_status": "6/6",
+            "closing": "10/10",
+            "closing_original": "10/10",
+            "disbursed": "10/10",
+            "indicator": "12/15",
+            "none": "19/19",
+            "pct": "10/10",
+            "rating": "10/10",
+            "task_finish": "5/6",
+            "task_status": "8/8"
+          },
+          "by_part": {
+            "A": {
+              "n": 55,
+              "accuracy": 0.9273,
+              "macro_f1": 0.9292,
+              "recall_contradicting": 0.85,
+              "by_type": {
+                "action_status": "1/1",
+                "closing": "5/5",
+                "closing_original": "5/5",
+                "disbursed": "5/5",
+                "indicator": "8/11",
+                "none": "9/9",
+                "pct": "5/5",
+                "rating": "5/5",
+                "task_finish": "3/4",
+                "task_status": "5/5"
+              }
+            },
+            "B": {
+              "n": 53,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "recall_contradicting": 1.0,
+              "by_type": {
+                "action_owner": "4/4",
+                "action_status": "5/5",
+                "closing": "5/5",
+                "closing_original": "5/5",
+                "disbursed": "5/5",
+                "indicator": "4/4",
+                "none": "10/10",
+                "pct": "5/5",
+                "rating": "5/5",
+                "task_finish": "2/2",
+                "task_status": "3/3"
+              }
+            }
+          }
+        },
+        "end_to_end": {
+          "file": "dev_hard_s4-system-llm-nli-finetuned_20261205-232431.json",
+          "n": 108,
+          "accuracy": 0.963,
+          "macro_f1": 0.9646,
+          "recall_contradicting": 0.925,
+          "by_type": {
+            "action_owner": "4/4",
+            "action_status": "6/6",
+            "closing": "10/10",
+            "closing_original": "10/10",
+            "disbursed": "10/10",
+            "indicator": "12/15",
+            "none": "19/19",
+            "pct": "10/10",
+            "rating": "10/10",
+            "task_finish": "5/6",
+            "task_status": "8/8"
+          },
+          "by_part": {
+            "A": {
+              "n": 55,
+              "accuracy": 0.9273,
+              "macro_f1": 0.9292,
+              "recall_contradicting": 0.85,
+              "by_type": {
+                "action_status": "1/1",
+                "closing": "5/5",
+                "closing_original": "5/5",
+                "disbursed": "5/5",
+                "indicator": "8/11",
+                "none": "9/9",
+                "pct": "5/5",
+                "rating": "5/5",
+                "task_finish": "3/4",
+                "task_status": "5/5"
+              }
+            },
+            "B": {
+              "n": 53,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "recall_contradicting": 1.0,
+              "by_type": {
+                "action_owner": "4/4",
+                "action_status": "5/5",
+                "closing": "5/5",
+                "closing_original": "5/5",
+                "disbursed": "5/5",
+                "indicator": "4/4",
+                "none": "10/10",
+                "pct": "5/5",
+                "rating": "5/5",
+                "task_finish": "2/2",
+                "task_status": "3/3"
+              }
+            }
+          }
+        }
+      },
+      "dev": {
+        "labeled": {
+          "file": "dev_s4-nli-finetuned_20261205-232439.json",
+          "n": 100,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall_contradicting": 1.0,
+          "by_type": {
+            "action_owner": "4/4",
+            "action_status": "4/4",
+            "closing": "10/10",
+            "closing_original": "10/10",
+            "disbursed": "10/10",
+            "indicator": "10/10",
+            "none": "20/20",
+            "pct": "10/10",
+            "rating": "10/10",
+            "task_finish": "6/6",
+            "task_status": "6/6"
+          }
+        },
+        "end_to_end": {
+          "file": "dev_s4-system-llm-nli-finetuned_20261205-232441.json",
+          "n": 100,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall_contradicting": 1.0,
+          "by_type": {
+            "action_owner": "4/4",
+            "action_status": "4/4",
+            "closing": "10/10",
+            "closing_original": "10/10",
+            "disbursed": "10/10",
+            "indicator": "10/10",
+            "none": "20/20",
+            "pct": "10/10",
+            "rating": "10/10",
+            "task_finish": "6/6",
+            "task_status": "6/6"
+          }
+        }
+      },
+      "seed_spread_on_check_pairs": {
+        "accuracy": {
+          "min": 0.9757,
+          "max": 0.9794,
+          "mean": 0.9775,
+          "stdev": 0.0019,
+          "by_seed": [
+            0.9775,
+            0.9794,
+            0.9757
+          ]
+        },
+        "macro_f1": {
+          "min": 0.9742,
+          "max": 0.9781,
+          "mean": 0.976,
+          "stdev": 0.002,
+          "by_seed": [
+            0.9757,
+            0.9781,
+            0.9742
+          ]
+        }
+      }
+    },
+    "hybrid": {
+      "dev_hard": {
+        "labeled": {
+          "file": "dev_hard_s4-hybrid_20261205-232433.json",
+          "n": 108,
+          "accuracy": 0.9815,
+          "macro_f1": 0.9817,
+          "recall_contradicting": 0.975,
+          "by_type": {
+            "action_owner": "4/4",
+            "action_status": "6/6",
+            "closing": "10/10",
+            "closing_original": "10/10",
+            "disbursed": "10/10",
+            "indicator": "14/15",
+            "none": "19/19",
+            "pct": "10/10",
+            "rating": "10/10",
+            "task_finish": "5/6",
+            "task_status": "8/8"
+          },
+          "by_part": {
+            "A": {
+              "n": 55,
+              "accuracy": 0.9636,
+              "macro_f1": 0.9642,
+              "recall_contradicting": 0.95,
+              "by_type": {
+                "action_status": "1/1",
+                "closing": "5/5",
+                "closing_original": "5/5",
+                "disbursed": "5/5",
+                "indicator": "10/11",
+                "none": "9/9",
+                "pct": "5/5",
+                "rating": "5/5",
+                "task_finish": "3/4",
+                "task_status": "5/5"
+              }
+            },
+            "B": {
+              "n": 53,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "recall_contradicting": 1.0,
+              "by_type": {
+                "action_owner": "4/4",
+                "action_status": "5/5",
+                "closing": "5/5",
+                "closing_original": "5/5",
+                "disbursed": "5/5",
+                "indicator": "4/4",
+                "none": "10/10",
+                "pct": "5/5",
+                "rating": "5/5",
+                "task_finish": "2/2",
+                "task_status": "3/3"
+              }
+            }
+          }
+        },
+        "end_to_end": {
+          "file": "dev_hard_s4-system-llm-hybrid_20261205-232435.json",
+          "n": 108,
+          "accuracy": 0.9259,
+          "macro_f1": 0.9245,
+          "recall_contradicting": 0.875,
+          "by_type": {
+            "action_owner": "4/4",
+            "action_status": "4/6",
+            "closing": "10/10",
+            "closing_original": "10/10",
+            "disbursed": "10/10",
+            "indicator": "14/15",
+            "none": "19/19",
+            "pct": "10/10",
+            "rating": "9/10",
+            "task_finish": "5/6",
+            "task_status": "5/8"
+          },
+          "by_part": {
+            "A": {
+              "n": 55,
+              "accuracy": 0.9091,
+              "macro_f1": 0.9094,
+              "recall_contradicting": 0.85,
+              "by_type": {
+                "action_status": "1/1",
+                "closing": "5/5",
+                "closing_original": "5/5",
+                "disbursed": "5/5",
+                "indicator": "10/11",
+                "none": "9/9",
+                "pct": "5/5",
+                "rating": "4/5",
+                "task_finish": "3/4",
+                "task_status": "3/5"
+              }
+            },
+            "B": {
+              "n": 53,
+              "accuracy": 0.9434,
+              "macro_f1": 0.9394,
+              "recall_contradicting": 0.9,
+              "by_type": {
+                "action_owner": "4/4",
+                "action_status": "3/5",
+                "closing": "5/5",
+                "closing_original": "5/5",
+                "disbursed": "5/5",
+                "indicator": "4/4",
+                "none": "10/10",
+                "pct": "5/5",
+                "rating": "5/5",
+                "task_finish": "2/2",
+                "task_status": "2/3"
+              }
+            }
+          }
+        }
+      },
+      "dev": {
+        "labeled": {
+          "file": "dev_s4-hybrid_20261205-232443.json",
+          "n": 100,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall_contradicting": 1.0,
+          "by_type": {
+            "action_owner": "4/4",
+            "action_status": "4/4",
+            "closing": "10/10",
+            "closing_original": "10/10",
+            "disbursed": "10/10",
+            "indicator": "10/10",
+            "none": "20/20",
+            "pct": "10/10",
+            "rating": "10/10",
+            "task_finish": "6/6",
+            "task_status": "6/6"
+          }
+        },
+        "end_to_end": {
+          "file": "dev_s4-system-llm-hybrid_20261205-232445.json",
+          "n": 100,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall_contradicting": 1.0,
+          "by_type": {
+            "action_owner": "4/4",
+            "action_status": "4/4",
+            "closing": "10/10",
+            "closing_original": "10/10",
+            "disbursed": "10/10",
+            "indicator": "10/10",
+            "none": "20/20",
+            "pct": "10/10",
+            "rating": "10/10",
+            "task_finish": "6/6",
+            "task_status": "6/6"
+          }
+        }
+      },
+      "seed_spread_on_check_pairs": {
+        "accuracy": {
+          "min": 0.9757,
+          "max": 0.9794,
+          "mean": 0.9775,
+          "stdev": 0.0019,
+          "by_seed": [
+            0.9775,
+            0.9794,
+            0.9757
+          ]
+        },
+        "macro_f1": {
+          "min": 0.9742,
+          "max": 0.9781,
+          "mean": 0.976,
+          "stdev": 0.002,
+          "by_seed": [
+            0.9757,
+            0.9781,
+            0.9742
+          ]
+        }
+      }
+    }
+  }
+}

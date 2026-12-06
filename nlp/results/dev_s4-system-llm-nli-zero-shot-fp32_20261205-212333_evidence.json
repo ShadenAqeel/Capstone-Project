@@ -1,0 +1,43 @@
+{
+  "what": "dev_s4-system-llm-nli-zero-shot-fp32_20261205-212333: evidence row chosen equals the gold evidence_ref",
+  "by_type": {
+    "action_owner": "3/4",
+    "action_status": "1/4",
+    "closing": "9/10",
+    "closing_original": "6/10",
+    "disbursed": "4/10",
+    "indicator": "4/10",
+    "pct": "10/10",
+    "rating": "8/10",
+    "task_finish": "2/6",
+    "task_status": "3/6"
+  },
+  "total": "50/80",
+  "right_label_wrong_row": [
+    {
+      "claim_id": "d01-c4",
+      "gold_ref": "25124790|indicator|Number of farmers in the PICCPMV sub-projects benefitting from training and awareness activities|target",
+      "used_ref": "25124790|indicator|Number of staff of private institutions trained|target"
+    },
+    {
+      "claim_id": "d10-c1",
+      "gold_ref": "DC2:planned_finish",
+      "used_ref": "DC4:planned_finish"
+    },
+    {
+      "claim_id": "d10-c4",
+      "gold_ref": "DC1:status",
+      "used_ref": "DC5:status"
+    },
+    {
+      "claim_id": "d15-c3",
+      "gold_ref": "34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|status",
+      "used_ref": "34448527|action_plan|Conduct Strategic Environmental and Social Assessment of National Tourism Strategy based on agreed TOR, including consultations|status"
+    },
+    {
+      "claim_id": "d19-c4",
+      "gold_ref": "34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2024-28.|status",
+      "used_ref": "34448527|action_plan|Conduct Strategic Environmental and Social Assessment of National Tourism Strategy based on agreed TOR, including consultations|status"
+    }
+  ]
+}

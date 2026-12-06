@@ -1,0 +1,17 @@
+{
+  "what": "dev_s4-system-llm-hybrid_20261205-232445: evidence row chosen equals the gold evidence_ref",
+  "by_type": {
+    "action_owner": "4/4",
+    "action_status": "4/4",
+    "closing": "10/10",
+    "closing_original": "10/10",
+    "disbursed": "10/10",
+    "indicator": "10/10",
+    "pct": "10/10",
+    "rating": "10/10",
+    "task_finish": "6/6",
+    "task_status": "6/6"
+  },
+  "total": "80/80",
+  "right_label_wrong_row": []
+}

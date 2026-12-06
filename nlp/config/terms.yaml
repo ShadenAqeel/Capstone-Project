@@ -23,7 +23,7 @@ risk_words: ["المخاطر", "مخاطر", "الخطر", "خطر", "الخطو
 status:                     # action-plan items and portfolio tasks
   Completed: ["مكتمل", "مكتمله", "اكتمل", "اكتملت", "منجز", "منجزه", "تم انجازه", "تم انجازها", "انجز", "انجزت", "completed", "complete"]
   In Progress: ["قيد التنفيذ", "قيد الانجاز", "جار العمل عليه", "جار العمل عليها", "جار تنفيذه", "جاري", "جاريه", "in progress", "ongoing"]
-  Delayed: ["متاخر", "متاخره", "delayed"]
+  Delayed: ["متاخر", "متاخره", "تاخر", "تاخرت", "delayed"]
   Not Yet Due: ["لم يحن موعده", "لم يحن موعدها", "not yet due"]
   Dropped: ["ملغى", "ملغي", "ملغاه", "تم الغاوه", "تم الغاوها", "الغي", "الغيت", "dropped", "cancelled"]
   Not started: ["لم تبدا", "لم يبدا", "لم يبدا العمل عليها", "لم يبدا العمل عليه", "not started", "not yet started"]

@@ -14,6 +14,8 @@ A claim is one sentence of the report that states something about the project. G
 - task_status: the status of a task
 - none: any other statement about the project's work (meetings, visits, staffing, training, documents) that none of the types above covers
 
+A sentence that says an activity is late, done, ongoing or not started is a status claim (task_status or action_status), whether it says so with a verb («تأخر», «أُنجز», «ما زال جاريًا», «لم يبدأ») or with a status word. value_text is that verb or word.
+
 Headings and the report's own title and date are not claims.
 
 For each claim return:

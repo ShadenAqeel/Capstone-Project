@@ -174,3 +174,8 @@ def test_risk_words_are_read_only_when_the_sentence_speaks_of_risk():
 def test_the_satisfaction_scale_wins_over_the_risk_scale():
     assert C.parse_value("rating", None, "التنفيذ مرضٍ رغم المخاطر الكبيرة.") == "Satisfactory"
     assert C.parse_value("rating", None, "التقدم مرضٍ بدرجة متوسطة مع وجود مخاطر.") == "Moderately Satisfactory"
+
+
+def test_the_verb_forms_of_delayed():
+    assert C.parse_value("task_status", "تأخّر", "تأخّر تسليم المعدات.") == "Delayed"
+    assert C.parse_value("action_status", "تأخرت", "تأخرت اللجنة في إصدار القرار.") == "Delayed"

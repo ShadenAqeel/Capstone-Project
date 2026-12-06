@@ -1,6 +1,19 @@
 # Every value tuned on the development set lives here; prompts live in nlp/prompts/.
 # Nothing tuned is written into the code. Step 5 freezes this file before the final test.
-version: 11           # raise by one whenever a value below changes
+version: 12           # raise by one whenever a value below changes
+
+final:                # step 5: the methods declared before the final test (tag m2-final-1). Nothing here is tuned.
+  extraction: {name: llm-v1, function: "nlp.extract.llm_v1:extract"}        # nlp.api.extract_claims
+  verification: {name: hybrid, function: "nlp.verify.hybrid:verify"}        # nlp.api.verify
+  baselines:
+    extraction: {name: regex-v2, function: "nlp.extract.regex_v1:extract"}  # regex-v1 after the step 2 review
+    verification: {name: rules-tfidf, function: "nlp.verify.rules:verify"}  # rules-tfidf-v4 in the log
+  comparison:                                                               # scored, not delivered
+    - {name: nli-zero-shot, function: "nlp.verify.nli:verify_zero_shot"}
+    - {name: nli-finetuned, function: "nlp.verify.nli:verify_finetuned"}
+  assumptions:        # the open questions the team has not answered (SPEC section 6), as the code implements them
+    evidence: "The project's latest report in reports.csv is the evidence for a claim (open question 1; verification.evidence_report)."
+    precision: "A number is consistent when the record, rounded to the precision the claim writes, equals it: 45 against 45.27 is consistent, and a count written with a scale word is written to that scale (open question 2)."
 
 llm:                  # the client in nlp/llm/client.py. The key is read from .env by the SDK, never written here
   provider: anthropic

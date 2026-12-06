@@ -177,3 +177,15 @@ def test_a_status_claim_with_no_record_in_either_table():
     assert ranked == [] and "no task table" in why and "no report" not in why
     assert check_verdict(hybrid.choose_and_compare(claim("x", "action_status", "Completed"), ranked, why, 0.5))["label"] \
         == "not_enough_evidence"
+
+
+def test_the_team_function_is_the_hybrid_and_stops_without_weights(tmp_path, monkeypatch):
+    from nlp import api
+    monkeypatch.setattr(nli, "finetuned_dir", lambda: tmp_path / "absent")
+    nli.finetuned_scorer.cache_clear()
+    with pytest.raises(SystemExit, match="not at"):
+        api.verify(claim("بلغت نسبة الصرف 61%.", "pct", 61.0))       # even a type the model is not asked about
+    nli.finetuned_scorer.cache_clear()
+    monkeypatch.setattr(nli, "finetuned_scorer", lambda: FakeScorer(lambda p, h: [0.0, 1.0, 0.0]))
+    monkeypatch.setattr(hybrid, "default_tables", lambda: TABLES)
+    assert check_verdict(api.verify(claim("بلغت نسبة الصرف 61%.", "pct", 61.0)))["label"] == "consistent"

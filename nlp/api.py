@@ -1,5 +1,5 @@
 """The two functions the rest of the team calls (project plan, section 7). extract_claims is llm-v1,
-verify is rules-tfidf; step 5 declares the final methods.
+verify is the hybrid (decided after the step 4b probe); step 5 declares the final methods.
 
     extract_claims(text) -> [{claim, project, type, value, date}]
     verify(claim)        -> {label, evidence, reason}
@@ -28,7 +28,11 @@ def verify(claim: dict) -> dict:
     evidence  the record used: {"file", "ref", "value"} or None when nothing in the records applies
     reason    one sentence a PMO reader can follow
 
-    Current method: rules-tfidf (step 3). Step 5 declares the final choice.
+    Current method: hybrid (nlp.verify.hybrid): the fine-tuned NLI model chooses the record, the rules compare the
+    value. It needs the fine-tuned weights (verification.nli.finetuned_path): when they are missing or were trained
+    on other pairs, the first call stops with a message saying how to get them, whatever the claim's type. There is
+    no silent fallback to rules-tfidf, which stays in nlp.verify.rules as the baseline.
     """
-    from nlp.verify.rules import verify as rules_verify
-    return rules_verify(claim)
+    from nlp.verify import hybrid, nli
+    nli.finetuned_scorer()          # checks the weights once (cached); stops with nli.MissingWeights if they are missing
+    return hybrid.verify(claim)

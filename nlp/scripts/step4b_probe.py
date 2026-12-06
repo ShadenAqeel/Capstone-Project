@@ -139,10 +139,15 @@ def main() -> None:
     p.add_argument("--labeled", default="s4b")
     p.add_argument("--end-to-end", dest="end_to_end", default="s4b")
     p.add_argument("--out", default="step4b")
+    p.add_argument("--no-errors", dest="no_errors", action="store_true",
+                   help="write the comparison only: no claim is listed (an unseen set stays unread)")
     a = p.parse_args()
     errors_name = "step4b_probe_errors.json" if a.out == "step4b" else f"{a.out}_errors.json"
-    for name, payload in ((f"{a.out}_comparison.json", comparison(a.which, a.scores)),
-                          (errors_name, errors(a.which, a.labeled, a.end_to_end))):
+    outputs = [(f"{a.out}_comparison.json", lambda: comparison(a.which, a.scores))]
+    if not a.no_errors:
+        outputs.append((errors_name, lambda: errors(a.which, a.labeled, a.end_to_end)))
+    for name, make in outputs:
+        payload = make()
         payload["repo"] = repo_state()
         (RESULTS / name).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"saved: {RESULTS / name}")

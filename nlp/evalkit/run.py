@@ -121,7 +121,7 @@ def run_verification(verifier, rows: list[dict], claims: dict) -> tuple[dict, li
 
 def main(argv=None) -> dict:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--set", dest="which", choices=("dev", "dev_hard", "dev_probe", "dev_probe2", "test"), default="dev")
+    p.add_argument("--set", dest="which", choices=("dev", "dev_hard", "dev_probe", "dev_probe2", "dev_probe3", "test"), default="dev")
     p.add_argument("--task", choices=("extraction", "verification", "all"), default="all")
     p.add_argument("--mode", choices=("gold", "predicted"), default="gold",
                    help="verification input: the labeled claims (verification alone) or the extracted ones (end to end)")

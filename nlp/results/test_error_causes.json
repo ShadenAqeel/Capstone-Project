@@ -1,0 +1,153 @@
+{
+ "source": "test_error_listing.json and the result files it names",
+ "runs": {
+  "final-rules-tfidf": {
+   "result_file": "test_final-rules-tfidf_20261206-104359.json",
+   "wrong": "10/50",
+   "by_cause": {
+    "no record found": 9,
+    "right record, wrong label": 1
+   },
+   "by_cause_and_type": {
+    "no record found | action_status": 5,
+    "no record found | action_owner": 2,
+    "no record found | indicator": 2,
+    "right record, wrong label | closing_original": 1
+   },
+   "claims": {
+    "r01_c3": "no record found",
+    "r01_c4": "no record found",
+    "r02_c3": "no record found",
+    "r03_c3": "no record found",
+    "r04_c3": "no record found",
+    "r05_c3": "no record found",
+    "r06_c3": "no record found",
+    "r06_c4": "no record found",
+    "r07_c4": "no record found",
+    "r09_c2": "right record, wrong label"
+   }
+  },
+  "final-nli-zero-shot": {
+   "result_file": "test_final-nli-zero-shot_20261206-104411.json",
+   "wrong": "15/50",
+   "by_cause": {
+    "no record found": 5,
+    "wrong record": 10
+   },
+   "by_cause_and_type": {
+    "no record found | disbursed": 4,
+    "wrong record | action_status": 1,
+    "wrong record | rating": 5,
+    "wrong record | action_owner": 1,
+    "wrong record | indicator": 1,
+    "wrong record | task_finish": 1,
+    "wrong record | task_status": 1,
+    "no record found | closing_original": 1
+   },
+   "claims": {
+    "r01_c1": "no record found",
+    "r01_c3": "wrong record",
+    "r02_c2": "wrong record",
+    "r02_c3": "wrong record",
+    "r03_c2": "wrong record",
+    "r04_c1": "no record found",
+    "r04_c3": "wrong record",
+    "r05_c1": "wrong record",
+    "r07_c2": "wrong record",
+    "r07_c3": "wrong record",
+    "r08_c1": "wrong record",
+    "r08_c2": "wrong record",
+    "r08_c3": "no record found",
+    "r09_c1": "no record found",
+    "r09_c2": "no record found"
+   }
+  },
+  "final-nli-finetuned": {
+   "result_file": "test_final-nli-finetuned_20261206-104419.json",
+   "wrong": "3/50",
+   "by_cause": {
+    "right record, wrong label": 1,
+    "no record found": 2
+   },
+   "by_cause_and_type": {
+    "right record, wrong label | action_owner": 1,
+    "no record found | action_owner": 1,
+    "no record found | closing_original": 1
+   },
+   "claims": {
+    "r02_c3": "right record, wrong label",
+    "r06_c3": "no record found",
+    "r09_c2": "no record found"
+   }
+  },
+  "final-hybrid": {
+   "result_file": "test_final-hybrid_20261206-104431.json",
+   "wrong": "3/50",
+   "by_cause": {
+    "no record found": 1,
+    "wrong record": 1,
+    "right record, wrong label": 1
+   },
+   "by_cause_and_type": {
+    "no record found | action_owner": 1,
+    "wrong record | action_status": 1,
+    "right record, wrong label | closing_original": 1
+   },
+   "claims": {
+    "r06_c3": "no record found",
+    "r06_c4": "wrong record",
+    "r09_c2": "right record, wrong label"
+   }
+  },
+  "final-system-llm-hybrid": {
+   "result_file": "test_final-system-llm-hybrid_20261206-104433.json",
+   "wrong": "3/50",
+   "by_cause": {
+    "extraction: value": 2,
+    "wrong record": 1
+   },
+   "by_cause_and_type": {
+    "extraction: value | action_owner": 2,
+    "wrong record | action_status": 1
+   },
+   "claims": {
+    "r02_c3": "extraction: value",
+    "r06_c3": "extraction: value",
+    "r06_c4": "wrong record"
+   }
+  },
+  "final-system-regex-rules-tfidf": {
+   "result_file": "test_final-system-regex-rules-tfidf_20261206-104433.json",
+   "wrong": "16/50",
+   "by_cause": {
+    "no record found": 7,
+    "extraction: type": 9
+   },
+   "by_cause_and_type": {
+    "no record found | action_status": 5,
+    "extraction: type | action_owner": 2,
+    "extraction: type | task_finish": 4,
+    "extraction: type | task_status": 3,
+    "no record found | indicator": 2
+   },
+   "claims": {
+    "r01_c3": "no record found",
+    "r01_c4": "no record found",
+    "r02_c3": "extraction: type",
+    "r02_c4": "extraction: type",
+    "r03_c3": "no record found",
+    "r03_c4": "extraction: type",
+    "r04_c3": "no record found",
+    "r05_c3": "no record found",
+    "r05_c4": "extraction: type",
+    "r06_c3": "extraction: type",
+    "r06_c4": "no record found",
+    "r07_c3": "extraction: type",
+    "r07_c4": "no record found",
+    "r08_c2": "extraction: type",
+    "r08_c4": "extraction: type",
+    "r10_c4": "extraction: type"
+   }
+  }
+ }
+}

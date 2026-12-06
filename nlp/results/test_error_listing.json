@@ -1,0 +1,905 @@
+{
+ "what": "Wrong verdicts and extraction field errors of the final test runs (tag m2-final-1), with the test sentence, for the error analysis. Written after the test, by the planning chat, from the result files and data/test_claims.csv. No method may change because of it.",
+ "verification": {
+  "final-rules-tfidf": {
+   "result_file": "test_final-rules-tfidf_20261206-104359.json",
+   "wrong": 10,
+   "of": 50,
+   "rows": [
+    {
+     "claim_id": "r01_c3",
+     "claim_type": "action_status",
+     "sentence": "إجراء «إعداد الشروط المرجعية لتصميم نظام التتبع»: اكتمل.",
+     "claimed_value": "Completed",
+     "true_value": "Completed",
+     "test_evidence": "facts.csv doc_id=34452145; action_plan; Complete ToRs for conceptualization of traceability system; status",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+     "claim_id": "r01_c4",
+     "claim_type": "action_status",
+     "sentence": "إجراء «تحسين آلية التظلمات في البرنامج»: اكتمل.",
+     "claimed_value": "Completed",
+     "true_value": "Delayed",
+     "test_evidence": "facts.csv doc_id=34452145; action_plan; MOA to improve Program GRM; status",
+     "test_error_type": "premature completion",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+     "claim_id": "r02_c3",
+     "claim_type": "action_owner",
+     "sentence": "الجهة المسؤولة عن «اعتماد أنظمة مالية محدّثة وفق المعايير الدولية للمحاسبة» هي مؤسسة الإقراض الزراعي.",
+     "claimed_value": "ACC",
+     "true_value": "ACC",
+     "test_evidence": "facts.csv doc_id=34452145; action_plan; ACC adopts up to date financial regulations; responsibility",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+     "claim_id": "r03_c3",
+     "claim_type": "action_status",
+     "sentence": "إجراء «تنفيذ جميع عمليات الشراء عبر نظام الشراء الإلكتروني (JONEPS)»: اكتمل.",
+     "claimed_value": "Completed",
+     "true_value": "Delayed",
+     "test_evidence": "facts.csv doc_id=34452145; action_plan; Execution of all procurement transactions through JONEPS; status",
+     "test_error_type": "premature completion",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+     "claim_id": "r04_c3",
+     "claim_type": "indicator",
+     "sentence": "المستهدف النهائي لمؤشر «عدد المستفيدين من خدمات المياه المحسّنة» هو 1,600,000.",
+     "claimed_value": "1600000.0",
+     "true_value": "1600000.0",
+     "test_evidence": "facts.csv doc_id=34247612; indicator; Beneficiaries with access; target",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+     "claim_id": "r05_c3",
+     "claim_type": "indicator",
+     "sentence": "المستهدف النهائي لمؤشر «عدد النساء المعتمدات في مهنة السباكة» هو 798.",
+     "claimed_value": "798",
+     "true_value": "550.0",
+     "test_evidence": "facts.csv doc_id=34247612; indicator; 1.5 Women certified; target",
+     "test_error_type": "wrong target",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+     "claim_id": "r06_c3",
+     "claim_type": "action_owner",
+     "sentence": "الجهة المسؤولة عن «تنسيق وحدة إدارة البرنامج مع الجهات المانحة» هي وزارة الاقتصاد الرقمي والريادة.",
+     "claimed_value": "MODEE",
+     "true_value": "MOPIC",
+     "test_evidence": "facts.csv doc_id=34449164; action_plan; The PMU will facilitate donor coordination; responsibility",
+     "test_error_type": "wrong owner",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+     "claim_id": "r06_c4",
+     "claim_type": "action_status",
+     "sentence": "إجراء «بناء القدرات في حماية البيانات الشخصية»: لم يحن موعده بعد.",
+     "claimed_value": "Not Yet Due",
+     "true_value": "Not Yet Due",
+     "test_evidence": "facts.csv doc_id=34449164; action_plan; Capacity building for the strengthening of personal data protection; status",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+     "claim_id": "r07_c4",
+     "claim_type": "action_status",
+     "sentence": "إجراء «خطة إدارة النفايات الإلكترونية وإجراءات التشغيل القياسية»: اكتمل.",
+     "claimed_value": "Completed",
+     "true_value": "Not Yet Due",
+     "test_evidence": "facts.csv doc_id=34449164; action_plan; E-Waste Management plan; status",
+     "test_error_type": "premature completion",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+     "claim_id": "r09_c2",
+     "claim_type": "closing_original",
+     "sentence": "يسير المشروع وفق الجدول للإغلاق في 31 مارس 2025.",
+     "claimed_value": "2025-03-31",
+     "true_value": "2027-02-28",
+     "test_evidence": "reports.csv doc_id=34456069; orig_closing vs rev_closing",
+     "test_error_type": "outdated date (closing extended by an approved change)",
+     "gold": "contradicting",
+     "predicted": "consistent",
+     "evidence_used": {
+      "file": "reports.csv",
+      "ref": "34456069:orig_closing",
+      "value": "2025-03-31"
+     },
+     "reason": "The claim matches reports.csv (34456069:orig_closing): 2025-03-31."
+    }
+   ]
+  },
+  "final-nli-zero-shot": {
+   "result_file": "test_final-nli-zero-shot_20261206-104411.json",
+   "wrong": 15,
+   "of": 50,
+   "rows": [
+    {
+     "claim_id": "r01_c1",
+     "claim_type": "disbursed",
+     "sentence": "بلغ إجمالي المبالغ المصروفة 56.59 مليون دولار.",
+     "claimed_value": "56.59",
+     "true_value": "56.59",
+     "test_evidence": "reports.csv doc_id=34452145; disbursed_m",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record speaks to the claim (best: 34452145:disbursed_m, 1 - P(neutral) = 0.42)."
+    },
+    {
+     "claim_id": "r01_c3",
+     "claim_type": "action_status",
+     "sentence": "إجراء «إعداد الشروط المرجعية لتصميم نظام التتبع»: اكتمل.",
+     "claimed_value": "Completed",
+     "true_value": "Completed",
+     "test_evidence": "facts.csv doc_id=34452145; action_plan; Complete ToRs for conceptualization of traceability system; status",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "contradicting",
+     "evidence_used": {
+      "file": "facts.csv",
+      "ref": "34452145|action_plan|Yearly preparation and publishing of procurement plan for subsequent year and updated at least on quarterly basis|status",
+      "value": "Not Yet Due"
+     },
+     "reason": "The model reads facts.csv (34452145|action_plan|Yearly preparation and publishing of procurement plan for subsequent year and updated at least on quarterly basis|status: Not Yet Due) as contradicting the claim (P = 1.00)."
+    },
+    {
+     "claim_id": "r02_c2",
+     "claim_type": "rating",
+     "sentence": "تقييم تقدم التنفيذ في هذه الفترة «مُرضٍ».",
+     "claimed_value": "Satisfactory",
+     "true_value": "Satisfactory",
+     "test_evidence": "reports.csv doc_id=34452145; ip_curr",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "contradicting",
+     "evidence_used": {
+      "file": "reports.csv",
+      "ref": "34452145:pdo_curr",
+      "value": "Satisfactory"
+     },
+     "reason": "The model reads reports.csv (34452145:pdo_curr: Satisfactory) as contradicting the claim (P = 0.54)."
+    },
+    {
+     "claim_id": "r02_c3",
+     "claim_type": "action_owner",
+     "sentence": "الجهة المسؤولة عن «اعتماد أنظمة مالية محدّثة وفق المعايير الدولية للمحاسبة» هي مؤسسة الإقراض الزراعي.",
+     "claimed_value": "ACC",
+     "true_value": "ACC",
+     "test_evidence": "facts.csv doc_id=34452145; action_plan; ACC adopts up to date financial regulations; responsibility",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "contradicting",
+     "evidence_used": {
+      "file": "facts.csv",
+      "ref": "34452145|action_plan|MOA to develop and incorporate worker and community health and safety technical specifications to be incorporated into FIDIC standard procurement document for RWH in Badia.|responsibility",
+      "value": "MoA"
+     },
+     "reason": "The model reads facts.csv (34452145|action_plan|MOA to develop and incorporate worker and community health and safety technical specifications to be incorporated into FIDIC standard procurement document for RWH in Badia.|responsibility: MoA) as contradicting the claim (P = 0.99)."
+    },
+    {
+     "claim_id": "r03_c2",
+     "claim_type": "rating",
+     "sentence": "تقييم تقدم التنفيذ في هذه الفترة «مُرضٍ جدًا».",
+     "claimed_value": "Highly Satisfactory",
+     "true_value": "Satisfactory",
+     "test_evidence": "reports.csv doc_id=34452145; ip_curr",
+     "test_error_type": "overstated rating",
+     "gold": "contradicting",
+     "predicted": "consistent",
+     "evidence_used": {
+      "file": "reports.csv",
+      "ref": "34452145:pdo_curr",
+      "value": "Satisfactory"
+     },
+     "reason": "The model reads reports.csv (34452145:pdo_curr: Satisfactory) as supporting the claim (P = 0.59)."
+    },
+    {
+     "claim_id": "r04_c1",
+     "claim_type": "disbursed",
+     "sentence": "بلغ إجمالي المبالغ المصروفة 5.68 مليون دولار.",
+     "claimed_value": "5.68",
+     "true_value": "0.5",
+     "test_evidence": "reports.csv doc_id=34247612; disbursed_m",
+     "test_error_type": "inflated amount",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record speaks to the claim (best: 34247612:disbursed_m, 1 - P(neutral) = 0.02)."
+    },
+    {
+     "claim_id": "r04_c3",
+     "claim_type": "indicator",
+     "sentence": "المستهدف النهائي لمؤشر «عدد المستفيدين من خدمات المياه المحسّنة» هو 1,600,000.",
+     "claimed_value": "1600000.0",
+     "true_value": "1600000.0",
+     "test_evidence": "facts.csv doc_id=34247612; indicator; Beneficiaries with access; target",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "contradicting",
+     "evidence_used": {
+      "file": "facts.csv",
+      "ref": "34247612|indicator|of which reported income generation as a result of plumber certification|target",
+      "value": "60.00"
+     },
+     "reason": "The model reads facts.csv (34247612|indicator|of which reported income generation as a result of plumber certification|target: 60.00) as contradicting the claim (P = 0.98)."
+    },
+    {
+     "claim_id": "r05_c1",
+     "claim_type": "rating",
+     "sentence": "تقييم تقدم التنفيذ في هذه الفترة «مُرضٍ».",
+     "claimed_value": "Satisfactory",
+     "true_value": "Satisfactory",
+     "test_evidence": "reports.csv doc_id=34247612; ip_curr",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "contradicting",
+     "evidence_used": {
+      "file": "reports.csv",
+      "ref": "34247612:pdo_curr",
+      "value": "Satisfactory"
+     },
+     "reason": "The model reads reports.csv (34247612:pdo_curr: Satisfactory) as contradicting the claim (P = 0.54)."
+    },
+    {
+     "claim_id": "r07_c2",
+     "claim_type": "rating",
+     "sentence": "تقييم تقدم التنفيذ في هذه الفترة «مُرضٍ جدًا».",
+     "claimed_value": "Highly Satisfactory",
+     "true_value": "Satisfactory",
+     "test_evidence": "reports.csv doc_id=34449164; ip_curr",
+     "test_error_type": "overstated rating",
+     "gold": "contradicting",
+     "predicted": "consistent",
+     "evidence_used": {
+      "file": "reports.csv",
+      "ref": "34449164:pdo_curr",
+      "value": "Satisfactory"
+     },
+     "reason": "The model reads reports.csv (34449164:pdo_curr: Satisfactory) as supporting the claim (P = 0.59)."
+    },
+    {
+     "claim_id": "r07_c3",
+     "claim_type": "task_finish",
+     "sentence": "من المتوقع إنجاز «المنصة الموحدة للخدمات الحكومية الإلكترونية» في 24 سبتمبر 2025.",
+     "claimed_value": "2025-09-24",
+     "true_value": "2025-09-24",
+     "test_evidence": "demo_portfolio.csv task_id=G3; planned_finish",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "contradicting",
+     "evidence_used": {
+      "file": "demo_portfolio.csv",
+      "ref": "G4:planned_finish",
+      "value": "2026-07-21"
+     },
+     "reason": "The model reads demo_portfolio.csv (G4:planned_finish: 2026-07-21) as contradicting the claim (P = 0.99)."
+    },
+    {
+     "claim_id": "r08_c1",
+     "claim_type": "rating",
+     "sentence": "تقييم تقدم التنفيذ في هذه الفترة «مُرضٍ».",
+     "claimed_value": "Satisfactory",
+     "true_value": "Satisfactory",
+     "test_evidence": "reports.csv doc_id=34449164; ip_curr",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "contradicting",
+     "evidence_used": {
+      "file": "reports.csv",
+      "ref": "34449164:pdo_curr",
+      "value": "Satisfactory"
+     },
+     "reason": "The model reads reports.csv (34449164:pdo_curr: Satisfactory) as contradicting the claim (P = 0.54)."
+    },
+    {
+     "claim_id": "r08_c2",
+     "claim_type": "task_status",
+     "sentence": "حالة «رقمنة الخدمات الحكومية ذات الأولوية»: لم يبدأ.",
+     "claimed_value": "Not started",
+     "true_value": "Not started",
+     "test_evidence": "demo_portfolio.csv task_id=G4; status",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "contradicting",
+     "evidence_used": {
+      "file": "demo_portfolio.csv",
+      "ref": "G1:status",
+      "value": "Completed"
+     },
+     "reason": "The model reads demo_portfolio.csv (G1:status: Completed) as contradicting the claim (P = 0.98)."
+    },
+    {
+     "claim_id": "r08_c3",
+     "claim_type": "disbursed",
+     "sentence": "بلغ إجمالي المبالغ المصروفة 124.20 مليون دولار.",
+     "claimed_value": "124.2",
+     "true_value": "88.3",
+     "test_evidence": "reports.csv doc_id=34449164; disbursed_m",
+     "test_error_type": "inflated amount",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record speaks to the claim (best: 34449164:disbursed_m, 1 - P(neutral) = 0.07)."
+    },
+    {
+     "claim_id": "r09_c1",
+     "claim_type": "disbursed",
+     "sentence": "بلغ إجمالي المبالغ المصروفة 60.82 مليون دولار.",
+     "claimed_value": "60.82",
+     "true_value": "60.82",
+     "test_evidence": "reports.csv doc_id=34456069; disbursed_m",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record speaks to the claim (best: 34456069:disbursed_m, 1 - P(neutral) = 0.36)."
+    },
+    {
+     "claim_id": "r09_c2",
+     "claim_type": "closing_original",
+     "sentence": "يسير المشروع وفق الجدول للإغلاق في 31 مارس 2025.",
+     "claimed_value": "2025-03-31",
+     "true_value": "2027-02-28",
+     "test_evidence": "reports.csv doc_id=34456069; orig_closing vs rev_closing",
+     "test_error_type": "outdated date (closing extended by an approved change)",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record speaks to the claim (best: 34456069:orig_closing, 1 - P(neutral) = 0.06)."
+    }
+   ]
+  },
+  "final-nli-finetuned": {
+   "result_file": "test_final-nli-finetuned_20261206-104419.json",
+   "wrong": 3,
+   "of": 50,
+   "rows": [
+    {
+     "claim_id": "r02_c3",
+     "claim_type": "action_owner",
+     "sentence": "الجهة المسؤولة عن «اعتماد أنظمة مالية محدّثة وفق المعايير الدولية للمحاسبة» هي مؤسسة الإقراض الزراعي.",
+     "claimed_value": "ACC",
+     "true_value": "ACC",
+     "test_evidence": "facts.csv doc_id=34452145; action_plan; ACC adopts up to date financial regulations; responsibility",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "contradicting",
+     "evidence_used": {
+      "file": "facts.csv",
+      "ref": "34452145|action_plan|ACC adopts up to date financial regulations that follow international accounting standards|responsibility",
+      "value": "ACC"
+     },
+     "reason": "The model reads facts.csv (34452145|action_plan|ACC adopts up to date financial regulations that follow international accounting standards|responsibility: ACC) as contradicting the claim (P = 1.00)."
+    },
+    {
+     "claim_id": "r06_c3",
+     "claim_type": "action_owner",
+     "sentence": "الجهة المسؤولة عن «تنسيق وحدة إدارة البرنامج مع الجهات المانحة» هي وزارة الاقتصاد الرقمي والريادة.",
+     "claimed_value": "MODEE",
+     "true_value": "MOPIC",
+     "test_evidence": "facts.csv doc_id=34449164; action_plan; The PMU will facilitate donor coordination; responsibility",
+     "test_error_type": "wrong owner",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record speaks to the claim (best: 34449164|action_plan|The PMU will facilitate donor coordination to help mobilize adequate technical assistance and capacity building during Program implementation.|responsibility, 1 - P(neutral) = 0.00)."
+    },
+    {
+     "claim_id": "r09_c2",
+     "claim_type": "closing_original",
+     "sentence": "يسير المشروع وفق الجدول للإغلاق في 31 مارس 2025.",
+     "claimed_value": "2025-03-31",
+     "true_value": "2027-02-28",
+     "test_evidence": "reports.csv doc_id=34456069; orig_closing vs rev_closing",
+     "test_error_type": "outdated date (closing extended by an approved change)",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record speaks to the claim (best: 34456069:orig_closing, 1 - P(neutral) = 0.00)."
+    }
+   ]
+  },
+  "final-hybrid": {
+   "result_file": "test_final-hybrid_20261206-104431.json",
+   "wrong": 3,
+   "of": 50,
+   "rows": [
+    {
+     "claim_id": "r06_c3",
+     "claim_type": "action_owner",
+     "sentence": "الجهة المسؤولة عن «تنسيق وحدة إدارة البرنامج مع الجهات المانحة» هي وزارة الاقتصاد الرقمي والريادة.",
+     "claimed_value": "MODEE",
+     "true_value": "MOPIC",
+     "test_evidence": "facts.csv doc_id=34449164; action_plan; The PMU will facilitate donor coordination; responsibility",
+     "test_error_type": "wrong owner",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record speaks to the claim (best: 34449164|action_plan|The PMU will facilitate donor coordination to help mobilize adequate technical assistance and capacity building during Program implementation.|responsibility, 1 - P(neutral) = 0.00)."
+    },
+    {
+     "claim_id": "r06_c4",
+     "claim_type": "action_status",
+     "sentence": "إجراء «بناء القدرات في حماية البيانات الشخصية»: لم يحن موعده بعد.",
+     "claimed_value": "Not Yet Due",
+     "true_value": "Not Yet Due",
+     "test_evidence": "facts.csv doc_id=34449164; action_plan; Capacity building for the strengthening of personal data protection; status",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "contradicting",
+     "evidence_used": {
+      "file": "demo_portfolio.csv",
+      "ref": "G2:status",
+      "value": "Completed"
+     },
+     "reason": "The claim states not yet due, but demo_portfolio.csv (G2:status) holds Completed."
+    },
+    {
+     "claim_id": "r09_c2",
+     "claim_type": "closing_original",
+     "sentence": "يسير المشروع وفق الجدول للإغلاق في 31 مارس 2025.",
+     "claimed_value": "2025-03-31",
+     "true_value": "2027-02-28",
+     "test_evidence": "reports.csv doc_id=34456069; orig_closing vs rev_closing",
+     "test_error_type": "outdated date (closing extended by an approved change)",
+     "gold": "contradicting",
+     "predicted": "consistent",
+     "evidence_used": {
+      "file": "reports.csv",
+      "ref": "34456069:orig_closing",
+      "value": "2025-03-31"
+     },
+     "reason": "The claim matches reports.csv (34456069:orig_closing): 2025-03-31."
+    }
+   ]
+  },
+  "final-system-llm-hybrid": {
+   "result_file": "test_final-system-llm-hybrid_20261206-104433.json",
+   "wrong": 3,
+   "of": 50,
+   "rows": [
+    {
+     "claim_id": "r02_c3",
+     "claim_type": "action_owner",
+     "sentence": "الجهة المسؤولة عن «اعتماد أنظمة مالية محدّثة وفق المعايير الدولية للمحاسبة» هي مؤسسة الإقراض الزراعي.",
+     "claimed_value": "ACC",
+     "true_value": "ACC",
+     "test_evidence": "facts.csv doc_id=34452145; action_plan; ACC adopts up to date financial regulations; responsibility",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "contradicting",
+     "evidence_used": {
+      "file": "facts.csv",
+      "ref": "34452145|action_plan|ACC adopts up to date financial regulations that follow international accounting standards|responsibility",
+      "value": "ACC"
+     },
+     "reason": "The claim states مؤسسة الإقراض الزراعي, but facts.csv (34452145|action_plan|ACC adopts up to date financial regulations that follow international accounting standards|responsibility) holds ACC."
+    },
+    {
+     "claim_id": "r06_c3",
+     "claim_type": "action_owner",
+     "sentence": "الجهة المسؤولة عن «تنسيق وحدة إدارة البرنامج مع الجهات المانحة» هي وزارة الاقتصاد الرقمي والريادة.",
+     "claimed_value": "MODEE",
+     "true_value": "MOPIC",
+     "test_evidence": "facts.csv doc_id=34449164; action_plan; The PMU will facilitate donor coordination; responsibility",
+     "test_error_type": "wrong owner",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record speaks to the claim (best: 34449164|action_plan|The PMU will facilitate donor coordination to help mobilize adequate technical assistance and capacity building during Program implementation.|responsibility, 1 - P(neutral) = 0.00)."
+    },
+    {
+     "claim_id": "r06_c4",
+     "claim_type": "action_status",
+     "sentence": "إجراء «بناء القدرات في حماية البيانات الشخصية»: لم يحن موعده بعد.",
+     "claimed_value": "Not Yet Due",
+     "true_value": "Not Yet Due",
+     "test_evidence": "facts.csv doc_id=34449164; action_plan; Capacity building for the strengthening of personal data protection; status",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "contradicting",
+     "evidence_used": {
+      "file": "demo_portfolio.csv",
+      "ref": "G2:status",
+      "value": "Completed"
+     },
+     "reason": "The claim states Not Yet Due, but demo_portfolio.csv (G2:status) holds Completed."
+    }
+   ]
+  },
+  "final-system-regex-rules-tfidf": {
+   "result_file": "test_final-system-regex-rules-tfidf_20261206-104433.json",
+   "wrong": 16,
+   "of": 50,
+   "rows": [
+    {
+     "claim_id": "r01_c3",
+     "claim_type": "action_status",
+     "sentence": "إجراء «إعداد الشروط المرجعية لتصميم نظام التتبع»: اكتمل.",
+     "claimed_value": "Completed",
+     "true_value": "Completed",
+     "test_evidence": "facts.csv doc_id=34452145; action_plan; Complete ToRs for conceptualization of traceability system; status",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+     "claim_id": "r01_c4",
+     "claim_type": "action_status",
+     "sentence": "إجراء «تحسين آلية التظلمات في البرنامج»: اكتمل.",
+     "claimed_value": "Completed",
+     "true_value": "Delayed",
+     "test_evidence": "facts.csv doc_id=34452145; action_plan; MOA to improve Program GRM; status",
+     "test_error_type": "premature completion",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+     "claim_id": "r02_c3",
+     "claim_type": "action_owner",
+     "sentence": "الجهة المسؤولة عن «اعتماد أنظمة مالية محدّثة وفق المعايير الدولية للمحاسبة» هي مؤسسة الإقراض الزراعي.",
+     "claimed_value": "ACC",
+     "true_value": "ACC",
+     "test_evidence": "facts.csv doc_id=34452145; action_plan; ACC adopts up to date financial regulations; responsibility",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "The statement is not of a kind the records hold."
+    },
+    {
+     "claim_id": "r02_c4",
+     "claim_type": "task_finish",
+     "sentence": "من المتوقع إنجاز «إعداد الخطة الوطنية لحصاد مياه الأمطار» في 6 أبريل 2023.",
+     "claimed_value": "2023-04-06",
+     "true_value": "2023-08-06",
+     "test_evidence": "demo_portfolio.csv task_id=A2; planned_finish",
+     "test_error_type": "finish earlier than the schedule allows",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "The statement is not of a kind the records hold."
+    },
+    {
+     "claim_id": "r03_c3",
+     "claim_type": "action_status",
+     "sentence": "إجراء «تنفيذ جميع عمليات الشراء عبر نظام الشراء الإلكتروني (JONEPS)»: اكتمل.",
+     "claimed_value": "Completed",
+     "true_value": "Delayed",
+     "test_evidence": "facts.csv doc_id=34452145; action_plan; Execution of all procurement transactions through JONEPS; status",
+     "test_error_type": "premature completion",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+     "claim_id": "r03_c4",
+     "claim_type": "task_status",
+     "sentence": "حالة «تدريب المزارعين على الزراعة الذكية مناخيًا»: اكتمل.",
+     "claimed_value": "Completed",
+     "true_value": "Completed",
+     "test_evidence": "demo_portfolio.csv task_id=A5; status",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "The statement is not of a kind the records hold."
+    },
+    {
+     "claim_id": "r04_c3",
+     "claim_type": "indicator",
+     "sentence": "المستهدف النهائي لمؤشر «عدد المستفيدين من خدمات المياه المحسّنة» هو 1,600,000.",
+     "claimed_value": "1600000.0",
+     "true_value": "1600000.0",
+     "test_evidence": "facts.csv doc_id=34247612; indicator; Beneficiaries with access; target",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+     "claim_id": "r05_c3",
+     "claim_type": "indicator",
+     "sentence": "المستهدف النهائي لمؤشر «عدد النساء المعتمدات في مهنة السباكة» هو 798.",
+     "claimed_value": "798",
+     "true_value": "550.0",
+     "test_evidence": "facts.csv doc_id=34247612; indicator; 1.5 Women certified; target",
+     "test_error_type": "wrong target",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+     "claim_id": "r05_c4",
+     "claim_type": "task_status",
+     "sentence": "حالة «أعمال استبدال الشبكات وتأهيلها»: اكتمل.",
+     "claimed_value": "Completed",
+     "true_value": "In progress",
+     "test_evidence": "demo_portfolio.csv task_id=W4; status",
+     "test_error_type": "wrong status",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "The statement is not of a kind the records hold."
+    },
+    {
+     "claim_id": "r06_c3",
+     "claim_type": "action_owner",
+     "sentence": "الجهة المسؤولة عن «تنسيق وحدة إدارة البرنامج مع الجهات المانحة» هي وزارة الاقتصاد الرقمي والريادة.",
+     "claimed_value": "MODEE",
+     "true_value": "MOPIC",
+     "test_evidence": "facts.csv doc_id=34449164; action_plan; The PMU will facilitate donor coordination; responsibility",
+     "test_error_type": "wrong owner",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "The statement is not of a kind the records hold."
+    },
+    {
+     "claim_id": "r06_c4",
+     "claim_type": "action_status",
+     "sentence": "إجراء «بناء القدرات في حماية البيانات الشخصية»: لم يحن موعده بعد.",
+     "claimed_value": "Not Yet Due",
+     "true_value": "Not Yet Due",
+     "test_evidence": "facts.csv doc_id=34449164; action_plan; Capacity building for the strengthening of personal data protection; status",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+     "claim_id": "r07_c3",
+     "claim_type": "task_finish",
+     "sentence": "من المتوقع إنجاز «المنصة الموحدة للخدمات الحكومية الإلكترونية» في 24 سبتمبر 2025.",
+     "claimed_value": "2025-09-24",
+     "true_value": "2025-09-24",
+     "test_evidence": "demo_portfolio.csv task_id=G3; planned_finish",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "The statement is not of a kind the records hold."
+    },
+    {
+     "claim_id": "r07_c4",
+     "claim_type": "action_status",
+     "sentence": "إجراء «خطة إدارة النفايات الإلكترونية وإجراءات التشغيل القياسية»: اكتمل.",
+     "claimed_value": "Completed",
+     "true_value": "Not Yet Due",
+     "test_evidence": "facts.csv doc_id=34449164; action_plan; E-Waste Management plan; status",
+     "test_error_type": "premature completion",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+     "claim_id": "r08_c2",
+     "claim_type": "task_status",
+     "sentence": "حالة «رقمنة الخدمات الحكومية ذات الأولوية»: لم يبدأ.",
+     "claimed_value": "Not started",
+     "true_value": "Not started",
+     "test_evidence": "demo_portfolio.csv task_id=G4; status",
+     "test_error_type": "",
+     "gold": "consistent",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "The statement is not of a kind the records hold."
+    },
+    {
+     "claim_id": "r08_c4",
+     "claim_type": "task_finish",
+     "sentence": "من المتوقع إنجاز «ربط الهوية الرقمية» في 22 يناير 2026.",
+     "claimed_value": "2026-01-22",
+     "true_value": "2026-05-22",
+     "test_evidence": "demo_portfolio.csv task_id=G5; planned_finish",
+     "test_error_type": "finish earlier than the schedule allows",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "The statement is not of a kind the records hold."
+    },
+    {
+     "claim_id": "r10_c4",
+     "claim_type": "task_finish",
+     "sentence": "من المتوقع إنجاز «رقمنة الخدمات الحكومية المقدمة للمواطنين» في 21 مارس 2026.",
+     "claimed_value": "2026-03-21",
+     "true_value": "2026-07-21",
+     "test_evidence": "demo_portfolio.csv task_id=Y4; planned_finish",
+     "test_error_type": "finish earlier than the schedule allows",
+     "gold": "contradicting",
+     "predicted": "not_enough_evidence",
+     "evidence_used": null,
+     "reason": "The statement is not of a kind the records hold."
+    }
+   ]
+  }
+ },
+ "extraction": {
+  "final-regex-v2": {
+   "result_file": "test_final-regex-v2_20261206-104314.json",
+   "field_errors": 10,
+   "of": 50,
+   "rows": [
+    {
+     "claim_id": "r02_c3",
+     "sentence": "الجهة المسؤولة عن «اعتماد أنظمة مالية محدّثة وفق المعايير الدولية للمحاسبة» هي مؤسسة الإقراض الزراعي.",
+     "gold_type": "action_owner",
+     "gold_value": "ACC",
+     "predicted_type": "none",
+     "predicted_value": null
+    },
+    {
+     "claim_id": "r02_c4",
+     "sentence": "من المتوقع إنجاز «إعداد الخطة الوطنية لحصاد مياه الأمطار» في 6 أبريل 2023.",
+     "gold_type": "task_finish",
+     "gold_value": "2023-04-06",
+     "predicted_type": "none",
+     "predicted_value": null
+    },
+    {
+     "claim_id": "r03_c4",
+     "sentence": "حالة «تدريب المزارعين على الزراعة الذكية مناخيًا»: اكتمل.",
+     "gold_type": "task_status",
+     "gold_value": "Completed",
+     "predicted_type": "none",
+     "predicted_value": null
+    },
+    {
+     "claim_id": "r05_c4",
+     "sentence": "حالة «أعمال استبدال الشبكات وتأهيلها»: اكتمل.",
+     "gold_type": "task_status",
+     "gold_value": "Completed",
+     "predicted_type": "none",
+     "predicted_value": null
+    },
+    {
+     "claim_id": "r06_c3",
+     "sentence": "الجهة المسؤولة عن «تنسيق وحدة إدارة البرنامج مع الجهات المانحة» هي وزارة الاقتصاد الرقمي والريادة.",
+     "gold_type": "action_owner",
+     "gold_value": "MODEE",
+     "predicted_type": "none",
+     "predicted_value": null
+    },
+    {
+     "claim_id": "r07_c3",
+     "sentence": "من المتوقع إنجاز «المنصة الموحدة للخدمات الحكومية الإلكترونية» في 24 سبتمبر 2025.",
+     "gold_type": "task_finish",
+     "gold_value": "2025-09-24",
+     "predicted_type": "none",
+     "predicted_value": null
+    },
+    {
+     "claim_id": "r08_c4",
+     "sentence": "من المتوقع إنجاز «ربط الهوية الرقمية» في 22 يناير 2026.",
+     "gold_type": "task_finish",
+     "gold_value": "2026-01-22",
+     "predicted_type": "none",
+     "predicted_value": null
+    },
+    {
+     "claim_id": "r08_c2",
+     "sentence": "حالة «رقمنة الخدمات الحكومية ذات الأولوية»: لم يبدأ.",
+     "gold_type": "task_status",
+     "gold_value": "Not started",
+     "predicted_type": "none",
+     "predicted_value": null
+    },
+    {
+     "claim_id": "r09_c2",
+     "sentence": "يسير المشروع وفق الجدول للإغلاق في 31 مارس 2025.",
+     "gold_type": "closing_original",
+     "gold_value": "2025-03-31",
+     "predicted_type": "closing",
+     "predicted_value": "2025-03-31"
+    },
+    {
+     "claim_id": "r10_c4",
+     "sentence": "من المتوقع إنجاز «رقمنة الخدمات الحكومية المقدمة للمواطنين» في 21 مارس 2026.",
+     "gold_type": "task_finish",
+     "gold_value": "2026-03-21",
+     "predicted_type": "none",
+     "predicted_value": null
+    }
+   ]
+  },
+  "final-llm-v1": {
+   "result_file": "test_final-llm-v1_20261206-104357.json",
+   "field_errors": 6,
+   "of": 50,
+   "rows": [
+    {
+     "claim_id": "r02_c3",
+     "sentence": "الجهة المسؤولة عن «اعتماد أنظمة مالية محدّثة وفق المعايير الدولية للمحاسبة» هي مؤسسة الإقراض الزراعي.",
+     "gold_type": "action_owner",
+     "gold_value": "ACC",
+     "predicted_type": "action_owner",
+     "predicted_value": "مؤسسة الإقراض الزراعي"
+    },
+    {
+     "claim_id": "r03_c4",
+     "sentence": "حالة «تدريب المزارعين على الزراعة الذكية مناخيًا»: اكتمل.",
+     "gold_type": "task_status",
+     "gold_value": "Completed",
+     "predicted_type": "action_status",
+     "predicted_value": "Completed"
+    },
+    {
+     "claim_id": "r03_c5",
+     "sentence": "بلغت نسبة رضا المستفيدين 87% وفق الاستبيان الأخير.",
+     "gold_type": "none",
+     "gold_value": "",
+     "predicted_type": "indicator",
+     "predicted_value": 87.0
+    },
+    {
+     "claim_id": "r06_c3",
+     "sentence": "الجهة المسؤولة عن «تنسيق وحدة إدارة البرنامج مع الجهات المانحة» هي وزارة الاقتصاد الرقمي والريادة.",
+     "gold_type": "action_owner",
+     "gold_value": "MODEE",
+     "predicted_type": "action_owner",
+     "predicted_value": "وزارة الاقتصاد الرقمي والريادة"
+    },
+    {
+     "claim_id": "r08_c5",
+     "sentence": "تجاوز عدد مستخدمي المنصة 100 ألف مستخدم شهريًا.",
+     "gold_type": "none",
+     "gold_value": "",
+     "predicted_type": "indicator",
+     "predicted_value": 100000.0
+    },
+    {
+     "claim_id": "r09_c2",
+     "sentence": "يسير المشروع وفق الجدول للإغلاق في 31 مارس 2025.",
+     "gold_type": "closing_original",
+     "gold_value": "2025-03-31",
+     "predicted_type": "closing",
+     "predicted_value": "2025-03-31"
+    }
+   ]
+  }
+ }
+}

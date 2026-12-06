@@ -1,0 +1,776 @@
+{
+  "label": "final-system-regex-rules-tfidf",
+  "set": "test",
+  "time_utc": "2026-12-06T10:44:33+00:00",
+  "repo": {
+    "commit": "d4246af",
+    "dirty": false,
+    "final_tag": "m2-final-1"
+  },
+  "n_claims": 50,
+  "extractor": "nlp.extract.regex_v1:extract",
+  "verifier": "nlp.verify.rules:verify",
+  "mode": "predicted",
+  "extraction": {
+    "n_gold": 50,
+    "n_predicted": 50,
+    "matched": 50,
+    "spurious": 0,
+    "missed": 0,
+    "detection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "field_accuracy": {
+      "type": 0.8,
+      "value": 0.8,
+      "project": 1.0
+    },
+    "field_end_to_end": {
+      "type": 0.8,
+      "value": 0.8,
+      "project": 1.0
+    },
+    "all_fields_correct": {
+      "matched": 0.8,
+      "end_to_end": 0.8
+    },
+    "reports": 10,
+    "predicted_not_in_text": 0
+  },
+  "extraction_details": [
+    {
+      "report_file": "arabic_reports/r01.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "arabic_reports/r02.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "r02_c3",
+          "predicted": {
+            "claim": "- الجهة المسؤولة عن «اعتماد أنظمة مالية محدّثة وفق المعايير الدولية للمحاسبة» هي مؤسسة الإقراض الزراعي.",
+            "project": "P167946",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_owner",
+          "gold_value": "ACC"
+        },
+        {
+          "claim_id": "r02_c4",
+          "predicted": {
+            "claim": "- من المتوقع إنجاز «إعداد الخطة الوطنية لحصاد مياه الأمطار» في 6 أبريل 2023.",
+            "project": "P167946",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_finish",
+          "gold_value": "2023-04-06"
+        }
+      ]
+    },
+    {
+      "report_file": "arabic_reports/r03.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "r03_c4",
+          "predicted": {
+            "claim": "- حالة «تدريب المزارعين على الزراعة الذكية مناخيًا»: اكتمل.",
+            "project": "P167946",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Completed"
+        }
+      ]
+    },
+    {
+      "report_file": "arabic_reports/r04.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "arabic_reports/r05.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "r05_c4",
+          "predicted": {
+            "claim": "- حالة «أعمال استبدال الشبكات وتأهيلها»: اكتمل.",
+            "project": "P176619",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Completed"
+        }
+      ]
+    },
+    {
+      "report_file": "arabic_reports/r06.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "r06_c3",
+          "predicted": {
+            "claim": "- الجهة المسؤولة عن «تنسيق وحدة إدارة البرنامج مع الجهات المانحة» هي وزارة الاقتصاد الرقمي والريادة.",
+            "project": "P180291",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_owner",
+          "gold_value": "MODEE"
+        }
+      ]
+    },
+    {
+      "report_file": "arabic_reports/r07.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "r07_c3",
+          "predicted": {
+            "claim": "- من المتوقع إنجاز «المنصة الموحدة للخدمات الحكومية الإلكترونية» في 24 سبتمبر 2025.",
+            "project": "P180291",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_finish",
+          "gold_value": "2025-09-24"
+        }
+      ]
+    },
+    {
+      "report_file": "arabic_reports/r08.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "r08_c4",
+          "predicted": {
+            "claim": "- من المتوقع إنجاز «ربط الهوية الرقمية» في 22 يناير 2026.",
+            "project": "P180291",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_finish",
+          "gold_value": "2026-01-22"
+        },
+        {
+          "claim_id": "r08_c2",
+          "predicted": {
+            "claim": "- حالة «رقمنة الخدمات الحكومية ذات الأولوية»: لم يبدأ.",
+            "project": "P180291",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Not started"
+        }
+      ]
+    },
+    {
+      "report_file": "arabic_reports/r09.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "r09_c2",
+          "predicted": {
+            "claim": "- يسير المشروع وفق الجدول للإغلاق في 31 مارس 2025.",
+            "project": "P170669",
+            "type": "closing",
+            "value": "2025-03-31",
+            "date": null
+          },
+          "gold_type": "closing_original",
+          "gold_value": "2025-03-31"
+        }
+      ]
+    },
+    {
+      "report_file": "arabic_reports/r10.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "r10_c4",
+          "predicted": {
+            "claim": "- من المتوقع إنجاز «رقمنة الخدمات الحكومية المقدمة للمواطنين» في 21 مارس 2026.",
+            "project": "P170669",
+            "type": "none",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_finish",
+          "gold_value": "2026-03-21"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "n": 50,
+    "accuracy": 0.68,
+    "macro_f1": 0.6844,
+    "recall_contradicting": 0.55,
+    "per_label": {
+      "consistent": {
+        "precision": 1.0,
+        "recall": 0.65,
+        "f1": 0.7879,
+        "support": 20
+      },
+      "contradicting": {
+        "precision": 1.0,
+        "recall": 0.55,
+        "f1": 0.7097,
+        "support": 20
+      },
+      "not_enough_evidence": {
+        "precision": 0.3846,
+        "recall": 1.0,
+        "f1": 0.5556,
+        "support": 10
+      }
+    },
+    "confusion_gold_then_predicted": {
+      "consistent -> consistent": 13,
+      "consistent -> not_enough_evidence": 7,
+      "contradicting -> contradicting": 11,
+      "contradicting -> not_enough_evidence": 9,
+      "not_enough_evidence -> not_enough_evidence": 10
+    },
+    "correct_by_claim_type": {
+      "action_owner": "0/2",
+      "action_status": "0/5",
+      "closing": "6/6",
+      "closing_original": "1/1",
+      "disbursed": "5/5",
+      "indicator": "0/2",
+      "none": "10/10",
+      "pct": "5/5",
+      "rating": "7/7",
+      "task_finish": "0/4",
+      "task_status": "0/3"
+    }
+  },
+  "verification_details": [
+    {
+      "claim_id": "r01_c1",
+      "claim_type": "disbursed",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34452145:disbursed_m",
+        "value": "56.59"
+      },
+      "reason": "The claim matches reports.csv (34452145:disbursed_m): 56.59."
+    },
+    {
+      "claim_id": "r01_c2",
+      "claim_type": "closing",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34452145:rev_closing",
+        "value": "2029-06-30"
+      },
+      "reason": "The claim states 2028-06-30, but reports.csv (34452145:rev_closing) holds 2029-06-30."
+    },
+    {
+      "claim_id": "r01_c3",
+      "claim_type": "action_status",
+      "gold": "consistent",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "r01_c4",
+      "claim_type": "action_status",
+      "gold": "contradicting",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "r01_c5",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "r02_c1",
+      "claim_type": "pct",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34452145:pct_disbursed",
+        "value": "45.27"
+      },
+      "reason": "The claim states 60.3, but reports.csv (34452145:pct_disbursed) holds 45.27."
+    },
+    {
+      "claim_id": "r02_c2",
+      "claim_type": "rating",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34452145:ip_curr",
+        "value": "Satisfactory"
+      },
+      "reason": "The claim matches reports.csv (34452145:ip_curr): Satisfactory."
+    },
+    {
+      "claim_id": "r02_c3",
+      "claim_type": "action_owner",
+      "gold": "consistent",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "r02_c4",
+      "claim_type": "task_finish",
+      "gold": "contradicting",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "r02_c5",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "r03_c1",
+      "claim_type": "closing",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34452145:rev_closing",
+        "value": "2029-06-30"
+      },
+      "reason": "The claim matches reports.csv (34452145:rev_closing): 2029-06-30."
+    },
+    {
+      "claim_id": "r03_c2",
+      "claim_type": "rating",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34452145:ip_curr",
+        "value": "Satisfactory"
+      },
+      "reason": "The claim states Highly Satisfactory, but reports.csv (34452145:ip_curr) holds Satisfactory."
+    },
+    {
+      "claim_id": "r03_c3",
+      "claim_type": "action_status",
+      "gold": "contradicting",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "r03_c4",
+      "claim_type": "task_status",
+      "gold": "consistent",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "r03_c5",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "r04_c1",
+      "claim_type": "disbursed",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34247612:disbursed_m",
+        "value": "0.5"
+      },
+      "reason": "The claim states 5.68, but reports.csv (34247612:disbursed_m) holds 0.5."
+    },
+    {
+      "claim_id": "r04_c2",
+      "claim_type": "pct",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34247612:pct_disbursed",
+        "value": "0.2"
+      },
+      "reason": "The claim matches reports.csv (34247612:pct_disbursed): 0.2."
+    },
+    {
+      "claim_id": "r04_c3",
+      "claim_type": "indicator",
+      "gold": "consistent",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "r04_c4",
+      "claim_type": "closing",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34247612:rev_closing",
+        "value": "2028-12-31"
+      },
+      "reason": "The claim states 2027-12-31, but reports.csv (34247612:rev_closing) holds 2028-12-31."
+    },
+    {
+      "claim_id": "r04_c5",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "r05_c1",
+      "claim_type": "rating",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34247612:ip_curr",
+        "value": "Satisfactory"
+      },
+      "reason": "The claim matches reports.csv (34247612:ip_curr): Satisfactory."
+    },
+    {
+      "claim_id": "r05_c2",
+      "claim_type": "closing",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34247612:rev_closing",
+        "value": "2028-12-31"
+      },
+      "reason": "The claim matches reports.csv (34247612:rev_closing): 2028-12-31."
+    },
+    {
+      "claim_id": "r05_c3",
+      "claim_type": "indicator",
+      "gold": "contradicting",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "r05_c4",
+      "claim_type": "task_status",
+      "gold": "contradicting",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "r05_c5",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "r06_c1",
+      "claim_type": "disbursed",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34449164:disbursed_m",
+        "value": "88.3"
+      },
+      "reason": "The claim matches reports.csv (34449164:disbursed_m): 88.3."
+    },
+    {
+      "claim_id": "r06_c2",
+      "claim_type": "pct",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34449164:pct_disbursed",
+        "value": "25.23"
+      },
+      "reason": "The claim states 40.2, but reports.csv (34449164:pct_disbursed) holds 25.23."
+    },
+    {
+      "claim_id": "r06_c3",
+      "claim_type": "action_owner",
+      "gold": "contradicting",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "r06_c4",
+      "claim_type": "action_status",
+      "gold": "consistent",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "r06_c5",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "r07_c1",
+      "claim_type": "closing",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34449164:rev_closing",
+        "value": "2028-06-30"
+      },
+      "reason": "The claim matches reports.csv (34449164:rev_closing): 2028-06-30."
+    },
+    {
+      "claim_id": "r07_c2",
+      "claim_type": "rating",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34449164:ip_curr",
+        "value": "Satisfactory"
+      },
+      "reason": "The claim states Highly Satisfactory, but reports.csv (34449164:ip_curr) holds Satisfactory."
+    },
+    {
+      "claim_id": "r07_c3",
+      "claim_type": "task_finish",
+      "gold": "consistent",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "r07_c4",
+      "claim_type": "action_status",
+      "gold": "contradicting",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "No record to check against: no item of the latest report matches the claim."
+    },
+    {
+      "claim_id": "r07_c5",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "r08_c1",
+      "claim_type": "rating",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34449164:ip_curr",
+        "value": "Satisfactory"
+      },
+      "reason": "The claim matches reports.csv (34449164:ip_curr): Satisfactory."
+    },
+    {
+      "claim_id": "r08_c2",
+      "claim_type": "task_status",
+      "gold": "consistent",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "r08_c3",
+      "claim_type": "disbursed",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34449164:disbursed_m",
+        "value": "88.3"
+      },
+      "reason": "The claim states 124.2, but reports.csv (34449164:disbursed_m) holds 88.3."
+    },
+    {
+      "claim_id": "r08_c4",
+      "claim_type": "task_finish",
+      "gold": "contradicting",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "r08_c5",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "r09_c1",
+      "claim_type": "disbursed",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34456069:disbursed_m",
+        "value": "60.82"
+      },
+      "reason": "The claim matches reports.csv (34456069:disbursed_m): 60.82."
+    },
+    {
+      "claim_id": "r09_c2",
+      "claim_type": "closing_original",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34456069:rev_closing",
+        "value": "2027-02-28"
+      },
+      "reason": "The claim states 2025-03-31, but reports.csv (34456069:rev_closing) holds 2027-02-28. The claim gives the original closing date; the closing date was extended."
+    },
+    {
+      "claim_id": "r09_c3",
+      "claim_type": "rating",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34456069:ip_curr",
+        "value": "Moderately Satisfactory"
+      },
+      "reason": "The claim matches reports.csv (34456069:ip_curr): Moderately Satisfactory."
+    },
+    {
+      "claim_id": "r09_c4",
+      "claim_type": "pct",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34456069:pct_disbursed",
+        "value": "30.41"
+      },
+      "reason": "The claim states 45.4, but reports.csv (34456069:pct_disbursed) holds 30.41."
+    },
+    {
+      "claim_id": "r09_c5",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "r10_c1",
+      "claim_type": "pct",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34456069:pct_disbursed",
+        "value": "30.41"
+      },
+      "reason": "The claim matches reports.csv (34456069:pct_disbursed): 30.41."
+    },
+    {
+      "claim_id": "r10_c2",
+      "claim_type": "closing",
+      "gold": "consistent",
+      "predicted": "consistent",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34456069:rev_closing",
+        "value": "2027-02-28"
+      },
+      "reason": "The claim matches reports.csv (34456069:rev_closing): 2027-02-28."
+    },
+    {
+      "claim_id": "r10_c3",
+      "claim_type": "rating",
+      "gold": "contradicting",
+      "predicted": "contradicting",
+      "evidence": {
+        "file": "reports.csv",
+        "ref": "34456069:ip_curr",
+        "value": "Moderately Satisfactory"
+      },
+      "reason": "The claim states Satisfactory, but reports.csv (34456069:ip_curr) holds Moderately Satisfactory."
+    },
+    {
+      "claim_id": "r10_c4",
+      "claim_type": "task_finish",
+      "gold": "contradicting",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    },
+    {
+      "claim_id": "r10_c5",
+      "claim_type": "none",
+      "gold": "not_enough_evidence",
+      "predicted": "not_enough_evidence",
+      "evidence": null,
+      "reason": "The statement is not of a kind the records hold."
+    }
+  ]
+}

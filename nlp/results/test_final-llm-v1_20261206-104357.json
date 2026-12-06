@@ -1,0 +1,181 @@
+{
+  "label": "final-llm-v1",
+  "set": "test",
+  "time_utc": "2026-12-06T10:43:14+00:00",
+  "repo": {
+    "commit": "d4246af",
+    "dirty": false,
+    "final_tag": "m2-final-1"
+  },
+  "n_claims": 50,
+  "extractor": "nlp.extract.llm_v1:extract",
+  "verifier": "nlp.api:verify",
+  "mode": "gold",
+  "extraction": {
+    "n_gold": 50,
+    "n_predicted": 50,
+    "matched": 50,
+    "spurious": 0,
+    "missed": 0,
+    "detection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "field_accuracy": {
+      "type": 0.92,
+      "value": 0.88,
+      "project": 1.0
+    },
+    "field_end_to_end": {
+      "type": 0.92,
+      "value": 0.88,
+      "project": 1.0
+    },
+    "all_fields_correct": {
+      "matched": 0.88,
+      "end_to_end": 0.88
+    },
+    "reports": 10,
+    "predicted_not_in_text": 0
+  },
+  "extraction_details": [
+    {
+      "report_file": "arabic_reports/r01.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "arabic_reports/r02.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "r02_c3",
+          "predicted": {
+            "claim": "الجهة المسؤولة عن «اعتماد أنظمة مالية محدّثة وفق المعايير الدولية للمحاسبة» هي مؤسسة الإقراض الزراعي.",
+            "project": "P167946",
+            "type": "action_owner",
+            "value": "مؤسسة الإقراض الزراعي",
+            "date": null
+          },
+          "gold_type": "action_owner",
+          "gold_value": "ACC"
+        }
+      ]
+    },
+    {
+      "report_file": "arabic_reports/r03.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "r03_c4",
+          "predicted": {
+            "claim": "حالة «تدريب المزارعين على الزراعة الذكية مناخيًا»: اكتمل.",
+            "project": "P167946",
+            "type": "action_status",
+            "value": "Completed",
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Completed"
+        },
+        {
+          "claim_id": "r03_c5",
+          "predicted": {
+            "claim": "بلغت نسبة رضا المستفيدين 87% وفق الاستبيان الأخير.",
+            "project": "P167946",
+            "type": "indicator",
+            "value": 87.0,
+            "date": null
+          },
+          "gold_type": "none",
+          "gold_value": ""
+        }
+      ]
+    },
+    {
+      "report_file": "arabic_reports/r04.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "arabic_reports/r05.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "arabic_reports/r06.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "r06_c3",
+          "predicted": {
+            "claim": "الجهة المسؤولة عن «تنسيق وحدة إدارة البرنامج مع الجهات المانحة» هي وزارة الاقتصاد الرقمي والريادة.",
+            "project": "P180291",
+            "type": "action_owner",
+            "value": "وزارة الاقتصاد الرقمي والريادة",
+            "date": null
+          },
+          "gold_type": "action_owner",
+          "gold_value": "MODEE"
+        }
+      ]
+    },
+    {
+      "report_file": "arabic_reports/r07.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "arabic_reports/r08.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "r08_c5",
+          "predicted": {
+            "claim": "تجاوز عدد مستخدمي المنصة 100 ألف مستخدم شهريًا.",
+            "project": "P180291",
+            "type": "indicator",
+            "value": 100000.0,
+            "date": null
+          },
+          "gold_type": "none",
+          "gold_value": ""
+        }
+      ]
+    },
+    {
+      "report_file": "arabic_reports/r09.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "r09_c2",
+          "predicted": {
+            "claim": "يسير المشروع وفق الجدول للإغلاق في 31 مارس 2025.",
+            "project": "P170669",
+            "type": "closing",
+            "value": "2025-03-31",
+            "date": null
+          },
+          "gold_type": "closing_original",
+          "gold_value": "2025-03-31"
+        }
+      ]
+    },
+    {
+      "report_file": "arabic_reports/r10.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    }
+  ]
+}

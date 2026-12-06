@@ -1,0 +1,18 @@
+- 2026-12-06T10:43:14+00:00 | final-regex-v2 | started by final_test.sh | tag m2-final-1 | commit d4246af
+- 2026-12-06T10:43:14+00:00 | final-regex-v2 | task extraction, mode gold | tag m2-final-1 | commit d4246af | test_final-regex-v2_20261206-104314.json
+- 2026-12-06T10:43:14+00:00 | final-llm-v1 | started by final_test.sh | tag m2-final-1 | commit d4246af
+- 2026-12-06T10:43:14+00:00 | final-llm-v1 | task extraction, mode gold | tag m2-final-1 | commit d4246af | test_final-llm-v1_20261206-104357.json
+- 2026-12-06T10:43:57+00:00 | final-rules-tfidf | started by final_test.sh | tag m2-final-1 | commit d4246af
+- 2026-12-06T10:43:57+00:00 | final-rules-tfidf | task verification, mode gold | tag m2-final-1 | commit d4246af | test_final-rules-tfidf_20261206-104359.json
+- 2026-12-06T10:43:59+00:00 | final-nli-zero-shot | started by final_test.sh | tag m2-final-1 | commit d4246af
+- 2026-12-06T10:43:59+00:00 | final-nli-zero-shot | task verification, mode gold | tag m2-final-1 | commit d4246af | test_final-nli-zero-shot_20261206-104411.json
+- 2026-12-06T10:44:12+00:00 | final-nli-finetuned | started by final_test.sh | tag m2-final-1 | commit d4246af
+- 2026-12-06T10:44:12+00:00 | final-nli-finetuned | task verification, mode gold | tag m2-final-1 | commit d4246af | test_final-nli-finetuned_20261206-104419.json
+- 2026-12-06T10:44:20+00:00 | final-hybrid | started by final_test.sh | tag m2-final-1 | commit d4246af
+- 2026-12-06T10:44:20+00:00 | final-hybrid | task verification, mode gold | tag m2-final-1 | commit d4246af | test_final-hybrid_20261206-104431.json
+- 2026-12-06T10:44:31+00:00 | final-system-llm-hybrid | started by final_test.sh | tag m2-final-1 | commit d4246af
+- 2026-12-06T10:44:32+00:00 | final-system-llm-hybrid | task verification, mode predicted | tag m2-final-1 | commit d4246af | test_final-system-llm-hybrid_20261206-104433.json
+- 2026-12-06T10:44:33+00:00 | final-system-regex-rules-tfidf | started by final_test.sh | tag m2-final-1 | commit d4246af
+- 2026-12-06T10:44:33+00:00 | final-system-regex-rules-tfidf | task verification, mode predicted | tag m2-final-1 | commit d4246af | test_final-system-regex-rules-tfidf_20261206-104433.json
+- 2026-12-06T10:44:33+00:00 | export-outputs | started by final_test.sh | tag m2-final-1 | commit d4246af
+- 2026-12-06T10:44:33+00:00 | export-outputs | llm-v1 + hybrid over data/arabic_reports | tag m2-final-1 | commit d4246af | nlp/outputs/final_outputs.json

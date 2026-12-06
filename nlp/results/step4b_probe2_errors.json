@@ -1,0 +1,2718 @@
+{
+  "what": "dev_probe2: wrong verdicts of nli-finetuned and hybrid, with the fine-tuned pair scores; extraction field errors of llm-v1",
+  "tau_finetuned": 0.5,
+  "tau_about_hybrid": 0.5,
+  "wrong_verdicts": {
+    "nli-finetuned labeled": {
+      "file": "dev_probe2_pa-nli-finetuned_20261206-090415.json",
+      "count": "8/42",
+      "claims": [
+        {
+          "claim_id": "q01-c2",
+          "claim_type": "pct",
+          "gold": "contradicting",
+          "predicted": "consistent",
+          "chosen_record": {
+            "file": "reports.csv",
+            "ref": "26186959:pct_disbursed",
+            "value": "97.27"
+          },
+          "gold_record": "26186959:pct_disbursed",
+          "gold_value": "97.27",
+          "reason": "The model reads reports.csv (26186959:pct_disbursed: 97.27) as supporting the claim (P = 1.00).",
+          "pair_scores": [
+            {
+              "ref": "26186959:pct_disbursed",
+              "value": "97.27",
+              "entailment": 0.9996,
+              "neutral": 0.0001,
+              "contradiction": 0.0002,
+              "about": 0.9999
+            }
+          ]
+        },
+        {
+          "claim_id": "q01-c5",
+          "claim_type": "indicator",
+          "gold": "contradicting",
+          "predicted": "consistent",
+          "chosen_record": {
+            "file": "facts.csv",
+            "ref": "26186959|indicator|Area where marwa improvement is completed (feddan)|current",
+            "value": "26085.00"
+          },
+          "gold_record": "26186959|indicator|Area where marwa improvement is completed (feddan)|current",
+          "gold_value": "26085.00",
+          "reason": "The model reads facts.csv (26186959|indicator|Area where marwa improvement is completed (feddan)|current: 26085.00) as supporting the claim (P = 0.95).",
+          "pair_scores": [
+            {
+              "ref": "26186959|indicator|Area where marwa improvement is completed (feddan)|current",
+              "value": "26085.00",
+              "entailment": 0.9512,
+              "neutral": 0.0009,
+              "contradiction": 0.048,
+              "about": 0.9991
+            },
+            {
+              "ref": "26186959|indicator|Area where marwa improvement is completed (feddan)|target",
+              "value": "30000.00",
+              "entailment": 0.0242,
+              "neutral": 0.9299,
+              "contradiction": 0.0459,
+              "about": 0.0701
+            },
+            {
+              "ref": "26186959|indicator|Area where mesqa improvement is under implementation (feddan)|current",
+              "value": "84109.00",
+              "entailment": 0.0001,
+              "neutral": 0.9909,
+              "contradiction": 0.009,
+              "about": 0.0091
+            },
+            {
+              "ref": "26186959|indicator|Area where mesqa improvement is under implementation (feddan)|target",
+              "value": "85000.00",
+              "entailment": 0.0,
+              "neutral": 0.9993,
+              "contradiction": 0.0007,
+              "about": 0.0007
+            },
+            {
+              "ref": "26186959|indicator|crop yields: Cotton (kg/fed); Rice (kg/fed); Maize (kg/fed); Wheat (kg/fed); Berseem (Ardeb)|current",
+              "value": "20",
+              "entailment": 0.0001,
+              "neutral": 0.9998,
+              "contradiction": 0.0001,
+              "about": 0.0002
+            },
+            {
+              "ref": "26186959|indicator|Area (feddan) where land leveling is introduced|current",
+              "value": "2100.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Ratio of water availability (in m3/hour) measured at head and tail end|current",
+              "value": "75.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Ratio of water availability (in m3/hour) measured at head and tail end|target",
+              "value": "75.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|crop yields: Cotton (kg/fed); Rice (kg/fed); Maize (kg/fed); Wheat (kg/fed); Berseem (Ardeb)|target",
+              "value": "20%",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|The Water Productivity (production per volume of water used)|target",
+              "value": "20%",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area (feddan) where land leveling is introduced|target",
+              "value": "2100.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|The Water Productivity (production per volume of water used)|current",
+              "value": "15",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established district level Water Boards (WBs).|target",
+              "value": "9",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established Secondary Level Water Users Associations.|target",
+              "value": "200",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established district level Water Boards (WBs).|current",
+              "value": "9",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|impacts|current",
+              "value": "40000.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|impacts|target",
+              "value": "50000.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where new subsurface drainage systems are implemented (feddan)|current",
+              "value": "3000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Farmers trained on irrigation, water saving and drainage techniques|target",
+              "value": "10000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Solid waste collected and safely disposed|target",
+              "value": "10.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established Secondary Level Water Users Associations.|current",
+              "value": "308",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where subsurface drainage systems are rehabilitated (feddan)|target",
+              "value": "85000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Farmers trained on irrigation, water saving and drainage techniques|current",
+              "value": "10000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of Water Users Associations established at tertiary level.|current",
+              "value": "1824",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Solid waste collected and safely disposed|current",
+              "value": "10.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where new subsurface drainage systems are implemented (feddan)|target",
+              "value": "3000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of Water Users Associations established at tertiary level.|target",
+              "value": "1,530",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established IWMDs.|current",
+              "value": "22",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established IWMDs.|target",
+              "value": "22",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Beneficiary farmers reporting improved access to adequate water and drainage services|current",
+              "value": "50.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Beneficiary farmers reporting improved access to adequate water and drainage services|target",
+              "value": "50.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where subsurface drainage systems are rehabilitated (feddan)|current",
+              "value": "94745.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "q01-c6",
+          "claim_type": "indicator",
+          "gold": "consistent",
+          "predicted": "contradicting",
+          "chosen_record": {
+            "file": "facts.csv",
+            "ref": "26186959|indicator|Area where marwa improvement is completed (feddan)|target",
+            "value": "30000.00"
+          },
+          "gold_record": "26186959|indicator|Area where mesqa improvement is under implementation (feddan)|target",
+          "gold_value": "85000.00",
+          "reason": "The model reads facts.csv (26186959|indicator|Area where marwa improvement is completed (feddan)|target: 30000.00) as contradicting the claim (P = 1.00).",
+          "pair_scores": [
+            {
+              "ref": "26186959|indicator|Area where marwa improvement is completed (feddan)|target",
+              "value": "30000.00",
+              "entailment": 0.0,
+              "neutral": 0.0001,
+              "contradiction": 0.9999,
+              "about": 0.9999
+            },
+            {
+              "ref": "26186959|indicator|Area where mesqa improvement is under implementation (feddan)|target",
+              "value": "85000.00",
+              "entailment": 0.9984,
+              "neutral": 0.0015,
+              "contradiction": 0.0001,
+              "about": 0.9985
+            },
+            {
+              "ref": "26186959|indicator|Area (feddan) where land leveling is introduced|target",
+              "value": "2100.00",
+              "entailment": 0.0,
+              "neutral": 0.999,
+              "contradiction": 0.0009,
+              "about": 0.001
+            },
+            {
+              "ref": "26186959|indicator|Area where new subsurface drainage systems are implemented (feddan)|target",
+              "value": "3000.00",
+              "entailment": 0.0,
+              "neutral": 0.9994,
+              "contradiction": 0.0006,
+              "about": 0.0006
+            },
+            {
+              "ref": "26186959|indicator|Area where subsurface drainage systems are rehabilitated (feddan)|target",
+              "value": "85000.00",
+              "entailment": 0.0002,
+              "neutral": 0.9998,
+              "contradiction": 0.0001,
+              "about": 0.0002
+            },
+            {
+              "ref": "26186959|indicator|Area where marwa improvement is completed (feddan)|current",
+              "value": "26085.00",
+              "entailment": 0.0,
+              "neutral": 0.9998,
+              "contradiction": 0.0001,
+              "about": 0.0002
+            },
+            {
+              "ref": "26186959|indicator|Farmers trained on irrigation, water saving and drainage techniques|target",
+              "value": "10000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where mesqa improvement is under implementation (feddan)|current",
+              "value": "84109.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|impacts|target",
+              "value": "50000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|crop yields: Cotton (kg/fed); Rice (kg/fed); Maize (kg/fed); Wheat (kg/fed); Berseem (Ardeb)|current",
+              "value": "20",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|crop yields: Cotton (kg/fed); Rice (kg/fed); Maize (kg/fed); Wheat (kg/fed); Berseem (Ardeb)|target",
+              "value": "20%",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where new subsurface drainage systems are implemented (feddan)|current",
+              "value": "3000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area (feddan) where land leveling is introduced|current",
+              "value": "2100.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|The Water Productivity (production per volume of water used)|target",
+              "value": "20%",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established Secondary Level Water Users Associations.|target",
+              "value": "200",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Ratio of water availability (in m3/hour) measured at head and tail end|current",
+              "value": "75.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Ratio of water availability (in m3/hour) measured at head and tail end|target",
+              "value": "75.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established Secondary Level Water Users Associations.|current",
+              "value": "308",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|The Water Productivity (production per volume of water used)|current",
+              "value": "15",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established district level Water Boards (WBs).|target",
+              "value": "9",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established IWMDs.|current",
+              "value": "22",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established district level Water Boards (WBs).|current",
+              "value": "9",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where subsurface drainage systems are rehabilitated (feddan)|current",
+              "value": "94745.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of Water Users Associations established at tertiary level.|current",
+              "value": "1824",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Beneficiary farmers reporting improved access to adequate water and drainage services|current",
+              "value": "50.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|impacts|current",
+              "value": "40000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Solid waste collected and safely disposed|target",
+              "value": "10.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of Water Users Associations established at tertiary level.|target",
+              "value": "1,530",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Beneficiary farmers reporting improved access to adequate water and drainage services|target",
+              "value": "50.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Farmers trained on irrigation, water saving and drainage techniques|current",
+              "value": "10000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established IWMDs.|target",
+              "value": "22",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Solid waste collected and safely disposed|current",
+              "value": "10.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "q01-c7",
+          "claim_type": "indicator",
+          "gold": "contradicting",
+          "predicted": "consistent",
+          "chosen_record": {
+            "file": "facts.csv",
+            "ref": "26186959|indicator|No. of established Secondary Level Water Users Associations.|current",
+            "value": "308"
+          },
+          "gold_record": "26186959|indicator|No. of established Secondary Level Water Users Associations.|current",
+          "gold_value": "308",
+          "reason": "The model reads facts.csv (26186959|indicator|No. of established Secondary Level Water Users Associations.|current: 308) as supporting the claim (P = 1.00).",
+          "pair_scores": [
+            {
+              "ref": "26186959|indicator|No. of established Secondary Level Water Users Associations.|current",
+              "value": "308",
+              "entailment": 0.9996,
+              "neutral": 0.0003,
+              "contradiction": 0.0001,
+              "about": 0.9997
+            },
+            {
+              "ref": "26186959|indicator|No. of established Secondary Level Water Users Associations.|target",
+              "value": "200",
+              "entailment": 0.0,
+              "neutral": 0.0154,
+              "contradiction": 0.9846,
+              "about": 0.9846
+            },
+            {
+              "ref": "26186959|indicator|No. of Water Users Associations established at tertiary level.|current",
+              "value": "1824",
+              "entailment": 0.0003,
+              "neutral": 0.0985,
+              "contradiction": 0.9012,
+              "about": 0.9015
+            },
+            {
+              "ref": "26186959|indicator|No. of established district level Water Boards (WBs).|current",
+              "value": "9",
+              "entailment": 0.0001,
+              "neutral": 0.1726,
+              "contradiction": 0.8274,
+              "about": 0.8274
+            },
+            {
+              "ref": "26186959|indicator|No. of established IWMDs.|current",
+              "value": "22",
+              "entailment": 0.0001,
+              "neutral": 0.1916,
+              "contradiction": 0.8083,
+              "about": 0.8084
+            },
+            {
+              "ref": "26186959|indicator|No. of Water Users Associations established at tertiary level.|target",
+              "value": "1,530",
+              "entailment": 0.0,
+              "neutral": 0.9994,
+              "contradiction": 0.0005,
+              "about": 0.0006
+            },
+            {
+              "ref": "26186959|indicator|No. of established IWMDs.|target",
+              "value": "22",
+              "entailment": 0.0,
+              "neutral": 0.9996,
+              "contradiction": 0.0004,
+              "about": 0.0004
+            },
+            {
+              "ref": "26186959|indicator|No. of established district level Water Boards (WBs).|target",
+              "value": "9",
+              "entailment": 0.0,
+              "neutral": 0.9998,
+              "contradiction": 0.0001,
+              "about": 0.0002
+            },
+            {
+              "ref": "26186959|indicator|Area where new subsurface drainage systems are implemented (feddan)|current",
+              "value": "3000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|crop yields: Cotton (kg/fed); Rice (kg/fed); Maize (kg/fed); Wheat (kg/fed); Berseem (Ardeb)|current",
+              "value": "20",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|impacts|target",
+              "value": "50000.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|The Water Productivity (production per volume of water used)|target",
+              "value": "20%",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Solid waste collected and safely disposed|target",
+              "value": "10.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|The Water Productivity (production per volume of water used)|current",
+              "value": "15",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Ratio of water availability (in m3/hour) measured at head and tail end|target",
+              "value": "75.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where new subsurface drainage systems are implemented (feddan)|target",
+              "value": "3000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|impacts|current",
+              "value": "40000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Ratio of water availability (in m3/hour) measured at head and tail end|current",
+              "value": "75.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Solid waste collected and safely disposed|current",
+              "value": "10.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area (feddan) where land leveling is introduced|target",
+              "value": "2100.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Beneficiary farmers reporting improved access to adequate water and drainage services|target",
+              "value": "50.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where marwa improvement is completed (feddan)|current",
+              "value": "26085.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Farmers trained on irrigation, water saving and drainage techniques|target",
+              "value": "10000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where marwa improvement is completed (feddan)|target",
+              "value": "30000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area (feddan) where land leveling is introduced|current",
+              "value": "2100.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Beneficiary farmers reporting improved access to adequate water and drainage services|current",
+              "value": "50.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Farmers trained on irrigation, water saving and drainage techniques|current",
+              "value": "10000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|crop yields: Cotton (kg/fed); Rice (kg/fed); Maize (kg/fed); Wheat (kg/fed); Berseem (Ardeb)|target",
+              "value": "20%",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where subsurface drainage systems are rehabilitated (feddan)|current",
+              "value": "94745.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where subsurface drainage systems are rehabilitated (feddan)|target",
+              "value": "85000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where mesqa improvement is under implementation (feddan)|current",
+              "value": "84109.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where mesqa improvement is under implementation (feddan)|target",
+              "value": "85000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "q02-c2",
+          "claim_type": "disbursed",
+          "gold": "contradicting",
+          "predicted": "consistent",
+          "chosen_record": {
+            "file": "reports.csv",
+            "ref": "24723061:disbursed_m",
+            "value": "250.0"
+          },
+          "gold_record": "24723061:disbursed_m",
+          "gold_value": "250.0",
+          "reason": "The model reads reports.csv (24723061:disbursed_m: 250.0) as supporting the claim (P = 1.00).",
+          "pair_scores": [
+            {
+              "ref": "24723061:disbursed_m",
+              "value": "250.0",
+              "entailment": 0.9997,
+              "neutral": 0.0002,
+              "contradiction": 0.0002,
+              "about": 0.9998
+            }
+          ]
+        },
+        {
+          "claim_id": "q02-c3",
+          "claim_type": "closing",
+          "gold": "consistent",
+          "predicted": "contradicting",
+          "chosen_record": {
+            "file": "reports.csv",
+            "ref": "24723061:rev_closing",
+            "value": "2015-09-30"
+          },
+          "gold_record": "24723061:rev_closing",
+          "gold_value": "2015-09-30",
+          "reason": "The model reads reports.csv (24723061:rev_closing: 2015-09-30) as contradicting the claim (P = 0.98).",
+          "pair_scores": [
+            {
+              "ref": "24723061:rev_closing",
+              "value": "2015-09-30",
+              "entailment": 0.0009,
+              "neutral": 0.0152,
+              "contradiction": 0.9839,
+              "about": 0.9848
+            }
+          ]
+        },
+        {
+          "claim_id": "q03-c3",
+          "claim_type": "task_finish",
+          "gold": "contradicting",
+          "predicted": "consistent",
+          "chosen_record": {
+            "file": "dev_portfolio.csv",
+            "ref": "DA4:planned_finish",
+            "value": "2025-11-28"
+          },
+          "gold_record": "DA4:planned_finish",
+          "gold_value": "2025-11-28",
+          "reason": "The model reads dev_portfolio.csv (DA4:planned_finish: 2025-11-28) as supporting the claim (P = 1.00).",
+          "pair_scores": [
+            {
+              "ref": "DA4:planned_finish",
+              "value": "2025-11-28",
+              "entailment": 0.9973,
+              "neutral": 0.0002,
+              "contradiction": 0.0025,
+              "about": 0.9998
+            },
+            {
+              "ref": "DA3:planned_finish",
+              "value": "2025-08-05",
+              "entailment": 0.0,
+              "neutral": 0.9998,
+              "contradiction": 0.0002,
+              "about": 0.0002
+            },
+            {
+              "ref": "DA2:planned_finish",
+              "value": "2025-04-15",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "DA1:planned_finish",
+              "value": "2024-12-10",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "DA6:planned_finish",
+              "value": "2026-04-25",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "DA5:planned_finish",
+              "value": "2026-03-06",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "q04-c5",
+          "claim_type": "action_status",
+          "gold": "consistent",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "34448527|action_plan|PPP Unit should have dedicated E&S resources|status",
+          "gold_value": "Completed",
+          "reason": "No record speaks to the claim (best: 34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|status, 1 - P(neutral) = 0.15).",
+          "pair_scores": [
+            {
+              "ref": "34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|status",
+              "value": "Delayed",
+              "entailment": 0.1522,
+              "neutral": 0.8461,
+              "contradiction": 0.0017,
+              "about": 0.1539
+            },
+            {
+              "ref": "34448527|action_plan|PPP Unit should have dedicated E&S resources|status",
+              "value": "Completed",
+              "entailment": 0.0003,
+              "neutral": 0.9996,
+              "contradiction": 0.0,
+              "about": 0.0004
+            },
+            {
+              "ref": "34448527|action_plan|Increase environmental inspection visits by 20% compared to the baseline of 2019, maintain it throughout the project duration.|status",
+              "value": "Delayed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Increase environmental inspection visits by 20% compared to the baseline of 2019|status",
+              "value": "In Progress",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|The PMU to submit bi-annual progress reports to Cabinet on the implementation of the Reform Matrix.|status",
+              "value": "Delayed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Conduct Strategic Environmental and Social Assessment of National Tourism Strategy based on agreed TOR, including consultations|status",
+              "value": "Dropped",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Establishment of a separate budget for each implementing unit|status",
+              "value": "In Progress",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2023-2025.|status",
+              "value": "Delayed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2024-28.|status",
+              "value": "Delayed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.|status",
+              "value": "In Progress",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        }
+      ]
+    },
+    "nli-finetuned end_to_end": {
+      "file": "dev_probe2_rB-system-llm-nli-finetuned_20261206-090934.json",
+      "count": "11/42",
+      "claims": [
+        {
+          "claim_id": "q01-c2",
+          "claim_type": "pct",
+          "gold": "contradicting",
+          "predicted": "consistent",
+          "chosen_record": {
+            "file": "reports.csv",
+            "ref": "26186959:pct_disbursed",
+            "value": "97.27"
+          },
+          "gold_record": "26186959:pct_disbursed",
+          "gold_value": "97.27",
+          "reason": "The model reads reports.csv (26186959:pct_disbursed: 97.27) as supporting the claim (P = 1.00).",
+          "extracted": {
+            "type": "pct",
+            "value": 79.27
+          },
+          "pair_scores": [
+            {
+              "ref": "26186959:pct_disbursed",
+              "value": "97.27",
+              "entailment": 0.9996,
+              "neutral": 0.0001,
+              "contradiction": 0.0002,
+              "about": 0.9999
+            }
+          ]
+        },
+        {
+          "claim_id": "q01-c4",
+          "claim_type": "indicator",
+          "gold": "consistent",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "26186959|indicator|Farmers trained on irrigation, water saving and drainage techniques|current",
+          "gold_value": "10000.00",
+          "reason": "The statement is not of a kind the records hold.",
+          "extracted": {
+            "type": "none",
+            "value": null
+          },
+          "pair_scores": "The statement is not of a kind the records hold."
+        },
+        {
+          "claim_id": "q01-c5",
+          "claim_type": "indicator",
+          "gold": "contradicting",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "26186959|indicator|Area where marwa improvement is completed (feddan)|current",
+          "gold_value": "26085.00",
+          "reason": "No record to check against: no task table for project P073977.",
+          "extracted": {
+            "type": "task_status",
+            "value": "Completed"
+          },
+          "pair_scores": "No record to check against: no task table for project P073977."
+        },
+        {
+          "claim_id": "q01-c6",
+          "claim_type": "indicator",
+          "gold": "consistent",
+          "predicted": "contradicting",
+          "chosen_record": {
+            "file": "facts.csv",
+            "ref": "26186959|indicator|Area where marwa improvement is completed (feddan)|target",
+            "value": "30000.00"
+          },
+          "gold_record": "26186959|indicator|Area where mesqa improvement is under implementation (feddan)|target",
+          "gold_value": "85000.00",
+          "reason": "The model reads facts.csv (26186959|indicator|Area where marwa improvement is completed (feddan)|target: 30000.00) as contradicting the claim (P = 1.00).",
+          "extracted": {
+            "type": "indicator",
+            "value": 85000.0
+          },
+          "pair_scores": [
+            {
+              "ref": "26186959|indicator|Area where marwa improvement is completed (feddan)|target",
+              "value": "30000.00",
+              "entailment": 0.0,
+              "neutral": 0.0001,
+              "contradiction": 0.9999,
+              "about": 0.9999
+            },
+            {
+              "ref": "26186959|indicator|Area where mesqa improvement is under implementation (feddan)|target",
+              "value": "85000.00",
+              "entailment": 0.9984,
+              "neutral": 0.0015,
+              "contradiction": 0.0001,
+              "about": 0.9985
+            },
+            {
+              "ref": "26186959|indicator|Area (feddan) where land leveling is introduced|target",
+              "value": "2100.00",
+              "entailment": 0.0,
+              "neutral": 0.999,
+              "contradiction": 0.0009,
+              "about": 0.001
+            },
+            {
+              "ref": "26186959|indicator|Area where new subsurface drainage systems are implemented (feddan)|target",
+              "value": "3000.00",
+              "entailment": 0.0,
+              "neutral": 0.9994,
+              "contradiction": 0.0006,
+              "about": 0.0006
+            },
+            {
+              "ref": "26186959|indicator|Area where subsurface drainage systems are rehabilitated (feddan)|target",
+              "value": "85000.00",
+              "entailment": 0.0002,
+              "neutral": 0.9998,
+              "contradiction": 0.0001,
+              "about": 0.0002
+            },
+            {
+              "ref": "26186959|indicator|Area where marwa improvement is completed (feddan)|current",
+              "value": "26085.00",
+              "entailment": 0.0,
+              "neutral": 0.9998,
+              "contradiction": 0.0001,
+              "about": 0.0002
+            },
+            {
+              "ref": "26186959|indicator|Farmers trained on irrigation, water saving and drainage techniques|target",
+              "value": "10000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where mesqa improvement is under implementation (feddan)|current",
+              "value": "84109.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|impacts|target",
+              "value": "50000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|crop yields: Cotton (kg/fed); Rice (kg/fed); Maize (kg/fed); Wheat (kg/fed); Berseem (Ardeb)|current",
+              "value": "20",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|crop yields: Cotton (kg/fed); Rice (kg/fed); Maize (kg/fed); Wheat (kg/fed); Berseem (Ardeb)|target",
+              "value": "20%",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where new subsurface drainage systems are implemented (feddan)|current",
+              "value": "3000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area (feddan) where land leveling is introduced|current",
+              "value": "2100.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|The Water Productivity (production per volume of water used)|target",
+              "value": "20%",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established Secondary Level Water Users Associations.|target",
+              "value": "200",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Ratio of water availability (in m3/hour) measured at head and tail end|current",
+              "value": "75.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Ratio of water availability (in m3/hour) measured at head and tail end|target",
+              "value": "75.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established Secondary Level Water Users Associations.|current",
+              "value": "308",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|The Water Productivity (production per volume of water used)|current",
+              "value": "15",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established district level Water Boards (WBs).|target",
+              "value": "9",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established IWMDs.|current",
+              "value": "22",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established district level Water Boards (WBs).|current",
+              "value": "9",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where subsurface drainage systems are rehabilitated (feddan)|current",
+              "value": "94745.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of Water Users Associations established at tertiary level.|current",
+              "value": "1824",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Beneficiary farmers reporting improved access to adequate water and drainage services|current",
+              "value": "50.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|impacts|current",
+              "value": "40000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Solid waste collected and safely disposed|target",
+              "value": "10.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of Water Users Associations established at tertiary level.|target",
+              "value": "1,530",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Beneficiary farmers reporting improved access to adequate water and drainage services|target",
+              "value": "50.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Farmers trained on irrigation, water saving and drainage techniques|current",
+              "value": "10000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established IWMDs.|target",
+              "value": "22",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Solid waste collected and safely disposed|current",
+              "value": "10.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "q01-c7",
+          "claim_type": "indicator",
+          "gold": "contradicting",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "26186959|indicator|No. of established Secondary Level Water Users Associations.|current",
+          "gold_value": "308",
+          "reason": "No record to check against: no task table for project P073977.",
+          "extracted": {
+            "type": "task_status",
+            "value": null
+          },
+          "pair_scores": "No record to check against: no task table for project P073977."
+        },
+        {
+          "claim_id": "q02-c2",
+          "claim_type": "disbursed",
+          "gold": "contradicting",
+          "predicted": "consistent",
+          "chosen_record": {
+            "file": "reports.csv",
+            "ref": "24723061:disbursed_m",
+            "value": "250.0"
+          },
+          "gold_record": "24723061:disbursed_m",
+          "gold_value": "250.0",
+          "reason": "The model reads reports.csv (24723061:disbursed_m: 250.0) as supporting the claim (P = 1.00).",
+          "extracted": {
+            "type": "disbursed",
+            "value": null
+          },
+          "pair_scores": [
+            {
+              "ref": "24723061:disbursed_m",
+              "value": "250.0",
+              "entailment": 0.9997,
+              "neutral": 0.0002,
+              "contradiction": 0.0002,
+              "about": 0.9998
+            }
+          ]
+        },
+        {
+          "claim_id": "q02-c3",
+          "claim_type": "closing",
+          "gold": "consistent",
+          "predicted": "contradicting",
+          "chosen_record": {
+            "file": "reports.csv",
+            "ref": "24723061:rev_closing",
+            "value": "2015-09-30"
+          },
+          "gold_record": "24723061:rev_closing",
+          "gold_value": "2015-09-30",
+          "reason": "The model reads reports.csv (24723061:rev_closing: 2015-09-30) as contradicting the claim (P = 0.98).",
+          "extracted": {
+            "type": "closing",
+            "value": "2015-09-30"
+          },
+          "pair_scores": [
+            {
+              "ref": "24723061:rev_closing",
+              "value": "2015-09-30",
+              "entailment": 0.0009,
+              "neutral": 0.0152,
+              "contradiction": 0.9839,
+              "about": 0.9848
+            }
+          ]
+        },
+        {
+          "claim_id": "q03-c3",
+          "claim_type": "task_finish",
+          "gold": "contradicting",
+          "predicted": "consistent",
+          "chosen_record": {
+            "file": "dev_portfolio.csv",
+            "ref": "DA4:planned_finish",
+            "value": "2025-11-28"
+          },
+          "gold_record": "DA4:planned_finish",
+          "gold_value": "2025-11-28",
+          "reason": "The model reads dev_portfolio.csv (DA4:planned_finish: 2025-11-28) as supporting the claim (P = 1.00).",
+          "extracted": {
+            "type": "task_finish",
+            "value": "2025-09-28"
+          },
+          "pair_scores": [
+            {
+              "ref": "DA4:planned_finish",
+              "value": "2025-11-28",
+              "entailment": 0.9973,
+              "neutral": 0.0002,
+              "contradiction": 0.0025,
+              "about": 0.9998
+            },
+            {
+              "ref": "DA3:planned_finish",
+              "value": "2025-08-05",
+              "entailment": 0.0,
+              "neutral": 0.9998,
+              "contradiction": 0.0002,
+              "about": 0.0002
+            },
+            {
+              "ref": "DA2:planned_finish",
+              "value": "2025-04-15",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "DA1:planned_finish",
+              "value": "2024-12-10",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "DA6:planned_finish",
+              "value": "2026-04-25",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "DA5:planned_finish",
+              "value": "2026-03-06",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "q04-c1",
+          "claim_type": "action_status",
+          "gold": "consistent",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "34448527|action_plan|Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.|status",
+          "gold_value": "In Progress",
+          "reason": "No record speaks to the claim (best: DB1:status, 1 - P(neutral) = 0.01).",
+          "extracted": {
+            "type": "task_status",
+            "value": "In Progress"
+          },
+          "pair_scores": [
+            {
+              "ref": "DB1:status",
+              "value": "Completed",
+              "entailment": 0.0,
+              "neutral": 0.9859,
+              "contradiction": 0.0141,
+              "about": 0.0141
+            },
+            {
+              "ref": "DB6:status",
+              "value": "Not started",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DB4:status",
+              "value": "In progress",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DB5:status",
+              "value": "Not started",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DB2:status",
+              "value": "Completed",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "DB3:status",
+              "value": "Completed",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "q04-c2",
+          "claim_type": "action_status",
+          "gold": "contradicting",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|status",
+          "gold_value": "Delayed",
+          "reason": "The statement is not of a kind the records hold.",
+          "extracted": {
+            "type": "none",
+            "value": null
+          },
+          "pair_scores": "The statement is not of a kind the records hold."
+        },
+        {
+          "claim_id": "q04-c5",
+          "claim_type": "action_status",
+          "gold": "consistent",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "34448527|action_plan|PPP Unit should have dedicated E&S resources|status",
+          "gold_value": "Completed",
+          "reason": "The statement is not of a kind the records hold.",
+          "extracted": {
+            "type": "none",
+            "value": null
+          },
+          "pair_scores": "The statement is not of a kind the records hold."
+        }
+      ]
+    },
+    "hybrid labeled": {
+      "file": "dev_probe2_pa-hybrid_20261206-090424.json",
+      "count": "2/42",
+      "claims": [
+        {
+          "claim_id": "q01-c6",
+          "claim_type": "indicator",
+          "gold": "consistent",
+          "predicted": "contradicting",
+          "chosen_record": {
+            "file": "facts.csv",
+            "ref": "26186959|indicator|Area where marwa improvement is completed (feddan)|target",
+            "value": "30000.00"
+          },
+          "gold_record": "26186959|indicator|Area where mesqa improvement is under implementation (feddan)|target",
+          "gold_value": "85000.00",
+          "reason": "The claim states 85000.0, but facts.csv (26186959|indicator|Area where marwa improvement is completed (feddan)|target) holds 30000.00.",
+          "pair_scores": [
+            {
+              "ref": "26186959|indicator|Area where marwa improvement is completed (feddan)|target",
+              "value": "30000.00",
+              "entailment": 0.0,
+              "neutral": 0.0001,
+              "contradiction": 0.9999,
+              "about": 0.9999
+            },
+            {
+              "ref": "26186959|indicator|Area where mesqa improvement is under implementation (feddan)|target",
+              "value": "85000.00",
+              "entailment": 0.9984,
+              "neutral": 0.0015,
+              "contradiction": 0.0001,
+              "about": 0.9985
+            },
+            {
+              "ref": "26186959|indicator|Area (feddan) where land leveling is introduced|target",
+              "value": "2100.00",
+              "entailment": 0.0,
+              "neutral": 0.999,
+              "contradiction": 0.0009,
+              "about": 0.001
+            },
+            {
+              "ref": "26186959|indicator|Area where new subsurface drainage systems are implemented (feddan)|target",
+              "value": "3000.00",
+              "entailment": 0.0,
+              "neutral": 0.9994,
+              "contradiction": 0.0006,
+              "about": 0.0006
+            },
+            {
+              "ref": "26186959|indicator|Area where subsurface drainage systems are rehabilitated (feddan)|target",
+              "value": "85000.00",
+              "entailment": 0.0002,
+              "neutral": 0.9998,
+              "contradiction": 0.0001,
+              "about": 0.0002
+            },
+            {
+              "ref": "26186959|indicator|Area where marwa improvement is completed (feddan)|current",
+              "value": "26085.00",
+              "entailment": 0.0,
+              "neutral": 0.9998,
+              "contradiction": 0.0001,
+              "about": 0.0002
+            },
+            {
+              "ref": "26186959|indicator|Farmers trained on irrigation, water saving and drainage techniques|target",
+              "value": "10000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where mesqa improvement is under implementation (feddan)|current",
+              "value": "84109.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|impacts|target",
+              "value": "50000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|crop yields: Cotton (kg/fed); Rice (kg/fed); Maize (kg/fed); Wheat (kg/fed); Berseem (Ardeb)|current",
+              "value": "20",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|crop yields: Cotton (kg/fed); Rice (kg/fed); Maize (kg/fed); Wheat (kg/fed); Berseem (Ardeb)|target",
+              "value": "20%",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where new subsurface drainage systems are implemented (feddan)|current",
+              "value": "3000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area (feddan) where land leveling is introduced|current",
+              "value": "2100.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|The Water Productivity (production per volume of water used)|target",
+              "value": "20%",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established Secondary Level Water Users Associations.|target",
+              "value": "200",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Ratio of water availability (in m3/hour) measured at head and tail end|current",
+              "value": "75.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Ratio of water availability (in m3/hour) measured at head and tail end|target",
+              "value": "75.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established Secondary Level Water Users Associations.|current",
+              "value": "308",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|The Water Productivity (production per volume of water used)|current",
+              "value": "15",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established district level Water Boards (WBs).|target",
+              "value": "9",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established IWMDs.|current",
+              "value": "22",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established district level Water Boards (WBs).|current",
+              "value": "9",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where subsurface drainage systems are rehabilitated (feddan)|current",
+              "value": "94745.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of Water Users Associations established at tertiary level.|current",
+              "value": "1824",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Beneficiary farmers reporting improved access to adequate water and drainage services|current",
+              "value": "50.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|impacts|current",
+              "value": "40000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Solid waste collected and safely disposed|target",
+              "value": "10.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of Water Users Associations established at tertiary level.|target",
+              "value": "1,530",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Beneficiary farmers reporting improved access to adequate water and drainage services|target",
+              "value": "50.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Farmers trained on irrigation, water saving and drainage techniques|current",
+              "value": "10000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established IWMDs.|target",
+              "value": "22",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Solid waste collected and safely disposed|current",
+              "value": "10.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "q04-c5",
+          "claim_type": "action_status",
+          "gold": "consistent",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "34448527|action_plan|PPP Unit should have dedicated E&S resources|status",
+          "gold_value": "Completed",
+          "reason": "No record speaks to the claim (best: 34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|status, 1 - P(neutral) = 0.15).",
+          "pair_scores": [
+            {
+              "ref": "34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|status",
+              "value": "Delayed",
+              "entailment": 0.1522,
+              "neutral": 0.8461,
+              "contradiction": 0.0017,
+              "about": 0.1539
+            },
+            {
+              "ref": "34448527|action_plan|PPP Unit should have dedicated E&S resources|status",
+              "value": "Completed",
+              "entailment": 0.0003,
+              "neutral": 0.9996,
+              "contradiction": 0.0,
+              "about": 0.0004
+            },
+            {
+              "ref": "DB6:status",
+              "value": "Not started",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Increase environmental inspection visits by 20% compared to the baseline of 2019, maintain it throughout the project duration.|status",
+              "value": "Delayed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Increase environmental inspection visits by 20% compared to the baseline of 2019|status",
+              "value": "In Progress",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|The PMU to submit bi-annual progress reports to Cabinet on the implementation of the Reform Matrix.|status",
+              "value": "Delayed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DB1:status",
+              "value": "Completed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DB4:status",
+              "value": "In progress",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DB3:status",
+              "value": "Completed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Conduct Strategic Environmental and Social Assessment of National Tourism Strategy based on agreed TOR, including consultations|status",
+              "value": "Dropped",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DB2:status",
+              "value": "Completed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Establishment of a separate budget for each implementing unit|status",
+              "value": "In Progress",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DB5:status",
+              "value": "Not started",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2023-2025.|status",
+              "value": "Delayed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2024-28.|status",
+              "value": "Delayed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "34448527|action_plan|Procurement Complaints: Where JONEPS is deployed, complaints records to be uploaded and published through the platform, otherwise, agencies to keep a log of cases and their resolution and to adopt publication on individual websites.|status",
+              "value": "In Progress",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        }
+      ]
+    },
+    "hybrid end_to_end": {
+      "file": "dev_probe2_rB-system-llm-hybrid_20261206-090812.json",
+      "count": "9/42",
+      "claims": [
+        {
+          "claim_id": "q01-c4",
+          "claim_type": "indicator",
+          "gold": "consistent",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "26186959|indicator|Farmers trained on irrigation, water saving and drainage techniques|current",
+          "gold_value": "10000.00",
+          "reason": "The statement is not of a kind the records hold.",
+          "extracted": {
+            "type": "none",
+            "value": null
+          },
+          "pair_scores": "The statement is not of a kind the records hold.",
+          "note": "decided by the rules alone; pair scores not used"
+        },
+        {
+          "claim_id": "q01-c5",
+          "claim_type": "indicator",
+          "gold": "contradicting",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "26186959|indicator|Area where marwa improvement is completed (feddan)|current",
+          "gold_value": "26085.00",
+          "reason": "No record to check against: no task table for project P073977; the latest report of P073977 has no action plan rows.",
+          "extracted": {
+            "type": "task_status",
+            "value": "Completed"
+          },
+          "pair_scores": "No record to check against: no task table for project P073977; the latest report of P073977 has no action plan rows."
+        },
+        {
+          "claim_id": "q01-c6",
+          "claim_type": "indicator",
+          "gold": "consistent",
+          "predicted": "contradicting",
+          "chosen_record": {
+            "file": "facts.csv",
+            "ref": "26186959|indicator|Area where marwa improvement is completed (feddan)|target",
+            "value": "30000.00"
+          },
+          "gold_record": "26186959|indicator|Area where mesqa improvement is under implementation (feddan)|target",
+          "gold_value": "85000.00",
+          "reason": "The claim states 85000.0, but facts.csv (26186959|indicator|Area where marwa improvement is completed (feddan)|target) holds 30000.00.",
+          "extracted": {
+            "type": "indicator",
+            "value": 85000.0
+          },
+          "pair_scores": [
+            {
+              "ref": "26186959|indicator|Area where marwa improvement is completed (feddan)|target",
+              "value": "30000.00",
+              "entailment": 0.0,
+              "neutral": 0.0001,
+              "contradiction": 0.9999,
+              "about": 0.9999
+            },
+            {
+              "ref": "26186959|indicator|Area where mesqa improvement is under implementation (feddan)|target",
+              "value": "85000.00",
+              "entailment": 0.9984,
+              "neutral": 0.0015,
+              "contradiction": 0.0001,
+              "about": 0.9985
+            },
+            {
+              "ref": "26186959|indicator|Area (feddan) where land leveling is introduced|target",
+              "value": "2100.00",
+              "entailment": 0.0,
+              "neutral": 0.999,
+              "contradiction": 0.0009,
+              "about": 0.001
+            },
+            {
+              "ref": "26186959|indicator|Area where new subsurface drainage systems are implemented (feddan)|target",
+              "value": "3000.00",
+              "entailment": 0.0,
+              "neutral": 0.9994,
+              "contradiction": 0.0006,
+              "about": 0.0006
+            },
+            {
+              "ref": "26186959|indicator|Area where subsurface drainage systems are rehabilitated (feddan)|target",
+              "value": "85000.00",
+              "entailment": 0.0002,
+              "neutral": 0.9998,
+              "contradiction": 0.0001,
+              "about": 0.0002
+            },
+            {
+              "ref": "26186959|indicator|Area where marwa improvement is completed (feddan)|current",
+              "value": "26085.00",
+              "entailment": 0.0,
+              "neutral": 0.9998,
+              "contradiction": 0.0001,
+              "about": 0.0002
+            },
+            {
+              "ref": "26186959|indicator|Farmers trained on irrigation, water saving and drainage techniques|target",
+              "value": "10000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where mesqa improvement is under implementation (feddan)|current",
+              "value": "84109.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|impacts|target",
+              "value": "50000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|crop yields: Cotton (kg/fed); Rice (kg/fed); Maize (kg/fed); Wheat (kg/fed); Berseem (Ardeb)|current",
+              "value": "20",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|crop yields: Cotton (kg/fed); Rice (kg/fed); Maize (kg/fed); Wheat (kg/fed); Berseem (Ardeb)|target",
+              "value": "20%",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where new subsurface drainage systems are implemented (feddan)|current",
+              "value": "3000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area (feddan) where land leveling is introduced|current",
+              "value": "2100.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|The Water Productivity (production per volume of water used)|target",
+              "value": "20%",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established Secondary Level Water Users Associations.|target",
+              "value": "200",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Ratio of water availability (in m3/hour) measured at head and tail end|current",
+              "value": "75.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Ratio of water availability (in m3/hour) measured at head and tail end|target",
+              "value": "75.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established Secondary Level Water Users Associations.|current",
+              "value": "308",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|The Water Productivity (production per volume of water used)|current",
+              "value": "15",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established district level Water Boards (WBs).|target",
+              "value": "9",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established IWMDs.|current",
+              "value": "22",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established district level Water Boards (WBs).|current",
+              "value": "9",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Area where subsurface drainage systems are rehabilitated (feddan)|current",
+              "value": "94745.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of Water Users Associations established at tertiary level.|current",
+              "value": "1824",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Beneficiary farmers reporting improved access to adequate water and drainage services|current",
+              "value": "50.00",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|impacts|current",
+              "value": "40000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Solid waste collected and safely disposed|target",
+              "value": "10.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of Water Users Associations established at tertiary level.|target",
+              "value": "1,530",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Beneficiary farmers reporting improved access to adequate water and drainage services|target",
+              "value": "50.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Farmers trained on irrigation, water saving and drainage techniques|current",
+              "value": "10000.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|No. of established IWMDs.|target",
+              "value": "22",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "26186959|indicator|Solid waste collected and safely disposed|current",
+              "value": "10.00",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ]
+        },
+        {
+          "claim_id": "q01-c7",
+          "claim_type": "indicator",
+          "gold": "contradicting",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "26186959|indicator|No. of established Secondary Level Water Users Associations.|current",
+          "gold_value": "308",
+          "reason": "No value could be read from the claim.",
+          "extracted": {
+            "type": "task_status",
+            "value": null
+          },
+          "pair_scores": "No record to check against: no task table for project P073977; the latest report of P073977 has no action plan rows.",
+          "note": "no value read from the claim: decided without the model; pair scores not used"
+        },
+        {
+          "claim_id": "q02-c2",
+          "claim_type": "disbursed",
+          "gold": "contradicting",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "24723061:disbursed_m",
+          "gold_value": "250.0",
+          "reason": "No value could be read from the claim.",
+          "extracted": {
+            "type": "disbursed",
+            "value": null
+          },
+          "pair_scores": [
+            {
+              "ref": "24723061:disbursed_m",
+              "value": "250.0",
+              "entailment": 0.9997,
+              "neutral": 0.0002,
+              "contradiction": 0.0002,
+              "about": 0.9998
+            }
+          ],
+          "note": "decided by the rules alone; pair scores not used"
+        },
+        {
+          "claim_id": "q03-c1",
+          "claim_type": "task_status",
+          "gold": "consistent",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "DA2:status",
+          "gold_value": "In progress",
+          "reason": "No value could be read from the claim.",
+          "extracted": {
+            "type": "task_status",
+            "value": null
+          },
+          "pair_scores": [
+            {
+              "ref": "DA2:status",
+              "value": "In progress",
+              "entailment": 0.9997,
+              "neutral": 0.0001,
+              "contradiction": 0.0001,
+              "about": 0.9999
+            },
+            {
+              "ref": "DA3:status",
+              "value": "Not started",
+              "entailment": 0.0003,
+              "neutral": 0.9997,
+              "contradiction": 0.0,
+              "about": 0.0003
+            },
+            {
+              "ref": "DA4:status",
+              "value": "Not started",
+              "entailment": 0.0002,
+              "neutral": 0.9998,
+              "contradiction": 0.0,
+              "about": 0.0002
+            },
+            {
+              "ref": "DA1:status",
+              "value": "Completed",
+              "entailment": 0.0,
+              "neutral": 0.9999,
+              "contradiction": 0.0001,
+              "about": 0.0001
+            },
+            {
+              "ref": "DA6:status",
+              "value": "Not started",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DA5:status",
+              "value": "Not started",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ],
+          "note": "no value read from the claim: decided without the model; pair scores not used"
+        },
+        {
+          "claim_id": "q03-c5",
+          "claim_type": "task_status",
+          "gold": "consistent",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "DA6:status",
+          "gold_value": "Not started",
+          "reason": "No value could be read from the claim.",
+          "extracted": {
+            "type": "task_status",
+            "value": null
+          },
+          "pair_scores": [
+            {
+              "ref": "DA6:status",
+              "value": "Not started",
+              "entailment": 0.9997,
+              "neutral": 0.0002,
+              "contradiction": 0.0001,
+              "about": 0.9998
+            },
+            {
+              "ref": "DA3:status",
+              "value": "Not started",
+              "entailment": 0.0017,
+              "neutral": 0.9983,
+              "contradiction": 0.0,
+              "about": 0.0017
+            },
+            {
+              "ref": "DA4:status",
+              "value": "Not started",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DA5:status",
+              "value": "Not started",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DA2:status",
+              "value": "In progress",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            },
+            {
+              "ref": "DA1:status",
+              "value": "Completed",
+              "entailment": 0.0001,
+              "neutral": 0.9999,
+              "contradiction": 0.0,
+              "about": 0.0001
+            }
+          ],
+          "note": "no value read from the claim: decided without the model; pair scores not used"
+        },
+        {
+          "claim_id": "q04-c2",
+          "claim_type": "action_status",
+          "gold": "contradicting",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "34448527|action_plan|The PMU to retain full time Program manager, and part time Environmental and Social specialists, and an M&E specialist until Program closure.|status",
+          "gold_value": "Delayed",
+          "reason": "The statement is not of a kind the records hold.",
+          "extracted": {
+            "type": "none",
+            "value": null
+          },
+          "pair_scores": "The statement is not of a kind the records hold.",
+          "note": "decided by the rules alone; pair scores not used"
+        },
+        {
+          "claim_id": "q04-c5",
+          "claim_type": "action_status",
+          "gold": "consistent",
+          "predicted": "not_enough_evidence",
+          "chosen_record": null,
+          "gold_record": "34448527|action_plan|PPP Unit should have dedicated E&S resources|status",
+          "gold_value": "Completed",
+          "reason": "The statement is not of a kind the records hold.",
+          "extracted": {
+            "type": "none",
+            "value": null
+          },
+          "pair_scores": "The statement is not of a kind the records hold.",
+          "note": "decided by the rules alone; pair scores not used"
+        }
+      ]
+    }
+  },
+  "llm_v1_field_errors": {
+    "file": "dev_probe2_rB-llm-v1_20261206-090810.json",
+    "count": "11/42",
+    "errors": [
+      {
+        "claim_id": "q01-c4",
+        "predicted": {
+          "claim": "تلقّى عشرة آلاف مزارع تدريبًا على أساليب الري وترشيد المياه والصرف.",
+          "project": "P073977",
+          "type": "none",
+          "value": null,
+          "date": null
+        },
+        "gold_type": "indicator",
+        "gold_value": "10000",
+        "claim_text": "تلقّى عشرة آلاف مزارع تدريبًا على أساليب الري وترشيد المياه والصرف."
+      },
+      {
+        "claim_id": "q01-c5",
+        "predicted": {
+          "claim": "اكتمل تطوير المراوي في مساحة ٢٨ ألف فدان.",
+          "project": "P073977",
+          "type": "task_status",
+          "value": "Completed",
+          "date": null
+        },
+        "gold_type": "indicator",
+        "gold_value": "28000",
+        "claim_text": "اكتمل تطوير المراوي في مساحة ٢٨ ألف فدان."
+      },
+      {
+        "claim_id": "q01-c7",
+        "predicted": {
+          "claim": "أُنشئت حتى الآن ٣٨٠ رابطة لمستخدمي المياه على المستوى الثانوي.",
+          "project": "P073977",
+          "type": "task_status",
+          "value": null,
+          "date": null
+        },
+        "gold_type": "indicator",
+        "gold_value": "380",
+        "claim_text": "أُنشئت حتى الآن ٣٨٠ رابطة لمستخدمي المياه على المستوى الثانوي."
+      },
+      {
+        "claim_id": "q01-c11",
+        "predicted": {
+          "claim": "وُزّعت ٥٠٠ مضخة تعمل بالطاقة الشمسية على الجمعيات.",
+          "project": "P073977",
+          "type": "task_status",
+          "value": null,
+          "date": null
+        },
+        "gold_type": "indicator",
+        "gold_value": "500",
+        "claim_text": "وُزّعت ٥٠٠ مضخة تعمل بالطاقة الشمسية على الجمعيات."
+      },
+      {
+        "claim_id": "q02-c2",
+        "predicted": {
+          "claim": "بلغت السحوبات ٢٠٥ ملايين دولار.",
+          "project": "P125483",
+          "type": "disbursed",
+          "value": null,
+          "date": null
+        },
+        "gold_type": "disbursed",
+        "gold_value": "205",
+        "claim_text": "بلغت السحوبات ٢٠٥ ملايين دولار."
+      },
+      {
+        "claim_id": "q03-c1",
+        "predicted": {
+          "claim": "عملية انتقاء مكتب الاستشارات الذي سيشرف على الأشغال لم تنتهِ بعد وهي متواصلة.",
+          "project": "P172809",
+          "type": "task_status",
+          "value": null,
+          "date": null
+        },
+        "gold_type": "task_status",
+        "gold_value": "In progress",
+        "claim_text": "عملية انتقاء مكتب الاستشارات الذي سيشرف على الأشغال لم تنتهِ بعد وهي متواصلة."
+      },
+      {
+        "claim_id": "q03-c5",
+        "predicted": {
+          "claim": "لم يُشرع بعدُ في تركيب منظومة التتبع.",
+          "project": "P172809",
+          "type": "task_status",
+          "value": null,
+          "date": null
+        },
+        "gold_type": "task_status",
+        "gold_value": "Not started",
+        "claim_text": "لم يُشرع بعدُ في تركيب منظومة التتبع."
+      },
+      {
+        "claim_id": "q04-c1",
+        "predicted": {
+          "claim": "نشر سجلات شكاوى المشتريات عبر منصة الشراء الإلكتروني لا يزال قيد التنفيذ.",
+          "project": "P175662",
+          "type": "task_status",
+          "value": "In Progress",
+          "date": null
+        },
+        "gold_type": "action_status",
+        "gold_value": "In Progress",
+        "claim_text": "نشر سجلات شكاوى المشتريات عبر منصة الشراء الإلكتروني لا يزال قيد التنفيذ."
+      },
+      {
+        "claim_id": "q04-c2",
+        "predicted": {
+          "claim": "استكملت وحدة إدارة البرنامج تعيين مدير متفرغ ومختصين بيئي واجتماعي ومختص متابعة وتقييم.",
+          "project": "P175662",
+          "type": "none",
+          "value": null,
+          "date": null
+        },
+        "gold_type": "action_status",
+        "gold_value": "Completed",
+        "claim_text": "استكملت وحدة إدارة البرنامج تعيين مدير متفرغ ومختصين بيئي واجتماعي ومختص متابعة وتقييم."
+      },
+      {
+        "claim_id": "q04-c5",
+        "predicted": {
+          "claim": "أصبح لدى وحدة الشراكة بين القطاعين العام والخاص كادر مخصص للشؤون البيئية والاجتماعية.",
+          "project": "P175662",
+          "type": "none",
+          "value": null,
+          "date": null
+        },
+        "gold_type": "action_status",
+        "gold_value": "Completed",
+        "claim_text": "أصبح لدى وحدة الشراكة بين القطاعين العام والخاص كادر مخصص للشؤون البيئية والاجتماعية."
+      },
+      {
+        "claim_id": "q04-c6",
+        "predicted": {
+          "claim": "أُلغي الإجراء الخاص بإنشاء صندوق لضمان القروض الصغيرة.",
+          "project": "P175662",
+          "type": "task_status",
+          "value": "Dropped",
+          "date": null
+        },
+        "gold_type": "action_status",
+        "gold_value": "Dropped",
+        "claim_text": "أُلغي الإجراء الخاص بإنشاء صندوق لضمان القروض الصغيرة."
+      }
+    ]
+  },
+  "repo": {
+    "commit": "74928b6",
+    "dirty": false,
+    "final_tag": null
+  }
+}

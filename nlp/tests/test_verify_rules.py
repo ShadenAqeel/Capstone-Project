@@ -154,3 +154,21 @@ def test_without_quotes_the_item_name_must_appear_whole():
 def test_a_count_with_a_scale_word_is_compared_at_its_written_precision(sentence, value, record, agrees):
     from nlp.verify.rules import number_agrees
     assert number_agrees({"claim": sentence, "type": "indicator", "value": value}, record) is agrees
+
+
+# ---------------------------------------------------------------- part 1a: plural scale words, and counts in words
+
+@pytest.mark.parametrize("sentence, value, record, agrees", [
+    ("بلغ عدد الأسر المستفيدة ٣ آلاف أسرة.", 3_000.0, "3,240.00", True),          # plural after digits: thousands
+    ("بلغ عدد الأسر المستفيدة ٣ آلاف أسرة.", 3_000.0, "3,600.00", False),
+    ("وصل عدد المستفيدين إلى عشرين ألفًا.", 20_000.0, "20,310.00", True),         # words ending in a scale word
+    ("وصل عدد المستفيدين إلى عشرين ألفًا.", 20_000.0, "21,000.00", False),
+    ("بلغ العدد ثلاثة آلاف وخمسمائة.", 3_500.0, "3,540.00", False),                # ends in hundreds: to the unit
+])
+def test_plural_and_word_counts_are_compared_at_their_written_precision(sentence, value, record, agrees):
+    from nlp.verify.rules import number_agrees
+    assert number_agrees({"claim": sentence, "type": "indicator", "value": value}, record) is agrees
+
+
+def test_an_amount_with_a_plural_scale_word():
+    assert check("بلغ الصرف ١٧ مليونًا دولار.", "disbursed", 17.0)["label"] == "consistent"   # 17 against 17.35

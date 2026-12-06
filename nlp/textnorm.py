@@ -200,9 +200,11 @@ def _number(text: str) -> float:
 _CURRENCY_BEFORE = r"(?:\bUS\s?\$|\b(?:USD|EUR|SAR|JOD|EGP|MAD)(?![A-Za-z])|\$|€)"
 _CURRENCY_AFTER = (r"(?:US\s+dollars?|dollars?|USD|EUR|euros?|"
                    r"دولار(?:ا|ات)?(?:\s+امريكي)?|يورو|دينار|ريال(?:ا)?|جنيه|درهم)")
-_SCALES = {"million": 1.0, "mn": 1.0, "m": 1.0, "مليون": 1.0,
-           "billion": 1000.0, "bn": 1000.0, "مليار": 1000.0,
-           "thousand": 0.001, "الف": 0.001}
+# After digits, a scale word may be plural ("3 ملايين") or accusative ("12 مليونًا", "15 ألفًا", after 11-99), as
+# with counts; the dual alone ("مليونا دولار") is read only as number words, where it already means 2.
+_SCALES = {"million": 1.0, "mn": 1.0, "m": 1.0, "مليون": 1.0, "ملايين": 1.0, "مليونا": 1.0,
+           "billion": 1000.0, "bn": 1000.0, "مليار": 1000.0, "مليارات": 1000.0, "مليارا": 1000.0,
+           "thousand": 0.001, "الف": 0.001, "الاف": 0.001, "الفا": 0.001}
 _SCALE = "|".join(sorted(map(re.escape, _SCALES), key=len, reverse=True))
 _AMOUNT = re.compile(
     rf"(?P<before>{_CURRENCY_BEFORE})?\s*{_NOT_IN_NUMBER_BEFORE}(?P<number>{_NUMBER}){_NOT_IN_NUMBER_AFTER}"
@@ -261,10 +263,21 @@ def parse_count(text: str) -> float | None:
 
 
 def counts_written(text: str) -> list[tuple[str, float]]:
-    """Every number in digits followed by a count scale word, as written, with its scale: "٢٫٥ مليون" gives
-    [("2.5", 1000000.0)]. The verifier uses it for the precision of a count ("12 الف" is written to the thousand)."""
+    """Every number followed by a count scale word, as written, with its scale: "٢٫٥ مليون" gives
+    [("2.5", 1000000.0)]. The verifier uses it for the precision of a count ("12 الف" is written to the thousand).
+    Numbers in words count too when their last word is a scale word: "عشرون ألفًا" gives [("20", 1000.0)],
+    "ثلاثة ملايين" [("3", 1000000.0)]; "ثلاثة آلاف وخمسمائة" ends in hundreds, so it is written to the unit."""
     digits = _ARABIC_COMMA_IN_NUMBER.sub(",", normalize_arabic(text).translate(_ARABIC_SEPARATORS))
-    return [(m["number"].replace(",", ""), _COUNT_SCALES[m["scale"].lower()]) for m in _COUNT.finditer(digits) if m["scale"]]
+    out = [(m["number"].replace(",", ""), _COUNT_SCALES[m["scale"].lower()]) for m in _COUNT.finditer(digits) if m["scale"]]
+    for m in _WORDS_NUMBER.finditer(normalize_arabic(text)):
+        tokens = _TOKEN.findall(m["int"])
+        last = tokens[-1].removeprefix("و") if tokens[-1] not in _NUMBER_WORDS else tokens[-1]
+        if m["dec"] or len(tokens) < 2 or last not in _SCALE_OF or _TIMES_OF[last] not in (0, 1):
+            continue                    # "سبعه فاصله اثنان مليون" is read by the decimal rule; a dual alone is a number
+        value = _words_value(m["int"])
+        if value is not None and value % _SCALE_OF[last] == 0:
+            out.append((str(value // _SCALE_OF[last]), float(_SCALE_OF[last])))
+    return out
 
 
 # ---------------------------------------------------------------- percentages

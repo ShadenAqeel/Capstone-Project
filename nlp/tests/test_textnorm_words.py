@@ -4,7 +4,15 @@ from datetime import date
 
 import pytest
 
-from nlp.textnorm import numbers_written, parse_amount, parse_count, parse_date, parse_percent, with_number_words
+from nlp.textnorm import (
+    counts_written,
+    numbers_written,
+    parse_amount,
+    parse_count,
+    parse_date,
+    parse_percent,
+    with_number_words,
+)
 
 
 def number(text: str) -> float | None:
@@ -177,3 +185,24 @@ def test_billions_in_words():
 ])
 def test_counts_are_full_numbers(text, value):
     assert parse_count(text) == value
+
+
+# ---------------------------------------------------------------- part 1a: plural and accusative scale words
+
+@pytest.mark.parametrize("text, value", [
+    ("صُرف ٣ ملايين دولار", 3.0), ("4.5 ملايين يورو", 4.5), ("2 مليارات دولار", 2000.0),
+    ("١٢ مليونًا من الدولار", None),                     # no currency word right after: no amount, as before
+    ("١٢ مليونًا دولار", 12.0), ("١٥ ألفًا دولار", 0.015), ("٦ آلاف دينار", 0.006), ("14 مليارًا دولار", 14000.0),
+    ("مليونا دولار", None),                              # a dual alone stays unread after no number (round 1 rule)
+])
+def test_amounts_with_plural_or_accusative_scale_words_after_digits(text, value):
+    assert parse_amount(text) == value
+
+
+@pytest.mark.parametrize("text, written", [
+    ("عشرون ألفًا", [("20", 1000.0)]), ("ثلاثة ملايين", [("3", 1_000_000.0)]), ("اثنا عشر مليونًا", [("12", 1_000_000.0)]),
+    ("خمسة مليارات", [("5", 1_000_000_000.0)]), ("ثلاثة آلاف وخمسمائة", []), ("مليونان", []), ("ألف", []),
+    ("٧ آلاف", [("7", 1000.0)]),
+])
+def test_counts_in_words_keep_the_precision_of_their_scale_word(text, written):
+    assert counts_written(text) == written

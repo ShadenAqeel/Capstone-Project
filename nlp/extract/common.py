@@ -101,9 +101,9 @@ def parse_value(claim_type: str, words: str | None, sentence: str):
     if kind == "date":
         found = parse_date(text, day_first=day_first)
         return found.isoformat() if found else None
-    if claim_type == "rating":       # a risk rating has its own scale (Low ... High), read only when risk is named
-        risk = find_term("risk_rating", text) if names_risk(sentence) else None
-        return risk or find_term("rating", text)
+    if claim_type == "rating":       # the satisfaction scale first; the risk scale (Low ... High) only when that
+        found = find_term("rating", text)   # gives nothing and the sentence names risk
+        return found if found is not None or not names_risk(sentence) else find_term("risk_rating", text)
     if claim_type in ("action_status", "task_status"):
         return find_term("status", text)
     if claim_type == "action_owner":

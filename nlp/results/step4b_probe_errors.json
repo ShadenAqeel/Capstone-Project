@@ -1474,7 +1474,8 @@
               "contradiction": 0.0,
               "about": 0.0001
             }
-          ]
+          ],
+          "note": "no value read from the claim: decided without the model; pair scores not used"
         },
         {
           "claim_id": "p01-c10",
@@ -1646,7 +1647,8 @@
               "contradiction": 0.0,
               "about": 0.0001
             }
-          ]
+          ],
+          "note": "no value read from the claim: decided without the model; pair scores not used"
         },
         {
           "claim_id": "p03-c1",
@@ -1926,5 +1928,6 @@
         "claim_text": "أُنجز التقييم البيئي والاجتماعي الاستراتيجي للاستراتيجية الوطنية للسياحة."
       }
     ]
-  }
+  },
+  "provenance": "Written by nlp/scripts/step4b_probe.py on 2026-12-06 with the method code of commit 2088a98 (the script itself was uncommitted then and committed in 7345836; every verdict was decided again from the pair scores and matched its result file). The notes on value-less hybrid end-to-end claims were added after the step 4b review (2 claims); nothing else was changed."
 }

@@ -11,7 +11,7 @@ rating:
   Highly Unsatisfactory: ["غير مرض للغايه", "غير مرض جدا", "غير مرض اطلاقا", "highly unsatisfactory"]
 
 # The overall risk rating has its own scale. Its words are common adjectives, so they are read only in a sentence
-# that speaks of risk (risk_words); the satisfaction scale above is tried after them. Masculine and feminine,
+# that speaks of risk (risk_words), and only when the satisfaction scale above finds nothing. Masculine and feminine,
 # with the accusative masculine ("يبقى مرتفعًا"); tashkeel is removed before matching.
 risk_rating:
   Low: ["منخفض", "منخفضا", "منخفضه", "متدن", "متدني", "متدنيا", "متدنيه", "low"]

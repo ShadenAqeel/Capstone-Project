@@ -152,14 +152,14 @@ def test_amounts_stay_in_millions():
 
 
 @pytest.mark.parametrize("sentence, expected", [
-    ("صُنّفت مخاطر البرنامج عند مستوى منخفض.", "Low"),
+    ("قدّر فريق المتابعة أن مستوى الخطر منخفض.", "Low"),
     ("تبقى درجة الخطورة متدنية.", "Low"),
-    ("تُعدّ المخاطر العامة متوسطة.", "Moderate"),
+    ("يرى التقرير أن مخاطر التمويل متوسطة.", "Moderate"),
     ("قُدّر الخطر الإجمالي بأنه معتدل.", "Moderate"),
-    ("المخاطر المرتبطة بالمشروع كبيرة.", "Substantial"),
+    ("يُعدّ خطر التأخير كبيرًا.", "Substantial"),
     ("يبقى تقييم المخاطر جوهريًا.", "Substantial"),
-    ("صُنّفت المخاطر الإجمالية بأنها عالية.", "High"),
-    ("خطر التنفيذ مرتفع.", "High"),
+    ("مستوى المخاطر لهذا العام مرتفع.", "High"),
+    ("خطر التنفيذ عالٍ.", "High"),
     ("Overall risk is rated Substantial.", "Substantial"),
 ])
 def test_a_risk_rating_in_both_genders_gets_its_record_value(sentence, expected):
@@ -169,3 +169,8 @@ def test_a_risk_rating_in_both_genders_gets_its_record_value(sentence, expected)
 def test_risk_words_are_read_only_when_the_sentence_speaks_of_risk():
     assert C.parse_value("rating", None, "تحسّن تقييم التنفيذ بشكل كبير.") is None
     assert C.parse_value("rating", None, "تقييم التنفيذ مرضٍ رغم ضغط كبير.") == "Satisfactory"
+
+
+def test_the_satisfaction_scale_wins_over_the_risk_scale():
+    assert C.parse_value("rating", None, "التنفيذ مرضٍ رغم المخاطر الكبيرة.") == "Satisfactory"
+    assert C.parse_value("rating", None, "التقدم مرضٍ بدرجة متوسطة مع وجود مخاطر.") == "Moderately Satisfactory"

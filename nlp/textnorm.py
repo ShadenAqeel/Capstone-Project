@@ -260,6 +260,13 @@ def parse_count(text: str) -> float | None:
     return round(_number(m["number"]) * _COUNT_SCALES.get((m["scale"] or "").lower(), 1.0), 6)
 
 
+def counts_written(text: str) -> list[tuple[str, float]]:
+    """Every number in digits followed by a count scale word, as written, with its scale: "٢٫٥ مليون" gives
+    [("2.5", 1000000.0)]. The verifier uses it for the precision of a count ("12 الف" is written to the thousand)."""
+    digits = _ARABIC_COMMA_IN_NUMBER.sub(",", normalize_arabic(text).translate(_ARABIC_SEPARATORS))
+    return [(m["number"].replace(",", ""), _COUNT_SCALES[m["scale"].lower()]) for m in _COUNT.finditer(digits) if m["scale"]]
+
+
 # ---------------------------------------------------------------- percentages
 
 _PERCENT_WORD = r"(?:%|percent\b|per\s*cent\b|في\s*الم(?:اي|ي)ه|بالم(?:اي|ي)ه)"

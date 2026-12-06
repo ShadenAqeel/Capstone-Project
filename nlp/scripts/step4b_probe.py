@@ -12,11 +12,13 @@ nlp/results/step4b_probe_errors.json:
   the rules alone; their pair scores are listed but were not used.
 - the extraction field errors of llm-v1 (type or value differs from the label).
 End to end, the claims are llm-v1's, re-extracted from its cache through evalkit's own matching.
+Each output file carries the repository state it was written from. The verdicts are decided again with the code
+checked out, so the script reproduces the s4b files only at their commit (2088a98 code); later code stops it.
 """
 import json
 
 from nlp.data import REPO_ROOT
-from nlp.evalkit.run import load_set, run_extraction
+from nlp.evalkit.run import load_set, repo_state, run_extraction
 from nlp.extract import llm_v1
 from nlp.schema import normalize_value
 from nlp.verify import hybrid, nli
@@ -110,6 +112,8 @@ def errors() -> dict:
                 else:
                     if claim["type"] in hybrid.SINGLE_RECORD or claim["type"] == "none" or not claim.get("project"):
                         item["note"] = "decided by the rules alone; pair scores not used"
+                    elif claim.get("value") is None:
+                        item["note"] = "no value read from the claim: decided without the model; pair scores not used"
                     again = hybrid.verify(claim, tables)["label"]
                 if again != d["predicted"]:
                     raise SystemExit(f"{name} {mode} {d['claim_id']}: decided again as {again}, file says {d['predicted']}")
@@ -126,6 +130,7 @@ def errors() -> dict:
 
 def main() -> None:
     for name, payload in (("step4b_comparison.json", comparison()), ("step4b_probe_errors.json", errors())):
+        payload["repo"] = repo_state()
         (RESULTS / name).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"saved: {RESULTS / name}")
 

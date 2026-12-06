@@ -1,0 +1,280 @@
+{
+  "label": "rC-llm-v1",
+  "set": "dev_hard",
+  "time_utc": "2026-12-06T09:54:58+00:00",
+  "repo": {
+    "commit": "126471e",
+    "dirty": false,
+    "final_tag": null
+  },
+  "n_claims": 108,
+  "extractor": "nlp.extract.llm_v1:extract",
+  "verifier": "nlp.api:verify",
+  "mode": "gold",
+  "extraction": {
+    "n_gold": 108,
+    "n_predicted": 108,
+    "matched": 108,
+    "spurious": 0,
+    "missed": 0,
+    "detection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "field_accuracy": {
+      "type": 0.9907,
+      "value": 0.9167,
+      "project": 1.0
+    },
+    "field_end_to_end": {
+      "type": 0.9907,
+      "value": 0.9167,
+      "project": 1.0
+    },
+    "all_fields_correct": {
+      "matched": 0.9167,
+      "end_to_end": 0.9167
+    },
+    "reports": 20,
+    "predicted_not_in_text": 0
+  },
+  "extraction_details": [
+    {
+      "report_file": "reports/d01.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d02.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "d02-x1",
+          "predicted": {
+            "claim": "ما زال الإجراء المتعلق بنشر ملخصات ربع سنوية لتدقيق المشتريات جاريًا.",
+            "project": "P130903",
+            "type": "action_status",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_status",
+          "gold_value": "In Progress"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d03.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d04.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d05.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d06.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d07.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "d07-c3",
+          "predicted": {
+            "claim": "في ما يخص التقدم نحو بلوغ الهدف الإنمائي، فقد جاء تقييم المشروع مرضياً.",
+            "project": "P118090",
+            "type": "rating",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "rating",
+          "gold_value": "Satisfactory"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d08.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "d08-c1",
+          "predicted": {
+            "claim": "تم الانتهاء بالكامل من إعداد منظومة الرصد والمتابعة وتثبيتها.",
+            "project": "P172809",
+            "type": "task_status",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Completed"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d09.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d10.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "d10-c5",
+          "predicted": {
+            "claim": "ذكر فريق المشروع أن تدريب العاملين على التنفيذ لم ينطلق حتى الآن.",
+            "project": "P177932",
+            "type": "task_status",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "Not started"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d11.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "d11-x1",
+          "predicted": {
+            "claim": "ما زالت مهمة تعيين مسؤول المراقبة والتقويم جارية.",
+            "project": "P116557",
+            "type": "action_status",
+            "value": "In Progress",
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "In Progress"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d12.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d13.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d14.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "d14-c2",
+          "predicted": {
+            "claim": "لا يزال العمل قائماً على منح عقد الأشغال الأساسي.",
+            "project": "P179665",
+            "type": "task_status",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "task_status",
+          "gold_value": "In progress"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d15.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "d15-x1",
+          "predicted": {
+            "claim": "تم إنجاز الإجراء الخاص بإنشاء خط هاتفي ساخن لتلقي شكاوى المقاولين.",
+            "project": "P175662",
+            "type": "action_status",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_status",
+          "gold_value": "Completed"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d16.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d17.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d18.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    },
+    {
+      "report_file": "reports/d19.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": [
+        {
+          "claim_id": "d19-c1",
+          "predicted": {
+            "claim": "إن تنفيذ الإجراء الخاص بتخصيص موارد مكرسة للجوانب البيئية والاجتماعية في وحدة الشراكة بين القطاعين العام والخاص ما زال جارياً.",
+            "project": "P175662",
+            "type": "action_status",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_status",
+          "gold_value": "In Progress"
+        },
+        {
+          "claim_id": "d19-c4",
+          "predicted": {
+            "claim": "تم إنجاز الإجراء الخاص بإصدار قرار من مجلس الوزراء يحدد أولويات إصلاح الترخيص الجديدة والتراخيص القطاعية المراد إلغاؤها أو تبسيطها للفترة ٢٠٢٤-٢٨ بالكامل.",
+            "project": "P175662",
+            "type": "action_status",
+            "value": null,
+            "date": null
+          },
+          "gold_type": "action_status",
+          "gold_value": "Completed"
+        }
+      ]
+    },
+    {
+      "report_file": "reports/d20.txt",
+      "missed": [],
+      "spurious": [],
+      "field_errors": []
+    }
+  ]
+}

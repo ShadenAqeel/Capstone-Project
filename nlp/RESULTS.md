@@ -120,7 +120,7 @@ Added after the freeze, at Member 4's request: the pipeline the site uses withou
 
 The outputs file of the delivered system over the same reports (`nlp/outputs/final_outputs.json`, llm-v1 + hybrid)
 counts 18 consistent, 21 contradicting and 11 not_enough_evidence, the same distribution as the predicted column sums
-of the end-to-end confusion above.
+of the llm-v1 + hybrid row of the end-to-end confusion above.
 
 ### What the test shows
 
@@ -165,7 +165,7 @@ of the end-to-end confusion above.
   and 20/29 (0.6897) against 29/32 (0.9062), 40/42 (0.9524) and 27/29 (0.931) for llm-v1 + hybrid (dev_probe,
   dev_probe2, dev_probe3); recall of contradicting there is 7/12, 12/15 and 4/9 against 10/12, 15/15 and 8/9. On
   dev_hard part B, rewritten by Claude Sonnet rather than by hand, it is 45/53 (0.8491) against 52/53 (0.9811)
-  (`pipeline_compare.json`). The gap is largest on unseen dev_probe3, the fairest of the probes; on dev_probe and
+  (`pipeline_compare.json`). dev_probe3 is the probe that was unseen, the fairest of the three; on dev_probe and
   dev_probe2 the shared verifier was changed after reading their errors, which helps both pipelines. The test's
   generated wording recurs across reports (see below), which suits regex patterns; the probes' free wording does
   not. Without an API key the site therefore matches the delivered system on test-like reports and loses several

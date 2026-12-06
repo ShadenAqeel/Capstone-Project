@@ -143,3 +143,37 @@ def test_a_missing_pairs_file_is_an_error(tmp_path, monkeypatch):
     monkeypatch.setattr(nli, "PAIRS_FILE", tmp_path / "absent.jsonl")
     with pytest.raises(SystemExit, match="cannot be checked"):
         nli.check_finetuned(tmp_path)
+
+
+# ---------------------------------------------------------------- step 4b round 2: status records in both tables
+
+def test_a_status_claim_is_paired_with_tasks_and_action_items():
+    scorer = FakeScorer(lambda p, h: [0.0, 1.0, 0.0])
+    ranked, _ = hybrid.status_scored(claim("x", "task_status", "Completed"), TABLES, scorer)
+    refs = {c.evidence["ref"] for c, _ in ranked}
+    assert refs == {"T1:status", "T2:status", "D2|action_plan|Publish procurement plans online|status",
+                    "D2|action_plan|Hire environmental specialist|status"}
+    assert scorer.asked == 4
+
+
+@pytest.mark.parametrize("claim_type", ["task_status", "action_status"])
+def test_the_record_found_decides_whichever_table_it_is_in(monkeypatch, claim_type):
+    def about_the_action(premise, hypothesis):      # the model says the claim is about the action-plan item
+        return [0.6, 0.1, 0.3] if "Publish procurement plans online" in premise else [0.0, 1.0, 0.0]
+    monkeypatch.setattr(nli, "finetuned_scorer", lambda: FakeScorer(about_the_action))
+    verdict = check_verdict(hybrid.verify(claim("x", claim_type, "Completed"), TABLES, tau=0.5))
+    assert verdict["label"] == "contradicting" and verdict["evidence"]["file"] == "facts.csv"   # record: In Progress
+
+    def about_the_task(premise, hypothesis):
+        return [0.6, 0.1, 0.3] if "Train implementing staff" in premise else [0.0, 1.0, 0.0]
+    monkeypatch.setattr(nli, "finetuned_scorer", lambda: FakeScorer(about_the_task))
+    verdict = check_verdict(hybrid.verify(claim("x", claim_type, "Not started"), TABLES, tau=0.5))
+    assert verdict["label"] == "consistent" and verdict["evidence"]["ref"] == "T2:status"
+
+
+def test_a_status_claim_with_no_record_in_either_table():
+    ranked, why = hybrid.status_scored(claim("x", "action_status", "Completed", project="P000002"), TABLES,
+                                       FakeScorer(lambda p, h: [1.0, 0.0, 0.0]))
+    assert ranked == [] and "no task table" in why and "no report" not in why
+    assert check_verdict(hybrid.choose_and_compare(claim("x", "action_status", "Completed"), ranked, why, 0.5))["label"] \
+        == "not_enough_evidence"

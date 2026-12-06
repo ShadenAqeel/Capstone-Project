@@ -23,8 +23,13 @@ from nlp.schema import LABELS, check_claim, check_verdict
 
 
 def is_test_folder(folder: Path) -> bool:
-    test = (data.data_dir() / "arabic_reports").resolve()
-    return folder.resolve() == test or test in folder.resolve().parents
+    """True for the final test folder, a folder inside it, or a folder that contains it (data/, the repository)."""
+    test, folder = (data.data_dir() / "arabic_reports").resolve(), folder.resolve()
+    return folder == test or test in folder.parents or folder in test.parents
+
+
+def folder_is_not_exactly_the_test(folder: Path) -> bool:
+    return folder.resolve() != (data.data_dir() / "arabic_reports").resolve()
 
 
 def report_files(folder: Path) -> list[Path]:
@@ -57,6 +62,8 @@ def main(argv=None) -> dict:
             stream.reconfigure(encoding="utf-8", errors="replace")
     state = repo_state()
     test = is_test_folder(a.folder)
+    if test and folder_is_not_exactly_the_test(a.folder):
+        raise SystemExit("Give data/arabic_reports itself: a folder around it would read other files as reports.")
     if test and (state["dirty"] or not state["final_tag"]):
         raise SystemExit(f"The final test reports are read only from a clean tree on a tag {FINAL_TAG_PREFIX}*.")
     if test and a.out.exists():

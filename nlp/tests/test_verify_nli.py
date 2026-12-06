@@ -225,7 +225,9 @@ def test_a_date_for_a_task_finish_and_an_owner_for_an_action(monkeypatch):
     assert run(monkeypatch, fn, claim("ينتهي إعداد وثائق المناقصة في 15/10/2030.", "none"))["label"] == "contradicting"
     fn = about("is the responsibility of")
     assert run(monkeypatch, fn, claim("تتولى Ministry of Finance نشر الخطط.", "none"))["label"] == "consistent"
-    assert run(monkeypatch, fn, claim("تتولى Ministry of Health نشر الخطط.", "none"))["label"] == "contradicting"
+    # another owner, or an acronym, is no owner the code can read without guessing: never contradicting
+    assert run(monkeypatch, fn, claim("تتولى Ministry of Health نشر الخطط.", "none"))["label"] == "not_enough_evidence"
+    assert run(monkeypatch, fn, claim("تتولى PMU نشر الخطط.", "none"))["label"] == "not_enough_evidence"
 
 
 def test_nothing_read_from_the_sentence_is_not_enough_evidence(monkeypatch):

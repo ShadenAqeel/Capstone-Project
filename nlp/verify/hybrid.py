@@ -16,11 +16,11 @@ Same signature as nlp.api.verify, with the evidence tables as an optional parame
   reaching tau (a none claim has no own kind) is scored against the project's other item tables: indicator rows
   (current and target), tasks (finish, status) and action-plan rows (status, owner). If the best of those reaches tau,
   its kind and field decide what is compared, and the value is read again from the sentence for that kind by the
-  shared extraction parsers (nlp.extract.common.parse_value; an owner is a Latin name outside quotes), never the
-  extractor's value. Nothing read: not_enough_evidence. tau, the model and the comparison rules are unchanged.
+  shared extraction parsers (nlp.extract.common.parse_value), never the extractor's value. An owner record is
+  consistent only when the sentence names that owner; otherwise not_enough_evidence, never contradicting (reading an
+  owner from free text would be a guess). Nothing read: not_enough_evidence. tau, the model and the comparison rules are unchanged.
 """
-from nlp.extract.common import parse_value
-from nlp.extract.regex_v1 import value_words
+from nlp.extract.common import parse_value, search_form
 from nlp.verify import nli, rules
 from nlp.verify.rules import Tables, default_tables
 
@@ -57,9 +57,8 @@ def own_kinds(claim_type: str) -> tuple[str, ...]:
 
 
 def sentence_value(kind: str, sentence: str):
-    """The value a sentence states for a record of this kind, read by the extraction parsers; None when it states none."""
-    if kind == "action_owner":
-        return value_words("action_owner", sentence)
+    """The value a sentence states for a record of this kind (not an owner), read by the extraction parsers; None when
+    it states none."""
     return parse_value(kind, None, sentence)
 
 
@@ -83,6 +82,11 @@ def other_kinds(claim: dict, tables: Tables, scorer, tau: float, own_ranked: lis
     (kind, best), _ = ranked[0]
     ev = best.evidence
     typed = f"The claim was typed {claim['type']}; the closest record, {ev['ref']}, is a {kind} record"
+    if kind == "action_owner":     # an owner cannot be read from free text without guessing (a Latin acronym is no
+        named = search_form(ev["value"]) in search_form(claim["claim"])   # owner): only the record's own name counts
+        if not named:
+            return rules.verdict("not_enough_evidence", f"{typed}, and the sentence does not name its owner.", ev)
+        return rules.verdict("consistent", f"{typed}: the sentence names {ev['value']}, as {ev['file']} holds.", ev)
     value = sentence_value(kind, claim["claim"])
     if value is None:
         return rules.verdict("not_enough_evidence", f"{typed}, and the sentence states no {kind} value.", ev)

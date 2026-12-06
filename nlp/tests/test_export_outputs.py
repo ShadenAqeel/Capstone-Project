@@ -57,3 +57,9 @@ def test_settings_declare_the_final_methods_and_the_team_functions_use_them():
     assert "llm_v1.extract(text)" in inspect.getsource(api.extract_claims)
     assert "hybrid.verify(claim)" in inspect.getsource(api.verify)
     assert set(final["assumptions"]) == {"evidence", "precision"}
+
+
+def test_a_folder_around_the_test_folder_is_refused(tmp_path):
+    assert E.is_test_folder(data.data_dir()) and E.is_test_folder(data.REPO_ROOT)
+    with pytest.raises(SystemExit, match="arabic_reports itself"):
+        E.main([str(data.data_dir()), "--out", str(tmp_path / "o.json")])

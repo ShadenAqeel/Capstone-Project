@@ -9,8 +9,10 @@
 #   verification, labeled rules-tfidf (baseline), nli-zero-shot, nli-finetuned, hybrid
 #   end to end            llm-v1 + hybrid (the delivered system), regex-v2 + rules-tfidf (the baselines)
 #   then nlp.scripts.export_outputs on data/arabic_reports -> nlp/outputs/final_outputs.json
-# A method whose label is already in nlp/results/TEST_RUNS.md is refused, never run again. evalkit itself refuses a
-# dirty tree or a commit without a tag m2-final-*, and appends every run to TEST_RUNS.md.
+# A method whose label is already in nlp/results/TEST_RUNS.md is refused, never run again. Each run is written there
+# as "started" before it begins, so a run that crashes after reading the test is still counted and is not repeated;
+# evalkit adds its own line when the run is saved. evalkit itself refuses a dirty tree or a commit without a tag
+# m2-final-*.
 # The export runs last: it writes nlp/outputs/, which would make the tree dirty for any run after it.
 set -euo pipefail
 
@@ -28,6 +30,7 @@ if [ -n "$(git status --porcelain -- . ':(exclude)nlp/results')" ]; then
 fi
 
 already() { [ -f "$RUNS" ] && grep -q "| $1 |" "$RUNS"; }
+started() { echo "- $(date -u +%Y-%m-%dT%H:%M:%S+00:00) | $1 | started by final_test.sh | tag $TAG | commit $(git rev-parse --short HEAD)" >> "$RUNS"; }
 
 run() {   # label, then evalkit arguments
   local label=$1; shift
@@ -35,6 +38,7 @@ run() {   # label, then evalkit arguments
     echo "refused: $label is already in $RUNS (one test run per method)"; return 0
   fi
   echo "== $label"
+  started "$label"
   "$PY" -m nlp.evalkit.run --set test --label "$label" "$@"
 }
 
@@ -55,6 +59,7 @@ if already export-outputs || [ -e "$OUT" ]; then
   echo "refused: the final outputs were already exported ($OUT or $RUNS)"
 else
   echo "== export-outputs"
+  started export-outputs
   "$PY" -m nlp.scripts.export_outputs data/arabic_reports --out "$OUT"
 fi
 echo "Done. Runs so far:"; cat "$RUNS"

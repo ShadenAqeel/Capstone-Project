@@ -16,3 +16,4 @@
 - 2026-12-06T10:44:33+00:00 | final-system-regex-rules-tfidf | task verification, mode predicted | tag m2-final-1 | commit d4246af | test_final-system-regex-rules-tfidf_20261206-104433.json
 - 2026-12-06T10:44:33+00:00 | export-outputs | started by final_test.sh | tag m2-final-1 | commit d4246af
 - 2026-12-06T10:44:33+00:00 | export-outputs | llm-v1 + hybrid over data/arabic_reports | tag m2-final-1 | commit d4246af | nlp/outputs/final_outputs.json
+- 2026-12-06T16:45:41+00:00 | final-system-regex-hybrid | task verification, mode predicted | tag m2-final-2 | commit 518fcdb | test_final-system-regex-hybrid_20261206-164604.json

@@ -21,7 +21,7 @@ rounded to the precision the claim writes, equals it.
 
 ## Final test
 
-The test numbers below are copied from the eight `nlp/results/test_final-*.json` files named in each table; the run
+The test numbers below are copied from the nine `nlp/results/test_final-*.json` files named in each table; the run
 count from `nlp/results/TEST_RUNS.md`. The test is 10 Arabic reports with 50 labeled claims: 20 consistent, 20
 contradicting, 10 not enough evidence (the `support` of each label in every verification file). Claims by type, from
 the denominators of `correct_by_claim_type`: rating 7, closing 6, disbursed 5, pct 5, action_status 5, task_finish 4,
@@ -29,11 +29,19 @@ task_status 3, action_owner 2, indicator 2, closing_original 1, none 10. One cla
 
 ### Number of test runs
 
-One run per method, eight in all, plus one export of the delivered system's outputs, all by `nlp/scripts/final_test.sh`
-on tag `m2-final-1`, commit d4246af, on 2026-12-06 (`TEST_RUNS.md`: each label has one "started" line and one result
-line, and no method was started twice). Every result file records `"dirty": false` and `"final_tag": "m2-final-1"`. Between
-the freeze runs (bbc6398) and the tag, no method code, prompt or setting changed: only the scripts that build the
-development tables and error causes did. Nothing was changed after the test.
+One run per method, nine in all, plus one export of the delivered system's outputs. Eight runs and the export were
+made by `nlp/scripts/final_test.sh` on tag `m2-final-1`, commit d4246af, on 2026-12-06 (`TEST_RUNS.md`: each of these
+labels has one "started" line and one result line, and no method was started twice); their result files record
+`"dirty": false` and `"final_tag": "m2-final-1"`. Between the freeze runs (bbc6398) and the tag, no method code, prompt
+or setting changed: only the scripts that build the development tables and error causes did. Nothing was changed after
+the test.
+
+The ninth run, `final-system-regex-hybrid` (regex-v2 + hybrid end to end), was added after the freeze, at Member 4's
+request: it is the pipeline the site uses without an API key. It was run once on tag `m2-final-2`, commit 518fcdb, whose
+method files are identical to m2-final-1 (`git diff m2-final-1 m2-final-2` on nlp/verify, nlp/extract, nlp/textnorm.py,
+nlp/api.py, nlp/config, nlp/prompts and nlp/evalkit is empty). It was run directly with `nlp.evalkit.run`, so
+`TEST_RUNS.md` holds its result line only; its result file records `"dirty": false` and `"final_tag": "m2-final-2"`.
+Its development runs (`fz-system-regex-hybrid`, EXPERIMENTS.md step 6 rows) were made before the test run.
 
 ### Extraction (test)
 
@@ -94,20 +102,25 @@ The extractor reads the 10 reports; its claims are matched to the labeled senten
 |---|---|---|---|---|---|
 | llm-v1 + hybrid (delivered system) | 47/50 | 0.94 | 0.9422 | 0.95 (19/20) | test_final-system-llm-hybrid_20261206-104433.json |
 | regex-v2 + rules-tfidf (baseline pipeline) | 34/50 | 0.68 | 0.6844 | 0.55 (11/20) | test_final-system-regex-rules-tfidf_20261206-104433.json |
+| regex-v2 + hybrid (added after the freeze) | 47/50 | 0.94 | 0.9355 | 0.95 (19/20) | test_final-system-regex-hybrid_20261206-164604.json |
+
+Added after the freeze, at Member 4's request: the pipeline the site uses without an API key; run once on tag m2-final-2, whose method files are identical to m2-final-1.
 
 | Pipeline | consistent (P / R / F1) | contradicting (P / R / F1) | not_enough_evidence (P / R / F1) | Confusion: gold consistent, contradicting, not_enough_evidence |
 |---|---|---|---|---|
 | llm-v1 + hybrid | 1.0 / 0.9 / 0.9474 | 0.9048 / 0.95 / 0.9268 | 0.9091 / 1.0 / 0.9524 | 18, 2, 0 / 0, 19, 1 / 0, 0, 10 |
 | regex-v2 + rules-tfidf | 1.0 / 0.65 / 0.7879 | 1.0 / 0.55 / 0.7097 | 0.3846 / 1.0 / 0.5556 | 13, 0, 7 / 0, 11, 9 / 0, 0, 10 |
+| regex-v2 + hybrid (added after the freeze) | 1.0 / 0.9 / 0.9474 | 0.95 / 0.95 / 0.95 | 0.8333 / 1.0 / 0.9091 | 18, 1, 1 / 0, 19, 1 / 0, 0, 10 |
 
 | Pipeline | disbursed | pct | closing | closing_original | rating | indicator | action_status | action_owner | task_finish | task_status | none |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | llm-v1 + hybrid | 5/5 | 5/5 | 6/6 | 1/1 | 7/7 | 2/2 | 4/5 | 0/2 | 4/4 | 3/3 | 10/10 |
 | regex-v2 + rules-tfidf | 5/5 | 5/5 | 6/6 | 1/1 | 7/7 | 0/2 | 0/5 | 0/2 | 0/4 | 0/3 | 10/10 |
+| regex-v2 + hybrid (added after the freeze) | 5/5 | 5/5 | 6/6 | 1/1 | 7/7 | 2/2 | 4/5 | 0/2 | 4/4 | 3/3 | 10/10 |
 
 The outputs file of the delivered system over the same reports (`nlp/outputs/final_outputs.json`, llm-v1 + hybrid)
 counts 18 consistent, 21 contradicting and 11 not_enough_evidence, the same distribution as the predicted column sums
-of the end-to-end confusion above.
+of the llm-v1 + hybrid row of the end-to-end confusion above.
 
 ### What the test shows
 
@@ -141,6 +154,22 @@ of the end-to-end confusion above.
 - **Wrong contradicting verdicts**, the costly kind for a PMO reader: the delivered system gives 2 (r02_c3, r06_c4),
   the baseline pipeline none. The baseline pipeline pays for this with 16 not_enough_evidence verdicts on claims that
   have evidence.
+
+- **regex-v2 + hybrid (added after the freeze) ties the delivered system on the test, 47/50 each, and is clearly
+  behind it on the hand-written probes; the tie holds for template-like text only.** On the test both pipelines are
+  wrong on the same three claims (r02_c3, r06_c3, r06_c4), with recall of contradicting 19/20 each. They differ on
+  r02_c3 only: llm-v1 copies the Arabic owner name and the hybrid calls it contradicting, while regex-v2's claim gets
+  not_enough_evidence, so the regex pipeline gives 1 wrong contradicting verdict against 2. regex-v2 still types 10
+  claims wrongly, but the hybrid gives 8 of them the gold verdict (`pipeline_compare.json`), which fits part 1c, where
+  the record decides the type (not checked claim by claim). On the hand-written probes, end to end, it is right on 23/32 (0.7188), 33/42 (0.7857)
+  and 20/29 (0.6897) against 29/32 (0.9062), 40/42 (0.9524) and 27/29 (0.931) for llm-v1 + hybrid (dev_probe,
+  dev_probe2, dev_probe3); recall of contradicting there is 7/12, 12/15 and 4/9 against 10/12, 15/15 and 8/9. On
+  dev_hard part B, rewritten by Claude Sonnet rather than by hand, it is 45/53 (0.8491) against 52/53 (0.9811)
+  (`pipeline_compare.json`). dev_probe3 is the probe that was unseen, the fairest of the three; on dev_probe and
+  dev_probe2 the shared verifier was changed after reading their errors, which helps both pipelines. The test's
+  generated wording recurs across reports (see below), which suits regex patterns; the probes' free wording does
+  not. Without an API key the site therefore matches the delivered system on test-like reports and loses several
+  claims per probe on freely written ones.
 
 ### Limits of the test
 

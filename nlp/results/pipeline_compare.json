@@ -1,0 +1,196 @@
+{
+  "what": "end-to-end pipelines on the development sets (dev_hard: part B only) and on the test",
+  "sets": {
+    "dev_hard": {
+      "llm-v1 + hybrid": {
+        "file": "dev_hard_fz2-system-llm-hybrid_20261206-102958.json",
+        "commit": "bbc6398",
+        "dirty": false,
+        "correct": "52/53",
+        "accuracy": 0.9811,
+        "contradicting_found": "20/20",
+        "recall_contradicting": 1.0,
+        "consistent_judged_contradicting": "0/20"
+      },
+      "regex-v2 + rules-tfidf": {
+        "file": "dev_hard_fz2-system-regex-rules-tfidf-v4_20261206-102959.json",
+        "commit": "bbc6398",
+        "dirty": false,
+        "correct": "31/53",
+        "accuracy": 0.5849,
+        "contradicting_found": "10/20",
+        "recall_contradicting": 0.5,
+        "consistent_judged_contradicting": "1/20"
+      },
+      "regex-v2 + hybrid": {
+        "file": "dev_hard_fz-system-regex-hybrid_20261206-164234.json",
+        "commit": "518fcdb",
+        "dirty": false,
+        "correct": "45/53",
+        "accuracy": 0.8491,
+        "contradicting_found": "17/20",
+        "recall_contradicting": 0.85,
+        "consistent_judged_contradicting": "1/20"
+      }
+    },
+    "dev_probe": {
+      "llm-v1 + hybrid": {
+        "file": "dev_probe_fz2-system-llm-hybrid_20261206-103014.json",
+        "commit": "bbc6398",
+        "dirty": false,
+        "correct": "29/32",
+        "accuracy": 0.9062,
+        "contradicting_found": "10/12",
+        "recall_contradicting": 0.8333,
+        "consistent_judged_contradicting": "0/14"
+      },
+      "regex-v2 + rules-tfidf": {
+        "file": "dev_probe_fz2-system-regex-rules-tfidf-v4_20261206-103015.json",
+        "commit": "bbc6398",
+        "dirty": false,
+        "correct": "16/32",
+        "accuracy": 0.5,
+        "contradicting_found": "4/12",
+        "recall_contradicting": 0.3333,
+        "consistent_judged_contradicting": "0/14"
+      },
+      "regex-v2 + hybrid": {
+        "file": "dev_probe_fz-system-regex-hybrid_20261206-164240.json",
+        "commit": "518fcdb",
+        "dirty": false,
+        "correct": "23/32",
+        "accuracy": 0.7188,
+        "contradicting_found": "7/12",
+        "recall_contradicting": 0.5833,
+        "consistent_judged_contradicting": "0/14"
+      }
+    },
+    "dev_probe2": {
+      "llm-v1 + hybrid": {
+        "file": "dev_probe2_fz2-system-llm-hybrid_20261206-103030.json",
+        "commit": "bbc6398",
+        "dirty": false,
+        "correct": "40/42",
+        "accuracy": 0.9524,
+        "contradicting_found": "15/15",
+        "recall_contradicting": 1.0,
+        "consistent_judged_contradicting": "1/20"
+      },
+      "regex-v2 + rules-tfidf": {
+        "file": "dev_probe2_fz2-system-regex-rules-tfidf-v4_20261206-103032.json",
+        "commit": "bbc6398",
+        "dirty": false,
+        "correct": "17/42",
+        "accuracy": 0.4048,
+        "contradicting_found": "4/15",
+        "recall_contradicting": 0.2667,
+        "consistent_judged_contradicting": "0/20"
+      },
+      "regex-v2 + hybrid": {
+        "file": "dev_probe2_fz-system-regex-hybrid_20261206-164247.json",
+        "commit": "518fcdb",
+        "dirty": false,
+        "correct": "33/42",
+        "accuracy": 0.7857,
+        "contradicting_found": "12/15",
+        "recall_contradicting": 0.8,
+        "consistent_judged_contradicting": "1/20"
+      }
+    },
+    "dev_probe3": {
+      "llm-v1 + hybrid": {
+        "file": "dev_probe3_fz2-system-llm-hybrid_20261206-103046.json",
+        "commit": "bbc6398",
+        "dirty": false,
+        "correct": "27/29",
+        "accuracy": 0.931,
+        "contradicting_found": "8/9",
+        "recall_contradicting": 0.8889,
+        "consistent_judged_contradicting": "0/13"
+      },
+      "regex-v2 + rules-tfidf": {
+        "file": "dev_probe3_fz2-system-regex-rules-tfidf-v4_20261206-103048.json",
+        "commit": "bbc6398",
+        "dirty": false,
+        "correct": "14/29",
+        "accuracy": 0.4828,
+        "contradicting_found": "2/9",
+        "recall_contradicting": 0.2222,
+        "consistent_judged_contradicting": "0/13"
+      },
+      "regex-v2 + hybrid": {
+        "file": "dev_probe3_fz-system-regex-hybrid_20261206-164252.json",
+        "commit": "518fcdb",
+        "dirty": false,
+        "correct": "20/29",
+        "accuracy": 0.6897,
+        "contradicting_found": "4/9",
+        "recall_contradicting": 0.4444,
+        "consistent_judged_contradicting": "0/13"
+      }
+    }
+  },
+  "test": {
+    "llm-v1 + hybrid": {
+      "file": "test_final-system-llm-hybrid_20261206-104433.json",
+      "tag": "m2-final-1",
+      "commit": "d4246af",
+      "dirty": false,
+      "correct": "47/50",
+      "contradicting_found": "19/20",
+      "consistent_judged_contradicting": "2/20",
+      "wrong_claims": [
+        "r02_c3",
+        "r06_c3",
+        "r06_c4"
+      ],
+      "extraction_field_errors": 6,
+      "extraction_field_errors_with_gold_verdict": 4
+    },
+    "regex-v2 + rules-tfidf": {
+      "file": "test_final-system-regex-rules-tfidf_20261206-104433.json",
+      "tag": "m2-final-1",
+      "commit": "d4246af",
+      "dirty": false,
+      "correct": "34/50",
+      "contradicting_found": "11/20",
+      "consistent_judged_contradicting": "0/20",
+      "wrong_claims": [
+        "r01_c3",
+        "r01_c4",
+        "r02_c3",
+        "r02_c4",
+        "r03_c3",
+        "r03_c4",
+        "r04_c3",
+        "r05_c3",
+        "r05_c4",
+        "r06_c3",
+        "r06_c4",
+        "r07_c3",
+        "r07_c4",
+        "r08_c2",
+        "r08_c4",
+        "r10_c4"
+      ],
+      "extraction_field_errors": 10,
+      "extraction_field_errors_with_gold_verdict": 1
+    },
+    "regex-v2 + hybrid": {
+      "file": "test_final-system-regex-hybrid_20261206-164604.json",
+      "tag": "m2-final-2",
+      "commit": "518fcdb",
+      "dirty": false,
+      "correct": "47/50",
+      "contradicting_found": "19/20",
+      "consistent_judged_contradicting": "1/20",
+      "wrong_claims": [
+        "r02_c3",
+        "r06_c3",
+        "r06_c4"
+      ],
+      "extraction_field_errors": 10,
+      "extraction_field_errors_with_gold_verdict": 8
+    }
+  }
+}

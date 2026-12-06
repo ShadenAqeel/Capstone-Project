@@ -106,9 +106,11 @@ were regenerated from a clean tree, and the code was tagged `m2-final-1` (commit
 `nlp/scripts/final_test.sh`, then ran each method once: both extractors, the four verifiers on labeled claims, the
 delivered system and the baseline pipeline end to end, and an export of the delivered system's outputs over the test
 reports. It writes each run to `nlp/results/TEST_RUNS.md` as started before it begins and refuses a method already
-listed; the scorer refuses a dirty tree or a commit without the tag. The record shows eight runs, each once, all at
-d4246af with `"dirty": false` (`TEST_RUNS.md`, the eight `test_final-*.json` files). No code, prompt, setting or
-threshold changed after the test. The wrong verdicts were listed with their test sentences only after the test, for
+listed; the scorer refuses a dirty tree or a commit without the tag. The record shows nine runs, each once, all with
+`"dirty": false` (`TEST_RUNS.md`, the nine `test_final-*.json` files): eight at d4246af by the script, and a ninth,
+regex-v2 + hybrid end to end, added after the freeze at Member 4's request because it is the pipeline the site uses
+without an API key. It was run once on tag `m2-final-2` (commit 518fcdb), whose method files are identical to
+m2-final-1. No code, prompt, setting or threshold changed after the test. The wrong verdicts were listed with their test sentences only after the test, for
 the error analysis (`test_error_listing.json`).
 
 ---
@@ -134,12 +136,16 @@ Verification on labeled claims (`test_final-rules-tfidf_20261206-104359.json`, `
 | nli-finetuned | 47/50 | 0.94 | 0.9355 | 0.9 (18/20) |
 | hybrid (delivered) | 47/50 | 0.94 | 0.9418 | 0.9 (18/20) |
 
-End to end (`test_final-system-llm-hybrid_20261206-104433.json`, `test_final-system-regex-rules-tfidf_20261206-104433.json`)
+End to end (`test_final-system-llm-hybrid_20261206-104433.json`, `test_final-system-regex-rules-tfidf_20261206-104433.json`,
+`test_final-system-regex-hybrid_20261206-164604.json`)
 
 | Pipeline | Correct | Accuracy | Macro-F1 | Recall contradicting | Gold consistent judged contradicting |
 |---|---|---|---|---|---|
 | llm-v1 + hybrid (delivered) | 47/50 | 0.94 | 0.9422 | 0.95 (19/20) | 2 |
 | regex-v2 + rules-tfidf (baseline) | 34/50 | 0.68 | 0.6844 | 0.55 (11/20) | 0 |
+| regex-v2 + hybrid (added after the freeze) | 47/50 | 0.94 | 0.9355 | 0.95 (19/20) | 1 |
+
+Added after the freeze, at Member 4's request: the pipeline the site uses without an API key; run once on tag m2-final-2, whose method files are identical to m2-final-1.
 
 Correct by claim type, end to end (same files)
 
@@ -147,15 +153,19 @@ Correct by claim type, end to end (same files)
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | llm-v1 + hybrid | 5/5 | 5/5 | 6/6 | 1/1 | 7/7 | 2/2 | 4/5 | 0/2 | 4/4 | 3/3 | 10/10 |
 | regex-v2 + rules-tfidf | 5/5 | 5/5 | 6/6 | 1/1 | 7/7 | 0/2 | 0/5 | 0/2 | 0/4 | 0/3 | 10/10 |
+| regex-v2 + hybrid (added after the freeze) | 5/5 | 5/5 | 6/6 | 1/1 | 7/7 | 2/2 | 4/5 | 0/2 | 4/4 | 3/3 | 10/10 |
 
 Development, end to end, for comparison (`freeze_dev_tables.json`; first sight from EXPERIMENTS.md, rows s4b, pa, u3)
 
-| Set | llm-v1 + hybrid | when first scored | regex-v2 + rules-tfidf |
-|---|---|---|---|
-| dev_hard part B | 52/53 | | 31/53 |
-| dev_probe (seen) | 29/32 | 25/32 | 16/32 |
-| dev_probe2 (seen) | 40/42 | 33/42 | 17/42 |
-| dev_probe3 (unseen) | 27/29 | 27/29 | 14/29 |
+| Set | llm-v1 + hybrid | when first scored | regex-v2 + rules-tfidf | regex-v2 + hybrid (added after the freeze) |
+|---|---|---|---|---|
+| dev_hard part B | 52/53 | | 31/53 | 45/53 |
+| dev_probe (seen) | 29/32 | 25/32 | 16/32 | 23/32 |
+| dev_probe2 (seen) | 40/42 | 33/42 | 17/42 | 33/42 |
+| dev_probe3 (unseen) | 27/29 | 27/29 | 14/29 | 20/29 |
+
+The last column comes from `pipeline_compare.json` (runs `fz-system-regex-hybrid` at commit 518fcdb, made before its
+test run).
 
 ### 9-A.2 What the comparison shows
 
@@ -166,6 +176,17 @@ right on 0 of 14 and the delivered system on 13 of 14. The baseline loses them i
 sentences `none`, and the rules find no record for 7 more, with no record found (`test_error_causes.json`); the item names
 in the test sentences are Arabic and the record names English (`test_error_listing.json`). The same ordering held on every development set, unseen dev_probe3
 included (27/29 against 14/29).
+
+**Without an API key the site runs regex-v2 + hybrid (added after the freeze). It ties the delivered system on the
+test, 47/50 each, and is clearly behind it on the hand-written probes, so the tie holds for template-like text only.**
+On the test both pipelines are wrong on the same three claims (r02_c3, r06_c3, r06_c4), with recall of contradicting
+19/20 each; on r02_c3 regex-v2's claim gets `not_enough_evidence` where the delivered system says contradicting, so the
+regex pipeline gives 1 wrong contradicting verdict against 2. regex-v2 types 10 claims wrongly, and the hybrid still
+gives 8 of them the gold verdict (`pipeline_compare.json`). On the three hand-written probes, end to end, it scores
+0.6897 to 0.7857 (20/29 to 33/42) against 0.9062 to 0.9524 (29/32 to 40/42) for the delivered system, and recall of
+contradicting on unseen dev_probe3 is 4/9 against 8/9. On dev_hard part B, rewritten by Claude Sonnet rather than by
+hand, it is 45/53 against 52/53. The test's generated wording recurs across reports and suits regex patterns; the
+probes' free wording does not.
 
 **On labeled claims the hybrid is ahead of the rules baseline, 47/50 against 40/50.** The baseline's errors are
 missed evidence, not invented evidence: its contradicting precision is 1.0 and 9 of its 10 errors are

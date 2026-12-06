@@ -1,0 +1,43 @@
+{
+  "what": "dev_hard_fz-system-regex-hybrid_20261206-164234: evidence row chosen equals the gold evidence_ref",
+  "by_type": {
+    "action_owner": "3/4",
+    "action_status": "3/4",
+    "closing": "8/10",
+    "closing_original": "5/10",
+    "disbursed": "9/10",
+    "indicator": "9/10",
+    "pct": "10/10",
+    "rating": "3/10",
+    "task_finish": "4/5",
+    "task_status": "6/6"
+  },
+  "total": "60/79",
+  "right_label_wrong_row": [
+    {
+      "claim_id": "d04-c5",
+      "gold_ref": "14314613:orig_closing",
+      "used_ref": "14314613:rev_closing"
+    },
+    {
+      "claim_id": "d05-c5",
+      "gold_ref": "34348325:orig_closing",
+      "used_ref": "34348325:rev_closing"
+    },
+    {
+      "claim_id": "d09-c5",
+      "gold_ref": "30705699:orig_closing",
+      "used_ref": "30705699:rev_closing"
+    },
+    {
+      "claim_id": "d19-c4",
+      "gold_ref": "34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2024-28.|status",
+      "used_ref": "34448527|action_plan|Issue a COM decision identifying new licensing reform priorities and specific sectoral licenses to be eliminated or simplified for the period 2023-2025.|status"
+    },
+    {
+      "claim_id": "d19-c5",
+      "gold_ref": "34448527|action_plan|Annual Work Plans of different entities validated by the Reform Secretariat|responsibility",
+      "used_ref": "34448527|action_plan|Annual Work Plans of different entities validated by the PMU|responsibility"
+    }
+  ]
+}

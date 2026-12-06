@@ -1,0 +1,28 @@
+{
+  "what": "dev_probe_s4b-system-llm-nli-zero-shot_20261206-074557: evidence row chosen equals the gold evidence_ref",
+  "by_type": {
+    "action_owner": "1/2",
+    "action_status": "0/2",
+    "closing": "1/2",
+    "closing_original": "1/2",
+    "disbursed": "2/3",
+    "indicator": "1/4",
+    "pct": "2/2",
+    "rating": "3/5",
+    "task_finish": "0/2",
+    "task_status": "1/2"
+  },
+  "total": "12/26",
+  "right_label_wrong_row": [
+    {
+      "claim_id": "p01-c4",
+      "gold_ref": "26589243|indicator|B1: Share of gas supply for power generation|target",
+      "used_ref": "26589243|indicator|A1: Cost recovery of the end user electricity tariffs|target"
+    },
+    {
+      "claim_id": "p03-c6",
+      "gold_ref": "DB5:planned_finish",
+      "used_ref": "DB2:planned_finish"
+    }
+  ]
+}

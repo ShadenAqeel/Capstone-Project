@@ -1,6 +1,7 @@
 # Error analysis (Member 2)
 
-What each method got wrong on the development sets, and why, grouped by cause. Counts come from
+What each method got wrong on the final test and on the development sets, and why, grouped by cause. The test
+section names its own sources. Development counts come from
 `nlp/results/freeze_error_causes.json` (`python -m nlp.scripts.error_causes --prefix fz2`), which classifies every
 wrong verdict of the freeze runs (labels `fz2-*`, commit bbc6398; no verdict differs from the `fz-*` runs of 77c997a)
 and lists the claim ids; extraction errors come from the `extraction_details` of the `fz2-llm-v1` and `fz2-regex-v2`
@@ -12,7 +13,88 @@ so it is no longer a fully clean check of a later fix. Its scores are in RESULTS
 
 ## Final test
 
-_To be filled after the final test, from the test result files._
+Sources: the result files `nlp/results/test_final-*.json` (tag `m2-final-1`, commit d4246af);
+`nlp/results/test_error_listing.json`, written after the test, which gives each wrong verdict and each extraction
+field error with its test sentence, labeled value, true record value and the test's evidence description; and
+`nlp/results/test_error_causes.json` (`python -m nlp.scripts.test_error_causes`), which assigns each wrong verdict a
+cause by the same fixed order as the development table below, reading only those two kinds of file. A record counts as
+the right one when it is a record the test's evidence description names. No method was changed because of this
+analysis.
+
+### Causes, every verifier
+
+| Verifier | Input | Wrong | extraction: type | extraction: value | no record found | wrong record | right record, wrong label |
+|---|---|---|---|---|---|---|---|
+| rules-tfidf (baseline) | labeled | 10/50 | 0 | 0 | 9 | 0 | 1 |
+| nli-zero-shot | labeled | 15/50 | 0 | 0 | 5 | 10 | 0 |
+| nli-finetuned | labeled | 3/50 | 0 | 0 | 2 | 0 | 1 |
+| hybrid (delivered) | labeled | 3/50 | 0 | 0 | 1 | 1 | 1 |
+| llm-v1 + hybrid (delivered system) | end to end | 3/50 | 0 | 2 | 0 | 1 | 0 |
+| regex-v2 + rules-tfidf (baseline pipeline) | end to end | 16/50 | 9 | 0 | 7 | 0 | 0 |
+
+No claim was missed by either extractor, so the "extraction: missed" column is left out.
+
+### The delivered system and the hybrid, claim by claim
+
+| Claim | Type | Gold, predicted | Wrong in | Cause |
+|---|---|---|---|---|
+| r02_c3 | action_owner | consistent, contradicting | end to end only | the owner is written in Arabic, the record holds an acronym. llm-v1 read the value as the Arabic name of the organisation; the hybrid chose the row the test names (responsibility ACC) and the rules compared the two as text. Nothing in `nlp/config/` maps an organisation's Arabic name to its acronym (terms.yaml maps ratings and statuses only). On labeled input the claim carries the value ACC from the test file and the hybrid is right |
+| r06_c3 | action_owner | contradicting, not_enough_evidence | labeled and end to end | the owner is written in Arabic (a ministry's full name), the record holds an acronym (MOPIC). The best candidate was the row the test names (the PMU's donor coordination, responsibility), but the model scored it 1 - P(neutral) = 0.00, below tau, so no record was used. The training pairs write owners in Latin letters only (`nlp/verify/pairs.py`), so the model never saw an Arabic owner name against an acronym. End to end the fixed-order count gives "extraction: value" (llm-v1 read the Arabic name), but the verdict and its reason are the same as on labeled input |
+| r06_c4 | action_status | consistent, contradicting | labeled and end to end | wrong record: the claim is about an action-plan row (status Not Yet Due); the hybrid chose a portfolio task of the same project (demo_portfolio.csv G2, status Completed). Since step 4b a status claim is paired with the status records of both tables, because a sentence alone often cannot say which table an activity is in. This error is a cost of that choice, and it is a wrong contradicting |
+| r09_c2 | closing_original | contradicting, consistent | labeled only | the sentence says the project is on schedule to close on 31 March 2025, which states the current closing date. The test types it closing_original and gives as evidence "orig_closing vs rev_closing" (closing extended to 2027-02-28). A verifier that takes the given type compares with the original closing date, which is 2025-03-31, and answers consistent; the fixed-order count gives "right record, wrong label". End to end, llm-v1 and regex-v2 both typed it closing, the comparison with the revised date gave contradicting, and both pipelines are right |
+
+What it shows: of the delivered system's three errors, two are owners written in Arabic against acronyms in the
+records and one is a status matched to the wrong table. The two wrong contradicting verdicts (r02_c3, r06_c4) are of
+the kind the development analysis already named: a record that is about something else, or a text value no table
+maps. No error of either is a misread number or date.
+
+### nli-finetuned and nli-zero-shot
+
+- **nli-finetuned** errs on r02_c3 (it used the right row, ACC, and read the Arabic name as contradicting it,
+  P = 1.00), r06_c3 (no record reached tau, as for the hybrid) and r09_c2 (no record reached tau: best orig_closing,
+  1 - P(neutral) = 0.00). Two of its three are the Arabic-owner cause; it makes no error of r06_c4's kind on this
+  test.
+- **nli-zero-shot** errs on 15. 10 use another record than the test names: 5 ratings judged against the PDO rating
+  (pdo_curr) where the test names the implementation progress rating (ip_curr), and one each of action_status,
+  action_owner, indicator, task_finish and task_status against a neighbouring row. 5 find no record reaching tau: 4
+  disbursed amounts and r09_c2. Its 8 consistent claims judged contradicting all come from the wrong-record errors.
+
+### The baseline's errors by cause
+
+- **rules-tfidf, labeled (10/50)**: 9 are "no record found": no item of the latest report matched the claim's item
+  (5 action_status, 2 action_owner, 2 indicator: r01_c3, r01_c4, r02_c3, r03_c3, r04_c3, r05_c3, r06_c3, r06_c4,
+  r07_c4). The item names in the test sentences are Arabic translations of English record names (for example the
+  indicator "Beneficiaries with access", written as the number of beneficiaries of improved water services), and they
+  reach neither the whole-name rule nor the TF-IDF similarity floor. The tenth is r09_c2, as above. It gives no wrong
+  contradicting verdict.
+- **regex-v2 + rules-tfidf, end to end (16/50)**: 9 are "extraction: type", a checkable sentence typed none and
+  answered "The statement is not of a kind the records hold" (4 task_finish, 3 task_status, 2 action_owner: r02_c3,
+  r02_c4, r03_c4, r05_c4, r06_c3, r07_c3, r08_c2, r08_c4, r10_c4): regex-v2 did not recognise the test's task and
+  owner sentences as claims of those types. The other 7 are the labeled run's "no record found" errors on action statuses and indicators.
+  regex-v2 typed r09_c2 closing, so the pipeline gets it right. All 16 errors are not_enough_evidence.
+
+### Extraction field errors
+
+- **llm-v1 (6 of 50 claims with a field error; type 46/50, value 44/50)**:
+  - r02_c3, r06_c3 (action_owner, value): the owner read as the Arabic name written in the sentence; the label holds
+    the records' acronym (ACC, MODEE). The prompt asks for the name of the responsible party copied exactly, not
+    translated (`nlp/prompts/extract_v1.md`), the code keeps it as written, and no table maps the name.
+  - r03_c5, r08_c5 (none typed indicator): a beneficiary satisfaction percentage and a monthly user count, neither
+    held by any record. The hybrid still answered not_enough_evidence for both (best candidate 1 - P(neutral) = 0.00).
+  - r03_c4 (task_status typed action_status): a status sentence about a portfolio task; the hybrid searches both
+    tables for a status claim and verified it correctly against the task (A5).
+  - r09_c2 (closing_original typed closing): counted as a type error against the label; the verdict that follows from
+    it is the gold one (above).
+- **regex-v2 (10 of 50; type 40/50, value 40/50)**: 9 checkable sentences typed none (4 task_finish, 3 task_status,
+  2 action_owner) and r09_c2 typed closing.
+
+### Limits of the test analysis
+
+- The causes are assigned by a fixed order of checks; where the order gives a cause the verdict does not depend on
+  (r06_c3 end to end), the table above says so.
+- "Right record" is judged against the test's evidence description, which shortens some item names; a record counts
+  when its item starts with the listed text.
+- With 3 errors each, the delivered system's and the hybrid's error profiles are three cases, not rates.
 
 ## Development sets
 

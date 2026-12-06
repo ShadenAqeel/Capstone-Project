@@ -39,7 +39,7 @@ the test.
 The ninth run, `final-system-regex-hybrid` (regex-v2 + hybrid end to end), was added after the freeze, at Member 4's
 request: it is the pipeline the site uses without an API key. It was run once on tag `m2-final-2`, commit 518fcdb, whose
 method files are identical to m2-final-1 (`git diff m2-final-1 m2-final-2` on nlp/verify, nlp/extract, nlp/textnorm.py,
-nlp/api.py, nlp/config, nlp/prompts and nlp/evalkit is empty). It was run directly with `nlp.evalkit.run`, so
+nlp/api.py, nlp/config, nlp/prompts and nlp/evalkit is empty; between the tags only write-up scripts were added). The pairing was added after the first test, when that test's errors had already been listed (`test_error_listing.json`); nothing was tuned for it. It was run directly with `nlp.evalkit.run`, so
 `TEST_RUNS.md` holds its result line only; its result file records `"dirty": false` and `"final_tag": "m2-final-2"`.
 Its development runs (`fz-system-regex-hybrid`, EXPERIMENTS.md step 6 rows) were made before the test run.
 
@@ -156,19 +156,20 @@ of the llm-v1 + hybrid row of the end-to-end confusion above.
   have evidence.
 
 - **regex-v2 + hybrid (added after the freeze) ties the delivered system on the test, 47/50 each, and is clearly
-  behind it on the hand-written probes; the tie holds for template-like text only.** On the test both pipelines are
+  behind it on the hand-written probes.** The pairing was added after the first test, when that test's errors had already been listed (`test_error_listing.json`); nothing was tuned for it. On the test both pipelines are
   wrong on the same three claims (r02_c3, r06_c3, r06_c4), with recall of contradicting 19/20 each. They differ on
   r02_c3 only: llm-v1 copies the Arabic owner name and the hybrid calls it contradicting, while regex-v2's claim gets
   not_enough_evidence, so the regex pipeline gives 1 wrong contradicting verdict against 2. regex-v2 still types 10
-  claims wrongly, but the hybrid gives 8 of them the gold verdict (`pipeline_compare.json`), which fits part 1c, where
-  the record decides the type (not checked claim by claim). On the hand-written probes, end to end, it is right on 23/32 (0.7188), 33/42 (0.7857)
+  claims wrongly, but the hybrid gives 8 of them the gold verdict (`pipeline_compare.json`). 7 of the 8 were typed none and matched to the closest record (part 1c: r02_c4, r03_c4, r05_c4, r07_c3, r08_c2, r08_c4, r10_c4, whose verdict reasons in the result file begin "The claim was typed none; the closest record"); the eighth is r09_c2 (typed
+  closing where the label has closing_original; `test_final-system-regex-hybrid_20261206-164604.json`). On the hand-written probes, end to end, it is right on 23/32 (0.7188), 33/42 (0.7857)
   and 20/29 (0.6897) against 29/32 (0.9062), 40/42 (0.9524) and 27/29 (0.931) for llm-v1 + hybrid (dev_probe,
   dev_probe2, dev_probe3); recall of contradicting there is 7/12, 12/15 and 4/9 against 10/12, 15/15 and 8/9. On
   dev_hard part B, rewritten by Claude Sonnet rather than by hand, it is 45/53 (0.8491) against 52/53 (0.9811)
   (`pipeline_compare.json`). dev_probe3 is the probe that was unseen, the fairest of the three; on dev_probe and
   dev_probe2 the shared verifier was changed after reading their errors, which helps both pipelines. The test's
   generated wording recurs across reports (see below), which suits regex patterns; the probes' free wording does
-  not. Without an API key the site therefore matches the delivered system on test-like reports and loses several
+  not. Our reading of the two sets of numbers is that the tie holds for template-like text only: without an API key
+  the site matches the delivered system on test-like reports and loses several
   claims per probe on freely written ones.
 
 ### Limits of the test

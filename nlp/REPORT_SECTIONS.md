@@ -106,11 +106,13 @@ were regenerated from a clean tree, and the code was tagged `m2-final-1` (commit
 `nlp/scripts/final_test.sh`, then ran each method once: both extractors, the four verifiers on labeled claims, the
 delivered system and the baseline pipeline end to end, and an export of the delivered system's outputs over the test
 reports. It writes each run to `nlp/results/TEST_RUNS.md` as started before it begins and refuses a method already
-listed; the scorer refuses a dirty tree or a commit without the tag. The record shows nine runs, each once, all with
-`"dirty": false` (`TEST_RUNS.md`, the nine `test_final-*.json` files): eight at d4246af by the script, and a ninth,
-regex-v2 + hybrid end to end, added after the freeze at Member 4's request because it is the pipeline the site uses
-without an API key. It was run once on tag `m2-final-2` (commit 518fcdb), whose method files are identical to
-m2-final-1. No code, prompt, setting or threshold changed after the test. The wrong verdicts were listed with their test sentences only after the test, for
+listed; the scorer refuses a dirty tree or a commit without the tag. The record shows nine runs, all with
+`"dirty": false` (`TEST_RUNS.md`, the nine `test_final-*.json` files). Eight ran at d4246af through `final_test.sh`,
+each with its "started" line written before the run. The ninth, regex-v2 + hybrid end to end, was started directly with
+the scorer on tag `m2-final-2` (commit 518fcdb), so it has no "started" line: that it ran once rests on its single
+result line and single result file. It was added after the freeze at Member 4's request, because it is the pipeline
+the site uses without an API key. The pairing was added after the first test, when that test's errors had already been listed (`test_error_listing.json`); nothing was tuned for it. The method files are identical between `m2-final-1` and `m2-final-2`;
+between the tags only write-up scripts were added. The wrong verdicts were listed with their test sentences only after the test, for
 the error analysis (`test_error_listing.json`).
 
 ---
@@ -178,15 +180,15 @@ in the test sentences are Arabic and the record names English (`test_error_listi
 included (27/29 against 14/29).
 
 **Without an API key the site runs regex-v2 + hybrid (added after the freeze). It ties the delivered system on the
-test, 47/50 each, and is clearly behind it on the hand-written probes, so the tie holds for template-like text only.**
-On the test both pipelines are wrong on the same three claims (r02_c3, r06_c3, r06_c4), with recall of contradicting
+test, 47/50 each, and is clearly behind it on the hand-written probes.** The pairing was added after the first test, when that test's errors had already been listed (`test_error_listing.json`); nothing was tuned for it. On the test both pipelines are wrong on the same three claims (r02_c3, r06_c3, r06_c4), with recall of contradicting
 19/20 each; on r02_c3 regex-v2's claim gets `not_enough_evidence` where the delivered system says contradicting, so the
 regex pipeline gives 1 wrong contradicting verdict against 2. regex-v2 types 10 claims wrongly, and the hybrid still
-gives 8 of them the gold verdict (`pipeline_compare.json`). On the three hand-written probes, end to end, it scores
+gives 8 of them the gold verdict (`pipeline_compare.json`); 7 of the 8 were typed none and matched to the closest record (part 1c: r02_c4, r03_c4, r05_c4, r07_c3, r08_c2, r08_c4, r10_c4, whose verdict reasons in the result file begin "The claim was typed none; the closest record"); the eighth is r09_c2 (`test_final-system-regex-hybrid_20261206-164604.json`). On the three hand-written probes, end to end, it scores
 0.6897 to 0.7857 (20/29 to 33/42) against 0.9062 to 0.9524 (29/32 to 40/42) for the delivered system, and recall of
 contradicting on unseen dev_probe3 is 4/9 against 8/9. On dev_hard part B, rewritten by Claude Sonnet rather than by
 hand, it is 45/53 against 52/53. The test's generated wording recurs across reports and suits regex patterns; the
-probes' free wording does not.
+probes' free wording does not. Our reading of the two sets of numbers is that the tie holds for template-like text
+only.
 
 **On labeled claims the hybrid is ahead of the rules baseline, 47/50 against 40/50.** The baseline's errors are
 missed evidence, not invented evidence: its contradicting precision is 1.0 and 9 of its 10 errors are

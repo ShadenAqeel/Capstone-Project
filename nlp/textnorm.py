@@ -63,8 +63,10 @@ _UNITS = {
     "صفر": 0, "واحد": 1, "واحده": 1, "واحدا": 1, "اثنان": 2, "اثنين": 2, "اثنتان": 2, "اثنتين": 2,
     "ثلاث": 3, "ثلاثه": 3, "اربع": 4, "اربعه": 4, "خمس": 5, "خمسه": 5, "ست": 6, "سته": 6, "سبع": 7, "سبعه": 7,
     "ثمان": 8, "ثماني": 8, "ثمانيه": 8, "تسع": 9, "تسعه": 9,
+    # accusative with tanween, as with a feminine counted noun ("خمسًا وعشرين"): the tashkeel is gone, the alef stays
+    "ثلاثا": 3, "اربعا": 4, "خمسا": 5, "ستا": 6, "سبعا": 7, "ثمانيا": 8, "تسعا": 9,
 }
-_TEN = {"عشر", "عشره"}                       # ten, and the second word of 11-19 ("خمسه عشر")
+_TEN = {"عشر", "عشره", "عشرا"}               # ten, and the second word of 11-19 ("خمسه عشر")
 _ELEVEN_TWELVE = {"احد عشر": 11, "احدي عشره": 11, "اثنا عشر": 12, "اثني عشر": 12,
                   "اثنتا عشره": 12, "اثنتي عشره": 12}
 _TENS = {stem + ending: value for value, stem in ((20, "عشر"), (30, "ثلاث"), (40, "اربع"), (50, "خمس"), (60, "ست"),
@@ -79,11 +81,14 @@ _HUNDREDS = {"مايتان": 200, "مايتين": 200, "مايتا": 200, "ما�
 # after 11-99): alone, without tashkeel, they are either one (ألفاً) or the construct dual (ألفا, two).
 _THOUSAND = {"الف": 1, "الفان": 2, "الفين": 2, "الفي": 2, "الاف": 0, "الفا": 0}
 _MILLION = {"مليون": 1, "مليونان": 2, "مليونين": 2, "مليوني": 2, "ملايين": 0, "مليونا": 0}
-_AFTER_A_NUMBER_ONLY = {"الفا", "مليونا"}
+_BILLION = {"مليار": 1, "ملياران": 2, "مليارين": 2, "مليارا": 0, "مليارات": 0}
+_AFTER_A_NUMBER_ONLY = {"الفا", "مليونا", "مليارا"}
 _NUMBER_WORDS = {**dict.fromkeys(_UNITS), **dict.fromkeys(_TEN), **dict.fromkeys(_ELEVEN_TWELVE), **dict.fromkeys(_TENS),
                  **dict.fromkeys(_HUNDRED), **dict.fromkeys(_HUNDREDS), **dict.fromkeys(_THOUSAND),
-                 **dict.fromkeys(_MILLION)}
-_SCALE_WORDS = set(_THOUSAND) | set(_MILLION)
+                 **dict.fromkeys(_MILLION), **dict.fromkeys(_BILLION)}
+_SCALE_WORDS = set(_THOUSAND) | set(_MILLION) | set(_BILLION)
+_SCALE_OF = {**dict.fromkeys(_THOUSAND, 1000), **dict.fromkeys(_MILLION, 1_000_000), **dict.fromkeys(_BILLION, 1_000_000_000)}
+_TIMES_OF = {**_THOUSAND, **_MILLION, **_BILLION}
 
 
 def _word(words) -> str:
@@ -121,10 +126,8 @@ def _words_value(words: str) -> int | None:
             current = current * 100 if after_unit and not waw and 0 < current < 10 else current + 100
         elif word in _HUNDREDS:
             current += _HUNDREDS[word]
-        elif word in _THOUSAND or word in _MILLION:          # "ثلاثه الاف", "مئه الف", "الفين", "مليونان"
-            scale = 1000 if word in _THOUSAND else 1_000_000
-            times = (_THOUSAND if word in _THOUSAND else _MILLION)[word]
-            total += (current or times or 1) * scale
+        elif word in _SCALE_OF:                              # "ثلاثه الاف", "مئه الف", "الفين", "مليونان"
+            total += (current or _TIMES_OF[word] or 1) * _SCALE_OF[word]
             current = 0
         else:
             return None
@@ -133,8 +136,11 @@ def _words_value(words: str) -> int | None:
 
 
 def _decimal_digits(words: str) -> str | None:
-    """The digits after فاصله: leading zeros are said one by one ("صفر خمسه" is .05), the rest as one number."""
+    """The digits after فاصله. Two or more single digits without و are said one by one ("واحد اثنان" is .12,
+    "صفر خمسه" .05); otherwise leading zeros are said one by one and the rest is one number ("خمسه وعشرون" is .25)."""
     tokens = _TOKEN.findall(words)
+    if len(tokens) > 1 and all(t in _UNITS for t in tokens):
+        return "".join(str(_UNITS[t]) for t in tokens)
     zeros = 0
     while zeros < len(tokens) and tokens[zeros].removeprefix("و") == "صفر":
         zeros += 1
@@ -154,12 +160,13 @@ def _words_to_digits(t: str) -> str:
         alone = len(_TOKEN.findall(words)) == 1
         if words in _TEN and re.search(_ORDINAL_UNIT_BEFORE, t[:m.start()]):
             return m.group()                         # the second word of an ordinal: "الخامس عشر" is no 10
-        if first in _SCALE_WORDS and (re.search(r"\d\s*$", t[:m.start()]) or (alone and first in ("الاف", "ملايين"))):
+        if first in _SCALE_WORDS and (re.search(r"\d\s*$", t[:m.start()]) or (alone and first in ("الاف", "ملايين", "مليارات"))):
             return m.group()
         value = _words_value(words)
         if value is None:
             return m.group()
-        prefix = "و" if words.startswith("و") and words[1:2] and words not in _NUMBER_WORDS else ""
+        head = _TOKEN.findall(words)[0]
+        prefix = "و" if head.startswith("و") and head not in _NUMBER_WORDS and head[1:] in _NUMBER_WORDS else ""
         number = str(value)
         if m["dec"]:
             digits = _decimal_digits(m["dec"])
@@ -230,6 +237,27 @@ def parse_amount(text: str) -> float | None:
     if _ZERO_SPEND.search(t):
         return 0.0
     return None
+
+
+# ---------------------------------------------------------------- counts
+
+_COUNT_SCALES = {**{w: float(_SCALE_OF[w]) for w in _SCALE_WORDS if _TIMES_OF[w] in (0, 1)},
+                 "thousand": 1e3, "million": 1e6, "billion": 1e9}
+_COUNT = re.compile(rf"{_NOT_IN_NUMBER_BEFORE}(?P<number>{_NUMBER}){_NOT_IN_NUMBER_AFTER}"
+                    rf"(?:\s*(?P<scale>{'|'.join(sorted(_COUNT_SCALES, key=len, reverse=True))}){_NO_LETTER})?",
+                    re.IGNORECASE)
+
+
+def parse_count(text: str) -> float | None:
+    """The first number the text states, as a full number: a scale word right after it multiplies it
+    ("2.5 مليون" gives 2500000, "40 الف" 40000, "3 مليارات" 3000000000, "7 million" 7000000). Digits first;
+    numbers in words only when the text writes none in digits (they are full numbers already: "ثلاثه ملايين").
+    For counts (indicators). Amounts are read by parse_amount, in millions."""
+    digits = _ARABIC_COMMA_IN_NUMBER.sub(",", normalize_arabic(text).translate(_ARABIC_SEPARATORS))
+    m = _COUNT.search(digits) or _COUNT.search(_prepare(text))
+    if not m:
+        return None
+    return round(_number(m["number"]) * _COUNT_SCALES.get((m["scale"] or "").lower(), 1.0), 6)
 
 
 # ---------------------------------------------------------------- percentages

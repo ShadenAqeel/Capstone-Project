@@ -133,3 +133,39 @@ def test_examples_never_show_a_dev_only_wording():
             assert sentence not in text and sentence not in answer
         for claim in json.loads(answer)["claims"]:
             assert claim["sentence"] in text
+
+
+# ---------------------------------------------------------------- step 4b round 1: counts and the risk scale
+
+@pytest.mark.parametrize("words, value", [
+    ("٤٠ ألف أسرة", 40_000.0), ("٢٫٥ مليون مستفيد", 2_500_000.0), ("٧ مليارات لتر", 7_000_000_000.0),
+    ("ستة آلاف طالب", 6_000.0), ("ثلاثة ملايين شجرة", 3_000_000.0), ("أربعة مليارات", 4_000_000_000.0),
+    ("8 thousand households", 8_000.0), ("1.5 million people", 1_500_000.0), ("٩٠٠ كيلومتر", 900.0),
+])
+def test_an_indicator_count_with_a_scale_word_is_the_full_number(words, value):
+    assert C.parse_value("indicator", words, words) == value
+
+
+def test_amounts_stay_in_millions():
+    assert C.parse_value("disbursed", "٤٠ مليون دولار", "x") == 40.0
+    assert C.parse_value("disbursed", "ثلاثة ملايين دولار", "x") == 3.0
+
+
+@pytest.mark.parametrize("sentence, expected", [
+    ("صُنّفت مخاطر البرنامج عند مستوى منخفض.", "Low"),
+    ("تبقى درجة الخطورة متدنية.", "Low"),
+    ("تُعدّ المخاطر العامة متوسطة.", "Moderate"),
+    ("قُدّر الخطر الإجمالي بأنه معتدل.", "Moderate"),
+    ("المخاطر المرتبطة بالمشروع كبيرة.", "Substantial"),
+    ("يبقى تقييم المخاطر جوهريًا.", "Substantial"),
+    ("صُنّفت المخاطر الإجمالية بأنها عالية.", "High"),
+    ("خطر التنفيذ مرتفع.", "High"),
+    ("Overall risk is rated Substantial.", "Substantial"),
+])
+def test_a_risk_rating_in_both_genders_gets_its_record_value(sentence, expected):
+    assert C.parse_value("rating", None, sentence) == expected
+
+
+def test_risk_words_are_read_only_when_the_sentence_speaks_of_risk():
+    assert C.parse_value("rating", None, "تحسّن تقييم التنفيذ بشكل كبير.") is None
+    assert C.parse_value("rating", None, "تقييم التنفيذ مرضٍ رغم ضغط كبير.") == "Satisfactory"

@@ -9,12 +9,11 @@ from functools import lru_cache
 
 from nlp.schema import CLAIM_TYPES
 from nlp.settings import config_path, load_yaml, settings
-from nlp.textnorm import normalize_arabic, parse_amount, parse_date, parse_percent, with_number_words
+from nlp.textnorm import normalize_arabic, parse_amount, parse_count, parse_date, parse_percent
 
 PROJECT_ID = re.compile(r"(?<![A-Za-z0-9])P\d{6}(?!\d)")
 ARABIC_LETTER = re.compile(r"[ء-ي]")
 QUOTED = re.compile(r"«[^«»]*»|\"[^\"]*\"|“[^”]*”")
-_NUMBER = re.compile(r"(?<![\d.,])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\d|[.,]\d)")
 _TERMINAL = ".!?؟"
 _OPEN, _CLOSE = "«“", "»”"
 
@@ -53,12 +52,22 @@ def without_quotes(text: str) -> str:
 
 
 @lru_cache(maxsize=1)
+def _terms_file() -> dict:
+    return load_yaml(config_path(settings()["extraction"]["terms_file"]))
+
+
+@lru_cache(maxsize=1)
 def terms() -> dict[str, list[tuple[str, str]]]:
-    """kind -> [(wording, record value)], longest wording first."""
-    raw = load_yaml(config_path(settings()["extraction"]["terms_file"]))
+    """kind -> [(wording, record value)], longest wording first. Lists of words (risk_words) are not tables."""
     return {kind: sorted(((search_form(w), value) for value, words in table.items() for w in words),
                          key=lambda pair: -len(pair[0]))
-            for kind, table in raw.items()}
+            for kind, table in _terms_file().items() if isinstance(table, dict)}
+
+
+def names_risk(sentence: str) -> bool:
+    """Does the sentence speak of risk (terms.yaml risk_words, as whole words)?"""
+    t = search_form(sentence)
+    return any(re.search(rf"(?<![\wء-ي]){re.escape(search_form(w))}(?![\wء-ي])", t) for w in _terms_file()["risk_words"])
 
 
 def find_term(kind: str, text: str) -> str | None:
@@ -68,12 +77,6 @@ def find_term(kind: str, text: str) -> str | None:
         if re.search(rf"(?<![\wء-ي]){re.escape(wording)}(?![\wء-ي])", t):
             return value
     return None
-
-
-def first_number(text: str) -> float | None:
-    # digits first; numbers in words (textnorm) only when the text writes none in digits ("إجراء واحد" is no value)
-    m = _NUMBER.search(normalize_arabic(text)) or _NUMBER.search(with_number_words(text))
-    return float(m.group().replace(",", "")) if m else None
 
 
 def parse_value(claim_type: str, words: str | None, sentence: str):
@@ -93,13 +96,14 @@ def parse_value(claim_type: str, words: str | None, sentence: str):
         return parse_amount(text)
     if claim_type == "pct":
         return parse_percent(text)
-    if claim_type == "indicator":
-        return parse_percent(text) if parse_percent(text) is not None else first_number(text)
+    if claim_type == "indicator":   # a count is a full number: "2.5 مليون" is 2500000 (amounts stay in millions)
+        return parse_percent(text) if parse_percent(text) is not None else parse_count(text)
     if kind == "date":
         found = parse_date(text, day_first=day_first)
         return found.isoformat() if found else None
-    if claim_type == "rating":
-        return find_term("rating", text)
+    if claim_type == "rating":       # a risk rating has its own scale (Low ... High), read only when risk is named
+        risk = find_term("risk_rating", text) if names_risk(sentence) else None
+        return risk or find_term("rating", text)
     if claim_type in ("action_status", "task_status"):
         return find_term("status", text)
     if claim_type == "action_owner":

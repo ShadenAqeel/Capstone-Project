@@ -1,5 +1,5 @@
 {
-  "what": "wrong verdicts of the freeze runs by cause (development sets; dev_probe3 not read)",
+  "what": "wrong verdicts of the freeze runs by cause (development sets; dev_probe3 not listed)",
   "sets": {
     "dev_hard": {
       "rules-tfidf (baseline) | labeled": {
@@ -3060,7 +3060,7 @@
     }
   },
   "repo": {
-    "commit": "bbc6398",
+    "commit": "3ebcf71",
     "dirty": false,
     "final_tag": null
   }

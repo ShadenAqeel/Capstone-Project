@@ -1,0 +1,28 @@
+{
+  "what": "dev_probe2_pa-system-llm-nli-zero-shot_20261206-090403: evidence row chosen equals the gold evidence_ref",
+  "by_type": {
+    "action_owner": "2/2",
+    "action_status": "1/3",
+    "closing": "1/3",
+    "closing_original": "2/2",
+    "disbursed": "2/3",
+    "indicator": "1/7",
+    "pct": "3/3",
+    "rating": "5/6",
+    "task_finish": "2/3",
+    "task_status": "1/3"
+  },
+  "total": "20/35",
+  "right_label_wrong_row": [
+    {
+      "claim_id": "q01-c9",
+      "gold_ref": "26186959:risk_curr",
+      "used_ref": "26186959:pdo_curr"
+    },
+    {
+      "claim_id": "q03-c3",
+      "gold_ref": "DA4:planned_finish",
+      "used_ref": "DA3:planned_finish"
+    }
+  ]
+}

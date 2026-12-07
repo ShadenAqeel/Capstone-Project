@@ -1,0 +1,8 @@
+# raw downloads (re-created by build_data.py)
+.cache/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# secrets (API keys) never go to git
+.env

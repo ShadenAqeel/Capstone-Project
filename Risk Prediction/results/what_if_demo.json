@@ -1,0 +1,465 @@
+[
+  {
+    "project": "P180291",
+    "change": {
+      "task": "G3",
+      "delay_days": 90
+    },
+    "status_date": "2025-03-31",
+    "projects": {
+      "P170669": {
+        "finish_before": "2027-06-06",
+        "finish_after": "2027-09-04",
+        "deadline": "2027-02-28",
+        "closing_date": "2027-02-28",
+        "days_late": 188,
+        "days_over_closing_before": 98,
+        "days_over_closing_after": 188,
+        "critical_path": [
+          "G1",
+          "G3",
+          "Y4",
+          "Y6",
+          "Y8"
+        ],
+        "critical_path_open": [
+          {
+            "task": "G3",
+            "name": "Unified government e-services platform",
+            "project": "P180291",
+            "status": "In progress",
+            "duration_days": 365
+          },
+          {
+            "task": "Y4",
+            "name": "Digitizing government-to-person services",
+            "project": "P170669",
+            "status": "Not started",
+            "duration_days": 300
+          },
+          {
+            "task": "Y6",
+            "name": "Job matching platform",
+            "project": "P170669",
+            "status": "Not started",
+            "duration_days": 200
+          },
+          {
+            "task": "Y8",
+            "name": "Impact evaluation",
+            "project": "P170669",
+            "status": "Not started",
+            "duration_days": 120
+          }
+        ],
+        "risk_reported": 0.195,
+        "risk_before": 0.174,
+        "risk_after": 0.156
+      },
+      "P180291": {
+        "finish_before": "2026-12-18",
+        "finish_after": "2027-03-18",
+        "deadline": "2028-06-30",
+        "closing_date": "2028-06-30",
+        "days_late": -470,
+        "days_over_closing_before": 0,
+        "days_over_closing_after": 0,
+        "critical_path": [
+          "G1",
+          "G3",
+          "G4",
+          "G7"
+        ],
+        "critical_path_open": [
+          {
+            "task": "G3",
+            "name": "Unified government e-services platform",
+            "project": "P180291",
+            "status": "In progress",
+            "duration_days": 365
+          },
+          {
+            "task": "G4",
+            "name": "Digitizing priority government services",
+            "project": "P180291",
+            "status": "Not started",
+            "duration_days": 300
+          },
+          {
+            "task": "G7",
+            "name": "Citizen feedback system",
+            "project": "P180291",
+            "status": "Not started",
+            "duration_days": 150
+          }
+        ],
+        "risk_reported": 0.027,
+        "risk_before": 0.027,
+        "risk_after": 0.027
+      }
+    },
+    "affected_tasks": [
+      {
+        "task": "G3",
+        "project": "P180291",
+        "name": "Unified government e-services platform",
+        "finish_before": "2025-09-24",
+        "finish_after": "2025-12-23",
+        "moved_days": 90
+      },
+      {
+        "task": "G4",
+        "project": "P180291",
+        "name": "Digitizing priority government services",
+        "finish_before": "2026-07-21",
+        "finish_after": "2026-10-19",
+        "moved_days": 90
+      },
+      {
+        "task": "G5",
+        "project": "P180291",
+        "name": "Digital ID integration",
+        "finish_before": "2026-05-22",
+        "finish_after": "2026-08-20",
+        "moved_days": 90
+      },
+      {
+        "task": "G7",
+        "project": "P180291",
+        "name": "Citizen feedback system",
+        "finish_before": "2026-12-18",
+        "finish_after": "2027-03-18",
+        "moved_days": 90
+      },
+      {
+        "task": "Y4",
+        "project": "P170669",
+        "name": "Digitizing government-to-person services",
+        "finish_before": "2026-07-21",
+        "finish_after": "2026-10-19",
+        "moved_days": 90
+      },
+      {
+        "task": "Y6",
+        "project": "P170669",
+        "name": "Job matching platform",
+        "finish_before": "2027-02-06",
+        "finish_after": "2027-05-07",
+        "moved_days": 90
+      },
+      {
+        "task": "Y8",
+        "project": "P170669",
+        "name": "Impact evaluation",
+        "finish_before": "2027-06-06",
+        "finish_after": "2027-09-04",
+        "moved_days": 90
+      }
+    ],
+    "affected_projects": [
+      "P170669",
+      "P180291"
+    ],
+    "new_conflicts": [
+      {
+        "other_project": "P180291",
+        "type": "date_conflict",
+        "from_task": "G3",
+        "to_task": "Y4",
+        "free_days": 0,
+        "detail": "Y4 (P170669) planned to start 2025-09-25, now starts 2025-12-24 (90 days late) because of G3 (P180291)",
+        "owner": "MODEE"
+      },
+      {
+        "other_project": "P180291",
+        "type": "beyond_closing",
+        "days_over": 188,
+        "critical_path": [
+          "G1",
+          "G3",
+          "Y4",
+          "Y6",
+          "Y8"
+        ],
+        "detail": "last task finishes 2027-09-04, closing date is 2027-02-28 (188 days over). Critical path: G1 > G3 > Y4 > Y6 > Y8",
+        "owner": "Project Director"
+      },
+      {
+        "other_project": "P170669",
+        "type": "date_conflict",
+        "from_task": "G3",
+        "to_task": "Y4",
+        "free_days": 0,
+        "detail": "Y4 (P170669) planned to start 2025-09-25, now starts 2025-12-24 (90 days late) because of G3 (P180291)",
+        "owner": "MODEE"
+      }
+    ],
+    "affected": [
+      {
+        "task": "G3",
+        "project": "P180291",
+        "name": "Unified government e-services platform",
+        "finish_before": "2025-09-24",
+        "finish_after": "2025-12-23",
+        "moved_days": 90
+      },
+      {
+        "task": "G4",
+        "project": "P180291",
+        "name": "Digitizing priority government services",
+        "finish_before": "2026-07-21",
+        "finish_after": "2026-10-19",
+        "moved_days": 90
+      },
+      {
+        "task": "G5",
+        "project": "P180291",
+        "name": "Digital ID integration",
+        "finish_before": "2026-05-22",
+        "finish_after": "2026-08-20",
+        "moved_days": 90
+      },
+      {
+        "task": "G7",
+        "project": "P180291",
+        "name": "Citizen feedback system",
+        "finish_before": "2026-12-18",
+        "finish_after": "2027-03-18",
+        "moved_days": 90
+      },
+      {
+        "task": "Y4",
+        "project": "P170669",
+        "name": "Digitizing government-to-person services",
+        "finish_before": "2026-07-21",
+        "finish_after": "2026-10-19",
+        "moved_days": 90
+      },
+      {
+        "task": "Y6",
+        "project": "P170669",
+        "name": "Job matching platform",
+        "finish_before": "2027-02-06",
+        "finish_after": "2027-05-07",
+        "moved_days": 90
+      },
+      {
+        "task": "Y8",
+        "project": "P170669",
+        "name": "Impact evaluation",
+        "finish_before": "2027-06-06",
+        "finish_after": "2027-09-04",
+        "moved_days": 90
+      }
+    ],
+    "new_risk": {
+      "P170669": 0.156,
+      "P180291": 0.027
+    },
+    "recommendations": [
+      "P170669: ضغط الجدول (Crashing) بإضافة موارد لتقصير المسار الحرج 188 يومًا، وأطول مهمة مفتوحة عليه G3 (365 يومًا).",
+      "P170669: التنفيذ المتوازي (Fast-tracking) ببدء Y4 قبل انتهاء G3، والمطلوب تداخل 188 يومًا على الأقل.",
+      "P170669: تقليص النطاق بمراجعة Y8 (Impact evaluation) لأنها لم تبدأ بعد.",
+      "P170669: إذا لم يكفِ ذلك، طلب تغيير رسمي لتمديد الإغلاق 188 يومًا.",
+      "التنسيق مع مالكي المشاريع المتأثرة (P170669) قبل اعتماد التغيير."
+    ],
+    "recommendations_by": "templates"
+  },
+  {
+    "project": "P170669",
+    "change": {
+      "task": "Y8",
+      "duration_days": 60
+    },
+    "status_date": "2025-03-31",
+    "projects": {
+      "P170669": {
+        "finish_before": "2027-06-06",
+        "finish_after": "2027-04-07",
+        "deadline": "2027-02-28",
+        "closing_date": "2027-02-28",
+        "days_late": 38,
+        "days_over_closing_before": 98,
+        "days_over_closing_after": 38,
+        "critical_path": [
+          "G1",
+          "G3",
+          "Y4",
+          "Y6",
+          "Y8"
+        ],
+        "critical_path_open": [
+          {
+            "task": "G3",
+            "name": "Unified government e-services platform",
+            "project": "P180291",
+            "status": "In progress",
+            "duration_days": 365
+          },
+          {
+            "task": "Y4",
+            "name": "Digitizing government-to-person services",
+            "project": "P170669",
+            "status": "Not started",
+            "duration_days": 300
+          },
+          {
+            "task": "Y6",
+            "name": "Job matching platform",
+            "project": "P170669",
+            "status": "Not started",
+            "duration_days": 200
+          },
+          {
+            "task": "Y8",
+            "name": "Impact evaluation",
+            "project": "P170669",
+            "status": "Not started",
+            "duration_days": 60
+          }
+        ],
+        "risk_reported": 0.195,
+        "risk_before": 0.174,
+        "risk_after": 0.187
+      }
+    },
+    "affected_tasks": [
+      {
+        "task": "Y8",
+        "project": "P170669",
+        "name": "Impact evaluation",
+        "finish_before": "2027-06-06",
+        "finish_after": "2027-04-07",
+        "moved_days": -60
+      }
+    ],
+    "affected_projects": [
+      "P170669"
+    ],
+    "new_conflicts": [
+      {
+        "other_project": "P180291",
+        "type": "beyond_closing",
+        "days_over": 38,
+        "critical_path": [
+          "G1",
+          "G3",
+          "Y4",
+          "Y6",
+          "Y8"
+        ],
+        "detail": "last task finishes 2027-04-07, closing date is 2027-02-28 (38 days over). Critical path: G1 > G3 > Y4 > Y6 > Y8",
+        "owner": "Project Director"
+      }
+    ],
+    "affected": [
+      {
+        "task": "Y8",
+        "project": "P170669",
+        "name": "Impact evaluation",
+        "finish_before": "2027-06-06",
+        "finish_after": "2027-04-07",
+        "moved_days": -60
+      }
+    ],
+    "new_risk": {
+      "P170669": 0.187
+    },
+    "recommendations": [
+      "P170669: ضغط الجدول (Crashing) بإضافة موارد لتقصير المسار الحرج 38 يومًا، وأطول مهمة مفتوحة عليه G3 (365 يومًا).",
+      "P170669: التنفيذ المتوازي (Fast-tracking) ببدء Y4 قبل انتهاء G3، والمطلوب تداخل 38 يومًا على الأقل.",
+      "P170669: تقليص النطاق بمراجعة Y8 (Impact evaluation) لأنها لم تبدأ بعد.",
+      "P170669: إذا لم يكفِ ذلك، طلب تغيير رسمي لتمديد الإغلاق 38 يومًا."
+    ],
+    "recommendations_by": "templates"
+  },
+  {
+    "project": "P170669",
+    "change": {
+      "finish_by": "2027-02-28"
+    },
+    "status_date": "2025-03-31",
+    "projects": {
+      "P170669": {
+        "finish_before": "2027-06-06",
+        "finish_after": "2027-06-06",
+        "deadline": "2027-02-28",
+        "closing_date": "2027-02-28",
+        "days_late": 98,
+        "days_over_closing_before": 98,
+        "days_over_closing_after": 98,
+        "critical_path": [
+          "G1",
+          "G3",
+          "Y4",
+          "Y6",
+          "Y8"
+        ],
+        "critical_path_open": [
+          {
+            "task": "G3",
+            "name": "Unified government e-services platform",
+            "project": "P180291",
+            "status": "In progress",
+            "duration_days": 365
+          },
+          {
+            "task": "Y4",
+            "name": "Digitizing government-to-person services",
+            "project": "P170669",
+            "status": "Not started",
+            "duration_days": 300
+          },
+          {
+            "task": "Y6",
+            "name": "Job matching platform",
+            "project": "P170669",
+            "status": "Not started",
+            "duration_days": 200
+          },
+          {
+            "task": "Y8",
+            "name": "Impact evaluation",
+            "project": "P170669",
+            "status": "Not started",
+            "duration_days": 120
+          }
+        ],
+        "risk_reported": 0.195,
+        "risk_before": 0.174,
+        "risk_after": 0.195
+      }
+    },
+    "affected_tasks": [],
+    "affected_projects": [
+      "P170669"
+    ],
+    "new_conflicts": [
+      {
+        "other_project": "P180291",
+        "type": "beyond_closing",
+        "days_over": 98,
+        "critical_path": [
+          "G1",
+          "G3",
+          "Y4",
+          "Y6",
+          "Y8"
+        ],
+        "detail": "last task finishes 2027-06-06, closing date is 2027-02-28 (98 days over). Critical path: G1 > G3 > Y4 > Y6 > Y8",
+        "owner": "Project Director"
+      }
+    ],
+    "affected": [],
+    "new_risk": {
+      "P170669": 0.195
+    },
+    "recommendations": [
+      "P170669: ضغط الجدول (Crashing) بإضافة موارد لتقصير المسار الحرج 98 يومًا، وأطول مهمة مفتوحة عليه G3 (365 يومًا).",
+      "P170669: التنفيذ المتوازي (Fast-tracking) ببدء Y4 قبل انتهاء G3، والمطلوب تداخل 98 يومًا على الأقل.",
+      "P170669: تقليص النطاق بمراجعة Y8 (Impact evaluation) لأنها لم تبدأ بعد.",
+      "P170669: إذا لم يكفِ ذلك، طلب تغيير رسمي لتمديد الإغلاق 98 يومًا."
+    ],
+    "recommendations_by": "templates"
+  }
+]

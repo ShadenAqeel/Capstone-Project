@@ -1,0 +1,7 @@
+task_a,task_b,name_a,name_b,similarity,designed_overlap,real_overlap,note,checked_by
+G4,Y4,Digitizing priority government services,Digitizing government-to-person services,0.864,yes,yes,both projects digitize the same kind of government services,
+G8,Y8,Social impact assessments,Impact evaluation,0.801,no,no,social safeguards study vs evaluation of the youth program results,
+G3,Y4,Unified government e-services platform,Digitizing government-to-person services,0.733,no,no (dependency),Y4 uses the G3 platform: already reported as a dependency not duplicate work,
+A6,Y5,Launch of reimbursable grant facility,Startup grants,0.723,no,partly,both run grant schemes but for different beneficiaries (agri-food firms vs youth startups): worth coordinating not duplicate,
+A2,W3,National rainwater harvesting plan,Annual intersectoral water allocation plan,0.655,yes,yes,both plan national water use,
+A2,W7,National rainwater harvesting plan,Drought contingency plans,,yes,yes,both plan for water scarcity: not in the top 5,

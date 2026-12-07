@@ -1,0 +1,60 @@
+{
+  "rows": {
+    "train": 821,
+    "val": 135,
+    "test": 189
+  },
+  "positives": {
+    "train": 136,
+    "val": 21,
+    "test": 36
+  },
+  "text_method": "embeddings (sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2)",
+  "models": {
+    "logistic_regression": {
+      "val_auc": 0.7015455304928989,
+      "threshold_from_val": 0.44000000000000006,
+      "test_auc": 0.6605846042120551,
+      "test_auc_ci95": [
+        0.5682860996062792,
+        0.7536813640060415
+      ],
+      "test_f1": 0.36507936507936506,
+      "test_f1_at_0.5": 0.3508771929824561
+    },
+    "gradient_boosting": {
+      "val_auc": 0.6984126984126984,
+      "threshold_from_val": 0.34,
+      "test_auc": 0.6948075526506898,
+      "test_auc_ci95": [
+        0.5977676437143772,
+        0.7859388344082223
+      ],
+      "test_f1": 0.40601503759398494,
+      "test_f1_at_0.5": 0.4158415841584158
+    },
+    "mlp_numbers": {
+      "val_auc": 0.7704678362573099,
+      "threshold_from_val": 0.6300000000000001,
+      "test_auc": 0.6493282498184458,
+      "test_auc_ci95": [
+        0.5524422355667362,
+        0.7374971176226982
+      ],
+      "test_f1": 0.2631578947368421,
+      "test_f1_at_0.5": 0.3269230769230769
+    },
+    "mlp_numbers_text": {
+      "val_auc": 0.635547201336675,
+      "threshold_from_val": 0.45000000000000007,
+      "test_auc": 0.6712962962962963,
+      "test_auc_ci95": [
+        0.5803535222092074,
+        0.7612348653003002
+      ],
+      "test_f1": 0.42105263157894735,
+      "test_f1_at_0.5": 0.367816091954023
+    }
+  },
+  "chosen_by_val_auc": "mlp_numbers"
+}

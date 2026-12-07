@@ -1,0 +1,102 @@
+{
+  "method": "embeddings (sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2)",
+  "pairs_checked": 294,
+  "designed_overlaps": 3,
+  "top_k": 5,
+  "ai": {
+    "found_in_top_k": 2,
+    "precision_at_k": 0.4,
+    "recall_at_k": 0.67,
+    "top_k": [
+      {
+        "task_a": "G4",
+        "task_b": "Y4",
+        "name_a": "Digitizing priority government services",
+        "name_b": "Digitizing government-to-person services",
+        "ai_score": 0.864,
+        "designed": true
+      },
+      {
+        "task_a": "G8",
+        "task_b": "Y8",
+        "name_a": "Social impact assessments",
+        "name_b": "Impact evaluation",
+        "ai_score": 0.801,
+        "designed": false
+      },
+      {
+        "task_a": "G3",
+        "task_b": "Y4",
+        "name_a": "Unified government e-services platform",
+        "name_b": "Digitizing government-to-person services",
+        "ai_score": 0.733,
+        "designed": false
+      },
+      {
+        "task_a": "A6",
+        "task_b": "Y5",
+        "name_a": "Launch of reimbursable grant facility",
+        "name_b": "Startup grants",
+        "ai_score": 0.723,
+        "designed": false
+      },
+      {
+        "task_a": "A2",
+        "task_b": "W3",
+        "name_a": "National rainwater harvesting plan",
+        "name_b": "Annual intersectoral water allocation plan",
+        "ai_score": 0.655,
+        "designed": true
+      }
+    ]
+  },
+  "keyword_baseline": {
+    "found_in_top_k": 1,
+    "precision_at_k": 0.2,
+    "recall_at_k": 0.33,
+    "pairs_with_score_above_0": 8,
+    "top_k": [
+      {
+        "task_a": "G4",
+        "task_b": "Y4",
+        "name_a": "Digitizing priority government services",
+        "name_b": "Digitizing government-to-person services",
+        "keyword_score": 0.667,
+        "designed": true
+      },
+      {
+        "task_a": "G8",
+        "task_b": "Y8",
+        "name_a": "Social impact assessments",
+        "name_b": "Impact evaluation",
+        "keyword_score": 0.5,
+        "designed": false
+      },
+      {
+        "task_a": "G3",
+        "task_b": "Y4",
+        "name_a": "Unified government e-services platform",
+        "name_b": "Digitizing government-to-person services",
+        "keyword_score": 0.333,
+        "designed": false
+      },
+      {
+        "task_a": "G3",
+        "task_b": "Y6",
+        "name_a": "Unified government e-services platform",
+        "name_b": "Job matching platform",
+        "keyword_score": 0.333,
+        "designed": false
+      },
+      {
+        "task_a": "G5",
+        "task_b": "Y2",
+        "name_a": "Digital ID integration",
+        "name_b": "Digital skills training for youth",
+        "keyword_score": 0.333,
+        "designed": false
+      }
+    ]
+  },
+  "note": "AI part from the Colab run on 6 Dec 2026 (embeddings); keyword part does not depend on the machine"
+}
